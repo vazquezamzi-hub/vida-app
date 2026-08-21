@@ -1,0 +1,13 @@
+{
+  "name": "Sistema de Vida",
+  "short_name": "Vida",
+  "description": "Tracker de vida de Amzí",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

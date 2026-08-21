@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Vida — Amzí</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono.svg">
+<meta name="theme-color" content="#000000">
+<style>
+  :root{
+    --surface-1:#ffffff; --page:#f6f6f4;
+    --ink:#0b0b0b; --ink-2:#3d3d3b; --muted:#84827c;
+    --grid:#e3e2dc; --baseline:#c3c2b7; --border:rgba(11,11,11,.12);
+    --good:#0ca30c; --warn:#fab219; --critical:#c81e25;
+    --accent:#d21f26;
+    --a1:#2a78d6; --a2:#1baf7a; --a3:#eda100; --a4:#008300; --a5:#4a3aa7; --a6:#e34948;
+    --seq-1:#9ec5f4; --seq-2:#6da7ec; --seq-3:#3987e5; --seq-4:#256abf; --seq-5:#104281;
+    --w-normal:400; --w-med:500; --w-semi:600; --w-bold:700;
+  }
+  [data-theme="dark"]{
+    --surface-1:#0b0b0b; --page:#000000;
+    --ink:#ffffff; --ink-2:#e6e6e6; --muted:#9c9c9c;
+    --grid:#1e1e1e; --baseline:#343434; --border:rgba(255,255,255,.17);
+    --good:#1cc41c; --critical:#ff4d52;
+    --accent:#ff3b40;
+    --a1:#3987e5; --a2:#1fbd85; --a3:#e8a71c; --a4:#3fae3f; --a5:#9085e9; --a6:#e66767;
+    --seq-1:#1c5cab; --seq-2:#256abf; --seq-3:#2a78d6; --seq-4:#3987e5; --seq-5:#86b6ef;
+    --w-normal:500; --w-med:600; --w-semi:700; --w-bold:800;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--page); color:var(--ink);
+    min-height:100vh; padding-bottom:92px;
+    font-weight:var(--w-normal);
+  }
+  header{
+    padding:18px 20px 10px; max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  header h1{font-size:21px; font-weight:var(--w-bold); letter-spacing:-.3px;}
+  header h1 .rojo{color:var(--accent);}
+  header .sub{font-size:12px; color:var(--muted);}
+  .icon-btn{
+    background:var(--surface-1); border:1px solid var(--border); color:var(--ink);
+    border-radius:10px; padding:8px 12px; cursor:pointer; font-size:14px; font-family:inherit;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .icon-btn:hover{border-color:var(--accent);}
+  .icon-btn:active{transform:scale(.95);}
+  main{max-width:1200px; margin:0 auto; padding:0 20px;}
+  main.wide{max-width:none;}
+  nav.tabs{
+    position:fixed; bottom:0; left:0; right:0; z-index:50;
+    background:var(--surface-1); border-top:1px solid var(--border);
+    display:flex; justify-content:center; gap:2px; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    overflow-x:auto;
+  }
+  nav.tabs button{
+    background:none; border:none; color:var(--muted); font-size:10.5px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 10px; border-radius:10px;
+    font-family:inherit; font-weight:var(--w-med); transition:color .15s ease, background .15s ease;
+    flex:none;
+  }
+  nav.tabs button .ico{font-size:19px; line-height:1;}
+  nav.tabs button:hover{color:var(--ink);}
+  nav.tabs button.active{color:var(--accent); font-weight:var(--w-bold);}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;}}
+  .card{
+    background:var(--surface-1); border:1px solid var(--border); border-radius:16px;
+    padding:16px; margin-bottom:14px; animation:fadeUp .28s ease both;
+  }
+  .card h2{font-size:14px; font-weight:var(--w-bold); margin-bottom:10px;}
+  .card h2 .hint{font-weight:var(--w-normal); font-size:12px; color:var(--muted);}
+  /* ---------- HOY ---------- */
+  .fecha-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:6px 0 12px;}
+  .fecha-nav .fecha{font-size:15px; font-weight:var(--w-bold); text-transform:capitalize; text-align:center; flex:1;}
+  .ring-wrap{display:flex; align-items:center; gap:16px;}
+  .ring-txt .big{font-size:32px; font-weight:var(--w-bold);}
+  .ring-txt .lbl{font-size:12px; color:var(--muted);}
+  .area-title{
+    display:flex; align-items:center; gap:8px; font-size:12px; font-weight:var(--w-bold);
+    color:var(--ink-2); margin:14px 0 6px; text-transform:uppercase; letter-spacing:.4px;
+  }
+  .dot{width:10px; height:10px; border-radius:3px; flex:none;}
+  .task{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px;
+    cursor:pointer; border:1px solid transparent; transition:background .15s ease;
+  }
+  .task:hover{background:var(--page);}
+  .task .chk{
+    width:22px; height:22px; border-radius:7px; border:2px solid var(--baseline);
+    flex:none; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff;
+    transition:background .18s ease, border-color .18s ease;
+  }
+  .task.done .chk{background:var(--good); border-color:var(--good);}
+  .task .t-name{flex:1; font-size:14px; font-weight:var(--w-med);}
+  .task.done .t-name{color:var(--muted); text-decoration:line-through;}
+  .task .t-time{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .task .num-ctrl{display:flex; align-items:center; gap:6px;}
+  input[type=number], input[type=text], input[type=time], input[type=date], select{
+    padding:6px 8px; border-radius:8px; border:1px solid var(--border);
+    background:var(--page); color:var(--ink); font-size:14px; font-family:inherit;
+    transition:border-color .15s ease;
+  }
+  input:focus, select:focus{outline:none; border-color:var(--accent);}
+  .task .num-ctrl input{width:72px; text-align:right; font-variant-numeric:tabular-nums;}
+  .task .num-ctrl .meta-lbl{font-size:11px; color:var(--muted); white-space:nowrap;}
+  .mini-bar{height:5px; border-radius:3px; background:var(--grid); overflow:hidden; margin-top:4px;}
+  .mini-bar>div{height:100%; border-radius:3px; transition:width .35s ease;}
+  .alert{
+    display:flex; gap:8px; align-items:center; padding:9px 11px; border-radius:10px;
+    font-size:13px; margin-bottom:6px; background:var(--page); border:1px solid var(--border);
+  }
+  .alert .a-txt{flex:1;}
+  .alert.late{border-color:var(--critical);}
+  .empty{color:var(--muted); font-size:13px; padding:8px 4px;}
+  /* ---------- SEMANA (agenda 7 días) ---------- */
+  .week-wrap{overflow-x:auto; padding-bottom:6px;}
+  .week{display:grid; grid-template-columns:repeat(7,minmax(172px,1fr)); gap:10px; min-width:1230px;}
+  .wday{
+    background:var(--surface-1); border:1px solid var(--border); border-radius:14px;
+    padding:10px 8px; animation:fadeUp .28s ease both;
+  }
+  .wday.today{border-color:var(--accent);}
+  .wday-head{text-align:center; margin-bottom:8px;}
+  .wday-head .wd{font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:var(--w-med);}
+  .wday-head .dnum{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:28px; height:28px; border-radius:50%; font-size:14px; font-weight:var(--w-bold); margin-top:2px;
+  }
+  .wday.today .dnum{background:var(--accent); color:#fff;}
+  .wday-pct{font-size:10px; color:var(--muted); margin-top:2px;}
+  .wtask{
+    display:flex; align-items:flex-start; gap:6px; padding:6px 7px; border-radius:9px;
+    border-left:3px solid var(--grid); background:var(--page); margin-bottom:5px;
+    cursor:pointer; transition:background .15s ease, opacity .15s ease;
+  }
+  .wtask:hover{filter:brightness(1.06);}
+  .wtask .wchk{
+    width:16px; height:16px; border-radius:5px; border:2px solid var(--baseline); flex:none; margin-top:1px;
+    display:flex; align-items:center; justify-content:center; font-size:10px; color:#fff;
+    transition:background .18s ease, border-color .18s ease;
+  }
+  .wtask.done .wchk{background:var(--good); border-color:var(--good);}
+  .wtask .w-body{flex:1; min-width:0;}
+  .wtask .w-n{font-size:11.5px; line-height:1.3; font-weight:var(--w-med);}
+  .wtask.done .w-n{color:var(--muted); text-decoration:line-through;}
+  .wtask .w-t{font-size:9.5px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .wtask .w-edit{
+    border:none; background:none; color:var(--muted); cursor:pointer; font-size:11px; padding:0 2px;
+    opacity:0; transition:opacity .15s ease;
+  }
+  .wtask:hover .w-edit{opacity:1;}
+  .wtask input{width:56px; padding:2px 4px; font-size:11px; text-align:right;}
+  /* ---------- PROGRESO ---------- */
+  .chart-svg{width:100%; height:auto; display:block;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;}
+  .legend span{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-2);}
+  .streaks{display:flex; flex-direction:column; gap:8px;}
+  .streak-row{display:flex; align-items:center; gap:10px; font-size:13px;}
+  .streak-row .s-name{flex:1;}
+  .streak-row .s-val{font-weight:var(--w-bold); font-variant-numeric:tabular-nums;}
+  /* ---------- MISIONES ---------- */
+  .mision .m-due{font-size:11px; color:var(--muted); white-space:nowrap;}
+  .mision .m-due.vencida{color:var(--critical); font-weight:var(--w-bold);}
+  .persona{display:flex; align-items:center; gap:10px; padding:10px 6px; border-bottom:1px solid var(--grid);}
+  .persona:last-child{border-bottom:none;}
+  .persona .p-info{flex:1; min-width:0;}
+  .persona .p-name{font-size:14px; font-weight:var(--w-semi);}
+  .persona .p-nota{font-size:12px; color:var(--muted);}
+  .persona .p-since{font-size:12px; color:var(--ink-2); text-align:right; white-space:nowrap;}
+  .persona .p-since.overdue{color:var(--critical); font-weight:var(--w-bold);}
+  .btn{
+    background:var(--accent); color:#fff; border:none; border-radius:9px; padding:7px 12px;
+    font-size:13px; cursor:pointer; font-family:inherit; font-weight:var(--w-semi);
+    transition:filter .15s ease, transform .1s ease;
+  }
+  .btn:hover{filter:brightness(1.12);}
+  .btn:active{transform:scale(.96);}
+  .btn.ghost{background:var(--page); color:var(--ink); border:1px solid var(--border);}
+  .btn.ghost:hover{border-color:var(--accent); filter:none;}
+  .btn.small{padding:5px 9px; font-size:12px;}
+  .btn.danger{background:var(--critical);}
+  /* ---------- FINANZAS ---------- */
+  .fin-resumen{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:4px;}
+  .fin-stat{background:var(--page); border:1px solid var(--border); border-radius:12px; padding:12px;}
+  .fin-stat .f-lbl{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px;}
+  .fin-stat .f-val{font-size:20px; font-weight:var(--w-bold); font-variant-numeric:tabular-nums; margin-top:2px;}
+  .f-pos{color:var(--good);} .f-neg{color:var(--critical);}
+  .mov{display:flex; align-items:center; gap:10px; padding:7px 6px; border-bottom:1px solid var(--grid); font-size:13px;}
+  .mov:last-child{border-bottom:none;}
+  .mov .mv-fecha{font-size:11px; color:var(--muted); width:52px; flex:none; font-variant-numeric:tabular-nums;}
+  .mov .mv-con{flex:1; min-width:0; font-weight:var(--w-med);}
+  .mov .mv-monto{font-variant-numeric:tabular-nums; font-weight:var(--w-semi); white-space:nowrap;}
+  .quick-add{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+  .quick-add input[type=text]{flex:2; min-width:120px;}
+  .quick-add input[type=number]{flex:1; min-width:80px;}
+  .deuda{padding:10px 6px; border-bottom:1px solid var(--grid);}
+  .deuda:last-child{border-bottom:none;}
+  .deuda .d-head{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+  .deuda .d-name{flex:1; font-size:14px; font-weight:var(--w-semi);}
+  .deuda .d-nums{font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums;}
+  /* ---------- PROYECTOS ---------- */
+  .proy-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px;}
+  .proy .p-head{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+  .proy .p-titulo{font-size:16px; font-weight:var(--w-bold); flex:1;}
+  .proy .p-salud{font-size:12px; font-weight:var(--w-semi); white-space:nowrap;}
+  .proy .p-desc{font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.45;}
+  .proy .p-stats{display:flex; gap:14px; font-size:12px; color:var(--ink-2); margin-bottom:8px;}
+  .proy .p-stats b{font-variant-numeric:tabular-nums;}
+  .spark{display:flex; gap:2px; align-items:flex-end; height:34px; margin-bottom:8px;}
+  .spark>div{flex:1; border-radius:2px 2px 0 0; min-height:2px; transition:height .3s ease;}
+  .avance-row{display:flex; align-items:center; gap:8px; margin-top:6px;}
+  .avance-row input{width:64px; text-align:right;}
+  /* ---------- GESTIONAR ---------- */
+  .manage-task{display:flex; align-items:center; gap:8px; padding:8px 6px; border-bottom:1px solid var(--grid); font-size:13px;}
+  .manage-task:last-child{border-bottom:none;}
+  .manage-task .mt-name{flex:1; min-width:0; font-weight:var(--w-med);}
+  .manage-task .mt-days{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .manage-task.inactive .mt-name{color:var(--muted); text-decoration:line-through;}
+  dialog{
+    background:var(--surface-1); color:var(--ink); border:1px solid var(--border);
+    border-radius:16px; padding:18px; max-width:440px; width:calc(100vw - 40px); margin:auto;
+  }
+  dialog::backdrop{background:rgba(0,0,0,.6);}
+  dialog h3{font-size:15px; margin-bottom:12px; font-weight:var(--w-bold);}
+  .form-row{margin-bottom:10px;}
+  .form-row label{display:block; font-size:12px; color:var(--ink-2); margin-bottom:4px; font-weight:var(--w-med);}
+  .form-row input,.form-row select{width:100%; padding:8px 10px;}
+  .form-2col{display:flex; gap:8px;}
+  .form-2col>*{flex:1;}
+  .days-picker{display:flex; gap:5px;}
+  .days-picker button{
+    flex:1; padding:7px 0; border-radius:8px; border:1px solid var(--border);
+    background:var(--page); color:var(--muted); cursor:pointer; font-size:12px; font-family:inherit;
+    transition:background .15s ease, color .15s ease;
+  }
+  .days-picker button.on{background:var(--accent); color:#fff; border-color:var(--accent); font-weight:var(--w-bold);}
+  .dlg-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:14px;}
+  .row-actions{display:flex; gap:6px;}
+  .tag{font-size:10px; padding:2px 7px; border-radius:99px; border:1px solid var(--border); color:var(--ink-2); white-space:nowrap;}
+  .section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;}
+  .io-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .note{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5;}
+  @media(min-width:760px){ .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px;} }
+  /* ---------- KAIRÓS ---------- */
+  .k-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .k-num{font-size:26px; font-weight:var(--w-bold); color:var(--a5); line-height:1;}
+  .k-rango{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .k-hoy{font-size:17px; font-weight:var(--w-semi); line-height:1.45;}
+  .k-blk{margin-top:14px;}
+  .k-blk:first-child{margin-top:0;}
+  .k-lbl{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; margin-bottom:4px;}
+  .k-val{font-size:14px; line-height:1.55;}
+  .k-prev{border-left:3px solid var(--a5); padding-left:11px;}
+  .k-aviso{
+    display:flex; gap:10px; align-items:center; padding:12px 13px; border-radius:12px;
+    background:var(--page); border:1px solid var(--a5); font-size:14px; line-height:1.5;
+  }
+  .k-est{
+    font-size:10px; padding:2px 8px; border-radius:99px; cursor:pointer; white-space:nowrap;
+    border:1px solid var(--border); background:var(--page); color:var(--ink-2); font-family:inherit;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .k-est:hover{border-color:var(--a5);}
+  .k-est.comprado{border-color:var(--a3); color:var(--a3);}
+  .k-est.leido{border-color:var(--good); color:var(--good);}
+  /* lista de las 52 semanas */
+  .k-sem{
+    display:flex; align-items:center; gap:10px; padding:10px 8px; border-radius:10px;
+    cursor:pointer; border:1px solid transparent; transition:background .15s ease;
+  }
+  .k-sem:hover{background:var(--page);}
+  .k-sem.actual{border-color:var(--a5); background:var(--page);}
+  .k-sem-n{font-size:13px; font-weight:var(--w-bold); width:30px; flex:none; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .k-sem-main{flex:1; min-width:0;}
+  .k-sem-tit{font-size:13.5px; font-weight:var(--w-med); line-height:1.35;}
+  .k-sem-meta{font-size:11px; color:var(--muted); margin-top:2px;}
+  /* biblioteca — pensada para usarse con una mano en el celular */
+  .k-filtros{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+  .k-filtro{
+    padding:9px 13px; border-radius:99px; border:1px solid var(--border); background:var(--page);
+    color:var(--ink-2); font-size:12.5px; font-family:inherit; font-weight:var(--w-med); cursor:pointer;
+    min-height:40px; transition:border-color .15s ease;
+  }
+  .k-filtro:hover{border-color:var(--a5);}
+  .k-filtro.on{background:var(--a5); border-color:var(--a5); color:#fff;}
+  .k-cont{font-size:12.5px; color:var(--muted); margin-bottom:12px; font-variant-numeric:tabular-nums;}
+  .k-lib{
+    display:flex; align-items:center; gap:12px; padding:12px 8px;
+    border-bottom:1px solid var(--border); min-height:60px;
+  }
+  .k-lib:last-child{border-bottom:none;}
+  .k-lib-main{flex:1; min-width:0;}
+  .k-lib-tit{font-size:14px; font-weight:var(--w-med); line-height:1.35;}
+  .k-lib-meta{font-size:11px; color:var(--muted); margin-top:4px; display:flex; gap:7px; flex-wrap:wrap; align-items:center;}
+  .k-lib-est{
+    flex:none; min-width:96px; min-height:46px; border-radius:11px; cursor:pointer;
+    border:1.5px solid var(--border); background:var(--page); color:var(--ink-2);
+    font-size:12.5px; font-family:inherit; font-weight:var(--w-semi);
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .k-lib-est.comprado{border-color:var(--a3); color:var(--a3);}
+  .k-lib-est.leido{border-color:var(--good); color:var(--good); background:color-mix(in srgb, var(--good) 10%, transparent);}
+  /* capítulos */
+  .k-tabla{overflow-x:auto; margin:0 -4px;}
+  .k-tabla table{width:100%; border-collapse:collapse; font-size:13px;}
+  .k-tabla th{
+    text-align:left; font-size:10.5px; color:var(--muted); text-transform:uppercase;
+    letter-spacing:.4px; font-weight:var(--w-semi); padding:6px 8px; border-bottom:1px solid var(--border);
+  }
+  .k-tabla td{padding:9px 8px; border-bottom:1px solid var(--border); vertical-align:middle;}
+  .k-tabla tr:last-child td{border-bottom:none;}
+  .k-tabla .c-n{width:30px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:var(--w-bold);}
+  .k-tabla .c-fuente{color:var(--muted); font-size:12px;}
+  @media(max-width:620px){ .k-tabla .c-fuente{display:none;} }
+  /* productos */
+  .k-prods{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px;}
+  .k-prod{background:var(--page); border:1px solid var(--border); border-radius:12px; padding:13px;}
+  .k-prod .p-id{font-size:11px; font-weight:var(--w-bold); color:var(--a5); letter-spacing:.4px;}
+  .k-prod .p-nom{font-size:14.5px; font-weight:var(--w-semi); margin:3px 0 6px; line-height:1.35;}
+  /* decisiones */
+  .k-dec{border:1px solid var(--border); border-radius:12px; padding:13px; margin-bottom:10px; background:var(--page);}
+  .k-dec.vencida{border-color:var(--critical);}
+  .k-dec.decidida{border-color:var(--good);}
+  .k-dec input[type=text]{width:100%; margin-top:8px;}
+  .k-dec-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:5px;}
+  /* banco de activos */
+  .k-tipos{display:grid; grid-template-columns:repeat(auto-fit,minmax(94px,1fr)); gap:7px; margin-bottom:14px;}
+  .k-tipo{background:var(--page); border:1px solid var(--border); border-radius:10px; padding:8px 9px; text-align:center;}
+  .k-tipo.cero{opacity:.55; border-style:dashed;}
+  .k-tipo .t-n{font-size:19px; font-weight:var(--w-bold); font-variant-numeric:tabular-nums; line-height:1.1;}
+  .k-tipo .t-l{font-size:10px; color:var(--muted); margin-top:2px; line-height:1.25;}
+  .k-form{border:1px solid var(--a5); border-radius:12px; padding:13px; margin-bottom:14px;}
+  .k-form input[type=text], .k-form select{width:100%;}
+  .k-f-row{margin-bottom:9px;}
+  .k-f-row:last-child{margin-bottom:0;}
+  .k-f-lbl{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; margin-bottom:4px;}
+  .k-f-2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  @media(max-width:520px){ .k-f-2{grid-template-columns:1fr;} }
+  .k-etqs{display:flex; gap:6px; flex-wrap:wrap;}
+  .k-etq{
+    padding:8px 11px; border-radius:99px; border:1px solid var(--border); background:var(--page);
+    color:var(--ink-2); font-size:11.5px; font-family:inherit; font-weight:var(--w-semi);
+    cursor:pointer; min-height:38px; transition:border-color .15s ease;
+  }
+  .k-etq.on{background:var(--a5); border-color:var(--a5); color:#fff;}
+  .k-act{
+    display:flex; gap:10px; align-items:flex-start; padding:11px 8px;
+    border-bottom:1px solid var(--border);
+  }
+  .k-act:last-child{border-bottom:none;}
+  .k-act-main{flex:1; min-width:0;}
+  .k-act-txt{font-size:14px; line-height:1.45;}
+  .k-act-meta{font-size:11px; color:var(--muted); margin-top:4px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;}
+  .k-act-est{
+    flex:none; min-height:38px; min-width:74px; border-radius:9px; cursor:pointer; font-family:inherit;
+    border:1px solid var(--border); background:var(--page); color:var(--ink-2); font-size:11.5px; font-weight:var(--w-semi);
+  }
+  .k-act-est.listo{border-color:var(--good); color:var(--good);}
+  .k-add{min-height:46px; padding-left:18px; padding-right:18px; font-size:14px;} /* el botón de los 52 sábados */
+  /* línea de Kairós en la vista Hoy: una sola línea, sin competir con las alertas */
+  .k-linea{
+    display:flex; gap:9px; align-items:center; padding:8px 11px; border-radius:10px;
+    font-size:12.5px; color:var(--ink-2); margin-bottom:14px; cursor:pointer;
+    border:1px solid var(--border); border-left:3px solid var(--a5);
+    transition:background .15s ease;
+  }
+  .k-linea:hover{background:var(--page);}
+  .k-linea .l-txt{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .k-linea .l-ir{color:var(--muted); flex:none;}
+</style>
+</head>
+<body data-theme="dark">
+<header>
+  <div>
+    <h1>Sistema de <span class="rojo">Vida</span></h1>
+    <div class="sub" id="header-sub"></div>
+  </div>
+  <button class="icon-btn" id="theme-toggle" title="Cambiar tema claro/oscuro">🌗</button>
+</header>
+<main id="main"></main>
+<nav class="tabs" id="tabs"></nav>
+<dialog id="dlg"></dialog>
+
+<script>
+/* ============================================================
+   SISTEMA DE VIDA — Amzí Vázquez · v3
+   Un solo archivo. Datos en localStorage ('sistemaVida.v1').
+   Tareas por día de semana (hora+duración, n-ésima semana del mes) ·
+   Semana en agenda de 7 días · Misiones por período · Finanzas
+   (movimientos + deudas) · Proyectos medidos por constancia.
+   ============================================================ */
+const LS_KEY = 'sistemaVida.v1';
+const DIAS_L = ['Do','Lu','Ma','Mi','Ju','Vi','Sá'];
+const DIAS_LARGO = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const SEM_L = {1:'1ª sem', 2:'2ª sem', 3:'3ª sem', 4:'4ª sem', 9:'últ. sem'};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const MXN = n => (n<0?'-':'') + '$' + Math.abs(n).toLocaleString('es-MX',{minimumFractionDigits:0, maximumFractionDigits:2});
+
+function defaultProyectos(){
+  return []; // los proyectos se crean desde la app o llegan por la sincronización
+}
+/* Progreso del módulo Kairós. El plan en sí (52 semanas, capítulos, productos…)
+   vive en kairos-plan.json y se carga con fetch: aquí solo va lo que marca él. */
+function kairosVacio(){
+  return {semanas:{}, capitulos:{}, productos:{}, decisiones:{}, libros:{}, activos:[]};
+}
+/* ---------- Datos semilla ---------- */
+function seed(){
+  const t = (nombre, areaId, dias, hora, dur, extra={}) =>
+    Object.assign({id:uid(), nombre, areaId, dias, hora, dur, tipo:'check', semanaMes:null, activa:true}, extra);
+  void t; // constructor disponible para agregar tareas semilla si algún día hace falta
+  return {
+    version:6,
+    areas:[
+      {id:'esp', nombre:'Espiritual', slot:1},
+      {id:'per', nombre:'Personal',   slot:2},
+      {id:'fis', nombre:'Físico',     slot:3},
+      {id:'str', nombre:'Trabajo',    slot:4},
+      {id:'pro', nombre:'Proyectos',  slot:5},
+      {id:'fin', nombre:'Finanzas',   slot:6},
+    ],
+    tareas:[],
+    misiones:[],
+    familias:[],
+    revisitas:[],
+    proyectos: defaultProyectos(),
+    finanzas: {movimientos:[], deudas:[], proyectos:[]},
+    eventuales: [],
+    registro:{},
+    registroMisiones:{},
+    kairos: kairosVacio(),
+  };
+}
+
+/* ---------- Migración ---------- */
+function durPorDefecto(t){
+  const n=t.nombre.toLowerCase();
+  const m=[[/caminata/,120],[/gym/,120],[/reunión entre|reunión fin/,210],[/predicación/,180],
+    [/oración/,12],[/meditar/,15],[/estudio personal/,60],[/adoración/,60],
+    [/preparar asignaciones/,120],[/anahí/,180],[/agregar leads/,90],[/contactar leads/,60],
+    [/subir video/,60],[/ico/,60],[/aprendizaje.*kairós/,60],[/optimizar campañas/,45],
+    [/comidas|gastos/,12],[/despertar/,10],[/rutina matutina/,30],[/ropa/,45],
+    [/acomodadores|jw hub/,18],[/limpieza/,30],[/ducha/,15],[/make/,30]];
+  for(const [re,d] of m) if(re.test(n)) return d;
+  return 30;
+}
+function migrate(s){
+  if(!s.version) return seed();
+  if(s.version===1){
+    for(const t of s.tareas){ if(t.dur==null) t.dur=durPorDefecto(t); if(t.semanaMes===undefined) t.semanaMes=null; }
+    const inv=s.misiones.find(m=>/inventario de literatura/i.test(m.nombre));
+    if(inv){
+      s.misiones=s.misiones.filter(m=>m.id!==inv.id);
+      if(!s.tareas.some(t=>/inventario de literatura/i.test(t.nombre)))
+        s.tareas.push({id:uid(), nombre:'Inventario de literatura — salón', areaId:'esp',
+          dias:[1], hora:'20:00', dur:75, tipo:'check', semanaMes:1, activa:true});
+    }
+    for(const col of ['familias','revisitas']) for(const p of s[col]){
+      if(!p.visitas) p.visitas=p.ultimaVisita?[p.ultimaVisita]:[];
+      delete p.ultimaVisita;
+    }
+    s.version=2;
+  }
+  if(s.version===2){
+    s.proyectos = s.proyectos || defaultProyectos();
+    s.finanzas = s.finanzas || {movimientos:[], deudas:[]};
+    if(!s.misiones.some(m=>/pastoreo/i.test(m.nombre)))
+      s.misiones.push({id:uid(), nombre:'Visita de pastoreo / ánimo a una familia del grupo', areaId:'esp', freq:'semanal', diaLimite:0});
+    if(!s.misiones.some(m=>/revisitas/i.test(m.nombre) && m.freq==='semanal'))
+      s.misiones.push({id:uid(), nombre:'Atender revisitas de las 3 zonas', areaId:'esp', freq:'semanal', diaLimite:0});
+    const pro=s.areas.find(a=>a.id==='pro');
+    if(pro && /proyectos/i.test(pro.nombre)) pro.nombre='Kairós';
+    s.version=3;
+  }
+  if(s.version===3){
+    s.eventuales=[];
+    s.finanzas.proyectos=s.finanzas.proyectos||[];
+    s.version=4;
+  }
+  if(s.version===4){
+    const jw=s.tareas.find(t=>/jw hub/i.test(t.nombre));
+    if(jw && !jw.link) jw.link='https://hub.jw.org';
+    const pas=s.misiones.find(m=>/pastoreo/i.test(m.nombre));
+    if(pas && !pas.diasPermitidos) pas.diasPermitidos=[1,2,3];
+    s.version=5;
+  }
+  if(s.version===5){
+    s.kairos = s.kairos || kairosVacio();
+    s.version=6;
+  }
+  // respaldo defensivo de campos nuevos
+  for(const t of s.tareas){ if(t.dur==null) t.dur=30; if(t.semanaMes===undefined) t.semanaMes=null; }
+  for(const col of ['familias','revisitas']) for(const p of s[col]) if(!p.visitas) p.visitas=[];
+  s.proyectos = s.proyectos || defaultProyectos();
+  s.finanzas = s.finanzas || {movimientos:[], deudas:[]};
+  s.finanzas.proyectos = s.finanzas.proyectos || [];
+  s.eventuales = s.eventuales || [];
+  for(const t of s.tareas) if(t.link===undefined) t.link='';
+  for(const m of s.misiones){ if(m.link===undefined) m.link=''; if(m.diasPermitidos===undefined) m.diasPermitidos=null; }
+  for(const e of s.eventuales) if(e.link===undefined) e.link='';
+  s.kairos = s.kairos || kairosVacio();
+  for(const k of ['semanas','capitulos','productos','decisiones','libros']) s.kairos[k] = s.kairos[k] || {};
+  s.kairos.activos = s.kairos.activos || [];
+  return s;
+}
+
+/* ---------- Plan Kairós (catálogo de solo lectura) ---------- */
+/* Fuente de verdad: kairos-plan.json, junto a este archivo. No se copia
+   dentro de S ni de localStorage: se relee en cada arranque. Si falla
+   (típicamente en file://, donde fetch bloquea el origen), KPLAN queda
+   en null y la vista lo avisa en vez de romperse. */
+let KPLAN = null;
+async function cargarKairos(){
+  try{
+    const r = await fetch('./kairos-plan.json', {cache:'no-cache'});
+    if(r.ok) KPLAN = await r.json();
+  }catch(e){ KPLAN = null; }
+}
+
+/* ---------- Estado ---------- */
+let S;
+function load(){
+  try{ S = JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){ S=null; }
+  eraNuevo = !S;
+  S = S ? migrate(S) : seed();
+  save();
+}
+function save(){
+  S._rev=(S._rev||0)+1;
+  localStorage.setItem(LS_KEY, JSON.stringify(S));
+  if(viaNube()) escribirNube();
+  else escribirArchivo();
+}
+const UI = { tab:'hoy', fecha:hoyStr(), semana:hoyStr(), archivoPendiente:false };
+
+/* ---------- Fechas ---------- */
+function hoyStr(){ return fmtDate(new Date()); }
+function fmtDate(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function parseDate(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function addDays(s,n){ const d=parseDate(s); d.setDate(d.getDate()+n); return fmtDate(d); }
+function diaSemana(s){ return parseDate(s).getDay(); }
+function fechaLarga(s){ return parseDate(s).toLocaleDateString('es-MX',{weekday:'long', day:'numeric', month:'long'}); }
+function fechaCorta(s){ return parseDate(s).toLocaleDateString('es-MX',{day:'numeric', month:'short'}); }
+function diasDesde(s){ if(!s) return null; return Math.floor((parseDate(hoyStr())-parseDate(s))/86400000); }
+function lunesDe(s){ const d=parseDate(s); const off=(d.getDay()+6)%7; d.setDate(d.getDate()-off); return fmtDate(d); }
+function isoWeek(d){
+  const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const day=t.getUTCDay()||7;
+  t.setUTCDate(t.getUTCDate()+4-day);
+  const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+  return t.getUTCFullYear()+'-W'+String(Math.ceil((((t-y0)/86400000)+1)/7)).padStart(2,'0');
+}
+function periodoMision(m,ref){
+  const d=ref||new Date();
+  if(m.freq==='semanal') return isoWeek(d);
+  if(m.freq==='mensual') return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  return d.getFullYear()+'-B'+Math.ceil((d.getMonth()+1)/2);
+}
+function ocurrenciaEnMes(f){ return Math.ceil(parseDate(f).getDate()/7); }
+function esUltimaDelMes(f){
+  const d=parseDate(f);
+  return d.getDate()+7 > new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+}
+function aplicaSemanaMes(t,f){
+  if(!t.semanaMes) return true;
+  if(t.semanaMes===9) return esUltimaDelMes(f);
+  return ocurrenciaEnMes(f)===t.semanaMes;
+}
+
+/* ---------- Dominio ---------- */
+function area(id){ return S.areas.find(a=>a.id===id) || {nombre:'—', slot:1}; }
+function areaColor(a){ return `var(--a${a.slot})`; }
+function tareasDeFecha(f){
+  const dw=diaSemana(f);
+  return S.tareas.filter(t=>t.activa && t.dias.includes(dw) && aplicaSemanaMes(t,f))
+    .sort((a,b)=>(a.hora||'99')<(b.hora||'99')?-1:1);
+}
+function valorTarea(f,id){ return (S.registro[f]||{})[id]; }
+function setValor(f,id,v){
+  if(!S.registro[f]) S.registro[f]={};
+  if(v===false||v===null||v===undefined||v==='') delete S.registro[f][id];
+  else S.registro[f][id]=v;
+  save();
+}
+function cumplTarea(t,f){
+  const v=valorTarea(f,t.id);
+  if(t.tipo==='num') return Math.min((Number(v)||0)/(t.meta||1),1);
+  return v?1:0;
+}
+function eventualesDeFecha(f){
+  return (S.eventuales||[]).filter(e=>e.fecha===f)
+    .sort((a,b)=>(a.hora||'99')<(b.hora||'99')?-1:1);
+}
+function rezagadas(){
+  const hoy=hoyStr();
+  return (S.eventuales||[]).filter(e=>!e.hecha && e.fecha<hoy)
+    .sort((a,b)=>a.fecha<b.fecha?-1:1);
+}
+function pctDia(f,areaId){
+  const ts=tareasDeFecha(f).filter(t=>!areaId||t.areaId===areaId);
+  const evs=eventualesDeFecha(f).filter(e=>!areaId||e.areaId===areaId);
+  const n=ts.length+evs.length;
+  if(!n) return null;
+  return (ts.reduce((s,t)=>s+cumplTarea(t,f),0) + evs.reduce((s,e)=>s+(e.hecha?1:0),0))/n;
+}
+function toggleEventual(id){
+  const e=S.eventuales.find(x=>x.id===id);
+  e.hecha=!e.hecha;
+  e.hechaEl=e.hecha?hoyStr():null;
+  save(); render();
+}
+function borrarEventual(id){
+  const e=S.eventuales.find(x=>x.id===id);
+  if(confirm(`¿Borrar la tarea "${e.nombre}"?`)){
+    S.eventuales=S.eventuales.filter(x=>x.id!==id); save(); render();
+  }
+}
+function editarEventual(id, fechaDef){
+  const e=id?S.eventuales.find(x=>x.id===id):null;
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${e?'Editar tarea de un día':'Nueva tarea de un día'}</h3>
+    <div class="form-row"><label>Nombre</label><input id="f-nombre" value="${e?esc(e.nombre):''}"></div>
+    <div class="form-row"><label>Área</label><select id="f-area">
+      ${S.areas.map(a=>`<option value="${a.id}" ${e&&e.areaId===a.id?'selected':''}>${esc(a.nombre)}</option>`).join('')}
+    </select></div>
+    <div class="form-row form-2col">
+      <div><label>Fecha</label><input id="f-fecha" type="date" value="${e?e.fecha:(fechaDef||hoyStr())}"></div>
+      <div><label>Hora (opcional)</label><input id="f-hora" type="time" value="${e?.hora||''}"></div>
+    </div>
+    <div class="form-row"><label>Enlace directo (URL opcional)</label>
+      <input id="f-link" placeholder="https://…" value="${e?esc(e.link||''):''}"></div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarEventual('${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function guardarEventual(id){
+  const nombre=$('#f-nombre').value.trim();
+  const fecha=$('#f-fecha').value;
+  if(!nombre||!fecha){ alert('Ponle nombre y fecha.'); return; }
+  const data={nombre, areaId:$('#f-area').value, fecha, hora:$('#f-hora').value||'', link:$('#f-link').value.trim()};
+  if(id) Object.assign(S.eventuales.find(x=>x.id===id), data);
+  else S.eventuales.push(Object.assign({id:uid(), hecha:false, hechaEl:null}, data));
+  save(); $('#dlg').close(); render();
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function linkBtn(u){
+  return u?`<button class="w-edit" style="opacity:.8" title="Abrir enlace de esta actividad"
+    onclick="event.stopPropagation();window.open('${esc(u)}','_blank')">🔗</button>`:'';
+}
+
+/* ============================================================ RENDER ============================================================ */
+const $=sel=>document.querySelector(sel);
+function render(){
+  $('#header-sub').textContent=fechaLarga(hoyStr());
+  renderTabs();
+  const m=$('#main');
+  m.classList.toggle('wide', UI.tab==='semana');
+  if(UI.tab==='hoy') m.innerHTML=vistaHoy();
+  else if(UI.tab==='semana') m.innerHTML=vistaSemana();
+  else if(UI.tab==='progreso') m.innerHTML=vistaProgreso();
+  else if(UI.tab==='misiones') m.innerHTML=vistaMisiones();
+  else if(UI.tab==='finanzas') m.innerHTML=vistaFinanzas();
+  else if(UI.tab==='proyectos') m.innerHTML=UI.proyDetalle?vistaProyectoDetalle():vistaProyectos();
+  else if(UI.tab==='kairos') m.innerHTML=vistaKairos();
+  else m.innerHTML=vistaGestionar();
+}
+function renderTabs(){
+  const tabs=[['hoy','☀️','Hoy'],['semana','📅','Semana'],['progreso','📈','Progreso'],['misiones','🎯','Misiones'],
+    ['finanzas','💰','Finanzas'],['proyectos','🚀','Proyectos'],['kairos','📖','Kairós'],['gestionar','⚙️','Gestionar']];
+  $('#tabs').innerHTML=tabs.map(([id,ico,lbl])=>
+    `<button class="${UI.tab===id?'active':''}" onclick="setTab('${id}')"><span class="ico">${ico}</span>${lbl}</button>`).join('');
+}
+function setTab(t){ UI.tab=t; UI.proyDetalle=null; render(); window.scrollTo(0,0); }
+
+/* ---------- Vista: HOY ---------- */
+function vistaHoy(){
+  const f=UI.fecha;
+  const tareas=tareasDeFecha(f);
+  const pct=pctDia(f);
+  const esFuturo=f>hoyStr();
+  let html=`
+    <div class="fecha-nav">
+      <button class="icon-btn" onclick="moverFecha(-1)">‹</button>
+      <div class="fecha">${fechaLarga(f)}${f===hoyStr()?' · hoy':''}</div>
+      <button class="icon-btn" onclick="moverFecha(1)">›</button>
+      ${f!==hoyStr()?`<button class="icon-btn" onclick="irHoy()">Hoy</button>`:''}
+    </div>`;
+  html+=`<div class="card"><div class="ring-wrap">
+    ${anillo(pct===null?0:pct)}
+    <div class="ring-txt">
+      <div class="big">${pct===null?'—':Math.round(pct*100)+'%'}</div>
+      <div class="lbl">${tareas.filter(t=>cumplTarea(t,f)>=1).length} de ${tareas.length} tareas completas</div>
+    </div>
+  </div></div>`;
+  html+=lineaKairosHoy(f);
+  const alertas=alertasHoy();
+  if(alertas.length && f===hoyStr()){
+    html+=`<div class="card"><h2>Atención <span class="hint">· marca ✓ o edita ✎ directo desde aquí</span></h2>${alertas.join('')}</div>`;
+  }
+  const rez=rezagadas();
+  if(rez.length && f===hoyStr()){
+    html+=`<div class="card"><h2 style="color:var(--critical)">Rezagadas <span class="hint">· tareas de días pasados sin completar</span></h2>`;
+    for(const e of rez){
+      const a=area(e.areaId);
+      html+=`<div class="task" style="border-left:3px solid var(--critical)">
+        <div class="chk" onclick="toggleEventual('${e.id}')"></div>
+        <div class="t-name" onclick="toggleEventual('${e.id}')">📌 ${esc(e.nombre)}
+          <span class="tag" style="color:var(--critical);border-color:var(--critical)">${fechaCorta(e.fecha)}</span></div>
+        <div class="row-actions">
+          <button class="btn small ghost" onclick="editarEventual('${e.id}')">✎</button>
+          <button class="btn small ghost" onclick="borrarEventual('${e.id}')">🗑</button>
+        </div>
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  const evsDia=eventualesDeFecha(f);
+  html+=`<div class="card"><div class="section-head"><h2>Tareas del día ${esFuturo?'<span class="hint">(día futuro)</span>':''}</h2>
+    <button class="btn small" onclick="editarEventual('','${f}')">＋ Tarea de este día</button></div>`;
+  if(!tareas.length && !evsDia.length) html+=`<div class="empty">No hay tareas programadas para este día.</div>`;
+  for(const a of S.areas){
+    const ts=tareas.filter(t=>t.areaId===a.id);
+    const evsA=evsDia.filter(e=>e.areaId===a.id);
+    if(!ts.length && !evsA.length) continue;
+    html+=`<div class="area-title"><span class="dot" style="background:${areaColor(a)}"></span>${esc(a.nombre)}</div>`;
+    for(const e of evsA){
+      html+=`<div class="task ${e.hecha?'done':''}">
+        <div class="chk" onclick="toggleEventual('${e.id}')">${e.hecha?'✓':''}</div>
+        <div class="t-name" onclick="toggleEventual('${e.id}')">📌 ${esc(e.nombre)} <span class="tag">único</span></div>
+        <div class="t-time">${e.hora||''}</div>
+        ${linkBtn(e.link)}
+        <button class="w-edit" style="opacity:.7" onclick="editarEventual('${e.id}')">✎</button>
+      </div>`;
+    }
+    for(const t of ts){
+      const v=valorTarea(f,t.id);
+      if(t.tipo==='num'){
+        const num=Number(v)||0;
+        const p=Math.min(num/(t.meta||1),1);
+        html+=`<div class="task ${p>=1?'done':''}">
+          <div class="chk" style="border-color:${p>=1?'var(--good)':'var(--baseline)'}">${p>=1?'✓':''}</div>
+          <div class="t-name">${esc(t.nombre)}
+            <div class="mini-bar"><div style="width:${p*100}%;background:${areaColor(a)}"></div></div>
+          </div>
+          <div class="num-ctrl">
+            <input type="number" min="0" value="${num||''}" placeholder="0" ${esFuturo?'disabled':''}
+              onchange="setNum('${t.id}', this.value)">
+            <span class="meta-lbl">/ ${t.meta} ${esc(t.unidad||'')}</span>
+          </div>
+          ${linkBtn(t.link)}
+        </div>`;
+      } else {
+        html+=`<div class="task ${v?'done':''}" ${esFuturo?'':`onclick="toggle('${t.id}')"`}>
+          <div class="chk">${v?'✓':''}</div>
+          <div class="t-name">${esc(t.nombre)}${t.semanaMes?` <span class="tag">${SEM_L[t.semanaMes]}</span>`:''}</div>
+          <div class="t-time">${t.hora||''}</div>
+          ${linkBtn(t.link)}
+        </div>`;
+      }
+    }
+  }
+  html+=`</div>`;
+  return html;
+}
+function anillo(p){
+  const r=34,c=2*Math.PI*r;
+  return `<svg width="88" height="88" viewBox="0 0 88 88">
+    <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--grid)" stroke-width="9"/>
+    <circle cx="44" cy="44" r="${r}" fill="none" stroke="${p>=1?'var(--good)':'var(--accent)'}" stroke-width="9"
+      stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 44 44)"
+      style="transition:stroke-dasharray .4s ease"/>
+  </svg>`;
+}
+function alertasHoy(){
+  const out=[];
+  if(UI.archivoPendiente){
+    out.push(`<div class="alert"><span>🔄</span>
+      <span class="a-txt">Sincronización con <b>datos.json</b> pausada (el navegador pide permiso de nuevo).</span>
+      <button class="btn small" onclick="reactivarArchivo()">Reactivar</button></div>`);
+  }
+  const diaMes=new Date().getDate();
+  const dw=new Date().getDay();
+  const permitidaHoy=m=>!m.diasPermitidos || !m.diasPermitidos.length || m.diasPermitidos.includes(dw);
+  for(const m of S.misiones){
+    const per=periodoMision(m);
+    if((S.registroMisiones[per]||{})[m.id]) continue;
+    if(!permitidaHoy(m)) continue; // hoy no es día para esta misión
+    if(m.freq==='mensual' && m.diaLimite && diaMes>=m.diaLimite-2 && m.diaLimite<28){
+      const tarde=diaMes>m.diaLimite;
+      out.push(`<div class="alert ${tarde?'late':''}">
+        <span>${tarde?'🔴':'⏰'}</span>
+        <span class="a-txt"><b>${esc(m.nombre)}</b> — límite el día ${m.diaLimite}${tarde?' (¡vencida!)':''}</span>
+        <div class="row-actions">
+          ${linkBtn(m.link)}
+          <button class="btn small" onclick="toggleMision('${m.id}')">✓ Hecha</button>
+          <button class="btn small ghost" onclick="editarMision('${m.id}')">✎</button>
+        </div></div>`);
+    } else if(m.freq==='semanal' && m.diasPermitidos && m.diasPermitidos.length){
+      out.push(`<div class="alert">
+        <span>📆</span>
+        <span class="a-txt"><b>${esc(m.nombre)}</b> — hoy es día para hacerla</span>
+        <div class="row-actions">
+          ${linkBtn(m.link)}
+          <button class="btn small" onclick="toggleMision('${m.id}')">✓ Hecha</button>
+          <button class="btn small ghost" onclick="editarMision('${m.id}')">✎</button>
+        </div></div>`);
+    }
+  }
+  // familias: los recordatorios solo aparecen en los días permitidos de la misión de pastoreo
+  const pastoreo=S.misiones.find(m=>/pastoreo/i.test(m.nombre));
+  const diasVisita=(pastoreo&&pastoreo.diasPermitidos&&pastoreo.diasPermitidos.length)?pastoreo.diasPermitidos:[0,1,2,3,4,5,6];
+  if(diasVisita.includes(dw)){
+    for(const fam of S.familias){
+      const d=diasDesde(fam.visitas[fam.visitas.length-1]);
+      if(d===null||d>60){
+        out.push(`<div class="alert">
+          <span>🏠</span>
+          <span class="a-txt"><b>${esc(fam.nombre)}</b>: ${d===null?'sin visita registrada':'hace '+d+' días de la última visita'} (meta: cada 2 meses)</span>
+          <button class="btn small" onclick="visitar('familias','${fam.id}')">✓ Visitada hoy</button></div>`);
+        if(out.length>=6) break;
+      }
+    }
+  }
+  return out.slice(0,6);
+}
+function moverFecha(n){ UI.fecha=addDays(UI.fecha,n); render(); }
+function irHoy(){ UI.fecha=hoyStr(); render(); }
+function toggle(id){ const v=valorTarea(UI.fecha,id); setValor(UI.fecha,id,v?false:true); render(); }
+function setNum(id,v){ setValor(UI.fecha,id,v===''?false:Number(v)); render(); }
+
+/* ---------- Vista: SEMANA (agenda de 7 días editable) ---------- */
+function vistaSemana(){
+  const lunes=lunesDe(UI.semana);
+  const dias=[...Array(7)].map((_,i)=>addDays(lunes,i));
+  const hoy=hoyStr();
+  let html=`
+    <div class="fecha-nav" style="max-width:1200px;margin-left:auto;margin-right:auto">
+      <button class="icon-btn" onclick="moverSemana(-1)">‹</button>
+      <div class="fecha">${fechaCorta(dias[0])} — ${fechaCorta(dias[6])}</div>
+      <button class="icon-btn" onclick="moverSemana(1)">›</button>
+      ${lunesDe(hoy)!==lunes?`<button class="icon-btn" onclick="UI.semana=hoyStr();render()">Hoy</button>`:''}
+    </div>
+    <div class="week-wrap"><div class="week">`;
+  for(const f of dias){
+    const d=parseDate(f);
+    const ts=tareasDeFecha(f);
+    const pct=pctDia(f);
+    const esFuturo=f>hoy;
+    html+=`<div class="wday ${f===hoy?'today':''}">
+      <div class="wday-head">
+        <div class="wd">${d.toLocaleDateString('es-MX',{weekday:'long'})}</div>
+        <div class="dnum">${d.getDate()}</div>
+        <div class="wday-pct">${pct===null?'':Math.round(pct*100)+'% completado'}
+          <button class="w-edit" style="opacity:.6" title="Agregar tarea de este día" onclick="editarEventual('','${f}')">＋</button>
+        </div>
+      </div>`;
+    if(!ts.length && !eventualesDeFecha(f).length) html+=`<div class="empty" style="font-size:11px">Sin tareas</div>`;
+    for(const t of ts){
+      const a=area(t.areaId);
+      const done=cumplTarea(t,f)>=1;
+      const v=valorTarea(f,t.id);
+      if(t.tipo==='num'){
+        const num=Number(v)||0;
+        html+=`<div class="wtask ${done?'done':''}" style="border-left-color:${areaColor(a)}">
+          <div class="wchk" ${done?`style="background:var(--good);border-color:var(--good)"`:''}>${done?'✓':''}</div>
+          <div class="w-body">
+            <div class="w-n">${esc(t.nombre)}</div>
+            <div class="w-t">${t.hora||''} · meta ${t.meta} ${esc(t.unidad||'')}</div>
+            <input type="number" min="0" value="${num||''}" placeholder="0" ${esFuturo?'disabled':''}
+              onclick="event.stopPropagation()" onchange="setValor('${f}','${t.id}',this.value===''?false:Number(this.value));render()">
+          </div>
+          ${linkBtn(t.link)}<button class="w-edit" title="Editar tarea" onclick="event.stopPropagation();editarTarea('${t.id}')">✎</button>
+        </div>`;
+      } else {
+        html+=`<div class="wtask ${done?'done':''}" style="border-left-color:${areaColor(a)}"
+          ${esFuturo?'':`onclick="toggleFecha('${t.id}','${f}')"`}>
+          <div class="wchk">${done?'✓':''}</div>
+          <div class="w-body">
+            <div class="w-n">${esc(t.nombre)}${t.semanaMes?` <span class="tag">${SEM_L[t.semanaMes]}</span>`:''}</div>
+            <div class="w-t">${t.hora||'s/h'}${t.hora?` · ${t.dur||30}m`:''}</div>
+          </div>
+          ${linkBtn(t.link)}<button class="w-edit" title="Editar tarea" onclick="event.stopPropagation();editarTarea('${t.id}')">✎</button>
+        </div>`;
+      }
+    }
+    for(const e of eventualesDeFecha(f)){
+      const a=area(e.areaId);
+      const rezE=!e.hecha && f<hoy;
+      html+=`<div class="wtask ${e.hecha?'done':''}" style="border-left-color:${rezE?'var(--critical)':areaColor(a)}"
+        ${f>hoy?'':`onclick="toggleEventual('${e.id}')"`}>
+        <div class="wchk">${e.hecha?'✓':''}</div>
+        <div class="w-body">
+          <div class="w-n">📌 ${esc(e.nombre)}</div>
+          <div class="w-t">${e.hora||'único'}${rezE?' · rezagada':''}</div>
+        </div>
+        ${linkBtn(e.link)}<button class="w-edit" onclick="event.stopPropagation();editarEventual('${e.id}')">✎</button>
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  html+=`</div></div>
+  <div class="note" style="max-width:1200px;margin:8px auto 0">Clic en una tarea = marcar/desmarcar ese día · ✎ = editar nombre, día, hora, duración (aplica a la tarea en toda la semana) · el borde de color indica el área.</div>`;
+  return html;
+}
+function moverSemana(n){ UI.semana=addDays(UI.semana,n*7); render(); }
+function toggleFecha(id,f){
+  if(f>hoyStr()) return;
+  const v=valorTarea(f,id);
+  setValor(f,id,v?false:true);
+  render();
+}
+
+/* ---------- Vista: PROGRESO ---------- */
+function vistaProgreso(){
+  let html='';
+  html+=`<div class="card"><h2>Cumplimiento diario <span class="hint">· últimos 30 días</span></h2>${chartDiario30()}</div>`;
+  html+=`<div class="grid-2">`;
+  html+=`<div class="card"><h2>Por área <span class="hint">· últimos 7 días</span></h2>${chartAreas7()}</div>`;
+  html+=`<div class="card"><h2>Rachas actuales 🔥</h2>${chartRachas()}</div>`;
+  html+=`</div>`;
+  html+=`<div class="card"><h2>Mapa de constancia <span class="hint">· últimas 12 semanas</span></h2>${chartHeatmap()}
+    <div class="legend"><span>Menos</span>
+      <span class="dot" style="background:var(--grid)"></span>
+      <span class="dot" style="background:var(--seq-1)"></span>
+      <span class="dot" style="background:var(--seq-3)"></span>
+      <span class="dot" style="background:var(--seq-5)"></span>
+    <span>Más</span></div></div>`;
+  html+=`<div class="grid-2">`;
+  html+=`<div class="card"><h2>Calorías <span class="hint">· últimos 14 días · meta 1,900 kcal</span></h2>${chartNum14('Registro de comidas (kcal)',1900)}</div>`;
+  html+=`<div class="card"><h2>Leads Stratium <span class="hint">· últimos 14 días · meta 50/día</span></h2>${chartLeads14()}</div>`;
+  html+=`</div>`;
+  return html;
+}
+function chartDiario30(areaId){
+  const W=680,H=180,pad={l:34,r:6,t:10,b:22};
+  const n=30,hoy=hoyStr();
+  const iw=(W-pad.l-pad.r)/n;
+  let bars='',labels='';
+  for(let i=0;i<n;i++){
+    const f=addDays(hoy,i-(n-1));
+    const p=pctDia(f,areaId);
+    const x=pad.l+i*iw;
+    if(p!==null){
+      const h=Math.max(2,(H-pad.t-pad.b)*p);
+      const y=H-pad.b-h;
+      bars+=`<rect x="${x+1}" y="${y}" width="${iw-2}" height="${h}" rx="3" fill="${p>=0.8?'var(--seq-4)':'var(--seq-2)'}">
+        <title>${fechaLarga(f)}: ${Math.round(p*100)}%</title></rect>`;
+    }
+    if(i%5===4||i===0)
+      labels+=`<text x="${x+iw/2}" y="${H-6}" font-size="9" fill="var(--muted)" text-anchor="middle">${f.slice(8)}/${f.slice(5,7)}</text>`;
+  }
+  let grid='';
+  for(const g of [0,.5,1]){
+    const y=H-pad.b-(H-pad.t-pad.b)*g;
+    grid+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>
+      <text x="${pad.l-5}" y="${y+3}" font-size="9" fill="var(--muted)" text-anchor="end">${g*100}%</text>`;
+  }
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${grid}${bars}${labels}
+    <line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="var(--baseline)"/></svg>`;
+}
+function chartAreas7(){
+  const hoy=hoyStr();
+  let html='<div>';
+  for(const a of S.areas){
+    let sum=0,cnt=0;
+    for(let i=0;i<7;i++){
+      const p=pctDia(addDays(hoy,-i),a.id);
+      if(p!==null){ sum+=p; cnt++; }
+    }
+    const p=cnt?sum/cnt:0;
+    html+=`<div style="margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+        <span style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:${areaColor(a)}"></span>${esc(a.nombre)}</span>
+        <b style="font-variant-numeric:tabular-nums">${Math.round(p*100)}%</b>
+      </div>
+      <div class="mini-bar" style="height:8px"><div style="width:${p*100}%;background:${areaColor(a)}"></div></div>
+    </div>`;
+  }
+  return html+'</div>';
+}
+function chartRachas(areaId){
+  const hoy=hoyStr();
+  const rachas=[];
+  for(const t of S.tareas.filter(t=>t.activa && (!areaId||t.areaId===areaId))){
+    let streak=0,f=hoy;
+    if(cumplTarea(t,f)<1 || !t.dias.includes(diaSemana(f)) || !aplicaSemanaMes(t,f)) f=addDays(f,-1);
+    for(let i=0;i<180;i++){
+      if(!t.dias.includes(diaSemana(f)) || !aplicaSemanaMes(t,f)){ f=addDays(f,-1); continue; }
+      if(cumplTarea(t,f)>=1){ streak++; f=addDays(f,-1); }
+      else break;
+    }
+    if(streak>0) rachas.push({t,streak});
+  }
+  rachas.sort((a,b)=>b.streak-a.streak);
+  if(!rachas.length) return `<div class="empty">Completa tareas varios días seguidos para ver tus rachas aquí.</div>`;
+  return `<div class="streaks">`+rachas.slice(0,8).map(r=>{
+    const a=area(r.t.areaId);
+    return `<div class="streak-row"><span class="dot" style="background:${areaColor(a)}"></span>
+      <span class="s-name">${esc(r.t.nombre)}</span><span class="s-val">🔥 ${r.streak}</span></div>`;
+  }).join('')+`</div>`;
+}
+function chartHeatmap(){
+  const cell=13,gap=3,semanas=12;
+  const hoy=parseDate(hoyStr());
+  const fin=new Date(hoy); fin.setDate(fin.getDate()+(7-(fin.getDay()||7)));
+  const W=semanas*(cell+gap)+30,H=7*(cell+gap)+16;
+  let cells='';
+  for(let w=0;w<semanas;w++){
+    for(let d=0;d<7;d++){
+      const dt=new Date(fin); dt.setDate(dt.getDate()-(semanas-1-w)*7-(6-d));
+      const f=fmtDate(dt);
+      if(f>hoyStr()) continue;
+      const p=pctDia(f);
+      let fill='var(--grid)';
+      if(p!==null) fill = p>=0.85?'var(--seq-5)' : p>=0.6?'var(--seq-3)' : p>0?'var(--seq-1)' : 'var(--grid)';
+      cells+=`<rect x="${30+w*(cell+gap)}" y="${d*(cell+gap)}" width="${cell}" height="${cell}" rx="3" fill="${fill}">
+        <title>${fechaLarga(f)}: ${p===null?'sin tareas':Math.round(p*100)+'%'}</title></rect>`;
+    }
+  }
+  let dias='';
+  ['Lu','Mi','Vi'].forEach((l,i)=>{
+    dias+=`<text x="0" y="${(i*2)*(cell+gap)+cell-2}" font-size="9" fill="var(--muted)">${l}</text>`;
+  });
+  return `<div style="overflow-x:auto"><svg width="${W}" height="${H}" style="display:block">${dias}${cells}</svg></div>`;
+}
+function chartNum14(nombreTarea,meta){
+  const t=S.tareas.find(x=>x.nombre===nombreTarea);
+  if(!t) return `<div class="empty">Tarea no encontrada.</div>`;
+  return lineChart14([{t,color:'var(--a3)',label:t.unidad||''}],meta);
+}
+function chartLeads14(){
+  const t1=S.tareas.find(x=>x.nombre==='Agregar leads al CRM');
+  const t2=S.tareas.find(x=>x.nombre==='Contactar leads');
+  if(!t1||!t2) return `<div class="empty">Tareas de leads no encontradas.</div>`;
+  return lineChart14([{t:t1,color:'var(--a4)',label:'Agregados'},{t:t2,color:'var(--a1)',label:'Contactados'}],50)
+    +`<div class="legend"><span><span class="dot" style="background:var(--a4)"></span>Agregados</span>
+      <span><span class="dot" style="background:var(--a1)"></span>Contactados</span></div>`;
+}
+function lineChart14(series,meta){
+  const W=330,H=150,pad={l:34,r:8,t:10,b:20};
+  const hoy=hoyStr(),n=14;
+  let max=meta*1.15;
+  for(const s of series) for(let i=0;i<n;i++){
+    const v=Number(valorTarea(addDays(hoy,i-(n-1)),s.t.id))||0;
+    if(v>max) max=v*1.1;
+  }
+  const x=i=>pad.l+i*(W-pad.l-pad.r)/(n-1);
+  const y=v=>H-pad.b-(H-pad.t-pad.b)*(v/max);
+  let out='';
+  for(const g of [0,meta]){
+    out+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(g)}" y2="${y(g)}"
+      stroke="${g===meta?'var(--muted)':'var(--baseline)'}" stroke-width="1" ${g===meta?'stroke-dasharray="4 3"':''}/>
+      <text x="${pad.l-5}" y="${y(g)+3}" font-size="9" fill="var(--muted)" text-anchor="end">${g}</text>`;
+  }
+  for(const s of series){
+    let path='',dots='';
+    for(let i=0;i<n;i++){
+      const f=addDays(hoy,i-(n-1));
+      const raw=valorTarea(f,s.t.id);
+      const v=Number(raw)||0;
+      path+=(path?' L':'M')+` ${x(i)} ${y(v)}`;
+      if(raw!==undefined&&raw!==false)
+        dots+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}" stroke="var(--surface-1)" stroke-width="2">
+          <title>${fechaLarga(f)}: ${v} ${esc(s.label||'')}</title></circle>`;
+    }
+    out+=`<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2"/>`+dots;
+  }
+  for(const i of [0,6,13]){
+    const f=addDays(hoy,i-(n-1));
+    out+=`<text x="${x(i)}" y="${H-5}" font-size="9" fill="var(--muted)" text-anchor="middle">${f.slice(8)}/${f.slice(5,7)}</text>`;
+  }
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${out}</svg>`;
+}
+
+/* ---------- Vista: MISIONES ---------- */
+function vistaMisiones(){
+  let html='';
+  html+=`<div class="card"><h2>Misiones por área <span class="hint">· clic para marcar / desmarcar · semanales se renuevan cada lunes</span></h2>`;
+  let alguna=false;
+  for(const a of S.areas){
+    const ms=S.misiones.filter(m=>m.areaId===a.id);
+    if(!ms.length) continue;
+    alguna=true;
+    const hechas=ms.filter(m=>(S.registroMisiones[periodoMision(m)]||{})[m.id]).length;
+    html+=`<div class="area-title"><span class="dot" style="background:${areaColor(a)}"></span>${esc(a.nombre)}
+      <span style="margin-left:auto;font-weight:var(--w-normal);text-transform:none">${hechas}/${ms.length}</span></div>`;
+    for(const m of ms){
+      const per=periodoMision(m);
+      const done=(S.registroMisiones[per]||{})[m.id];
+      const diaMes=new Date().getDate();
+      const vencida=m.freq==='mensual'&&m.diaLimite&&m.diaLimite<28&&diaMes>m.diaLimite&&!done;
+      html+=`<div class="mision task ${done?'done':''}" onclick="toggleMision('${m.id}')">
+        <div class="chk">${done?'✓':''}</div>
+        <div class="t-name">${esc(m.nombre)}</div>
+        <span class="tag">${m.freq}</span>
+        ${m.diasPermitidos&&m.diasPermitidos.length?`<span class="tag">${[1,2,3,4,5,6,0].filter(d=>m.diasPermitidos.includes(d)).map(d=>DIAS_L[d]).join('·')}</span>`:''}
+        ${m.freq==='mensual'&&m.diaLimite&&m.diaLimite<28?`<span class="m-due ${vencida?'vencida':''}">día ${m.diaLimite}</span>`:''}
+        ${linkBtn(m.link)}
+        <button class="w-edit" style="opacity:.7" title="Editar" onclick="event.stopPropagation();editarMision('${m.id}')">✎</button>
+      </div>`;
+    }
+  }
+  if(!alguna) html+=`<div class="empty">Sin misiones. Agrega desde Gestionar.</div>`;
+  html+=`<div class="note">Semanales se reinician cada lunes · mensuales el día 1 · bimestrales por bimestre (jul–ago, sep–oct…).</div></div>`;
+  html+=`<div class="card"><h2>Familias del Grupo 2 <span class="hint">· visita de ánimo cada 2 meses · Espiritual</span></h2>`;
+  const ult=p=>p.visitas[p.visitas.length-1];
+  const fams=[...S.familias].sort((a,b)=>(diasDesde(ult(a))??9999)<(diasDesde(ult(b))??9999)?1:-1);
+  for(const fam of fams) html+=personaRow('familias',fam);
+  html+=`</div>`;
+  html+=`<div class="card"><h2>Revisitas de predicación <span class="hint">· por zona · Espiritual</span></h2>`;
+  const revs=[...S.revisitas].sort((a,b)=>a.zona<b.zona?-1:1);
+  for(const r of revs) html+=personaRow('revisitas',r);
+  html+=`</div>`;
+  return html;
+}
+function personaRow(col,p){
+  const last=p.visitas[p.visitas.length-1];
+  const d=diasDesde(last);
+  const overdue = col==='familias' ? (d===null||d>60) : (d===null||d>14);
+  const esHoy = last===hoyStr();
+  return `<div class="persona">
+    <div class="p-info">
+      <div class="p-name">${esc(p.nombre)}${p.zona?` <span class="tag">${esc(p.zona)}</span>`:''}</div>
+      ${p.nota?`<div class="p-nota">${esc(p.nota)}</div>`:''}
+    </div>
+    <div class="p-since ${overdue?'overdue':''}">${d===null?'sin registro':d===0?'hoy':'hace '+d+' d'}</div>
+    ${esHoy
+      ?`<button class="btn small ghost" onclick="desvisitar('${col}','${p.id}')">↩ Deshacer</button>`
+      :`<button class="btn small ghost" onclick="visitar('${col}','${p.id}')">✓ Hoy</button>`}
+  </div>`;
+}
+function toggleMision(id){
+  const m=S.misiones.find(x=>x.id===id);
+  const per=periodoMision(m);
+  if(!S.registroMisiones[per]) S.registroMisiones[per]={};
+  if(S.registroMisiones[per][id]) delete S.registroMisiones[per][id];
+  else S.registroMisiones[per][id]=true;
+  save(); render();
+}
+function visitar(col,id){ S[col].find(x=>x.id===id).visitas.push(hoyStr()); save(); render(); }
+function desvisitar(col,id){ S[col].find(x=>x.id===id).visitas.pop(); save(); render(); }
+
+/* ---------- Vista: FINANZAS ---------- */
+function mesActual(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function vistaFinanzas(){
+  const mes=mesActual();
+  const movs=S.finanzas.movimientos;
+  const delMes=movs.filter(m=>m.fecha.startsWith(mes));
+  const ing=delMes.filter(m=>m.tipo==='ingreso').reduce((s,m)=>s+m.monto,0);
+  const gas=delMes.filter(m=>m.tipo==='gasto').reduce((s,m)=>s+m.monto,0);
+  const ingT=movs.filter(m=>m.tipo==='ingreso').reduce((s,m)=>s+m.monto,0);
+  const gasT=movs.filter(m=>m.tipo==='gasto').reduce((s,m)=>s+m.monto,0);
+  const deudaTotal=S.finanzas.deudas.reduce((s,d)=>s+Math.max(0,d.total-d.abonos.reduce((x,a)=>x+a.monto,0)),0);
+  let html=`<div class="card"><h2>Balance de ${new Date().toLocaleDateString('es-MX',{month:'long', year:'numeric'})}</h2>
+    <div class="fin-resumen">
+      <div class="fin-stat"><div class="f-lbl">Ingresos del mes</div><div class="f-val f-pos">${MXN(ing)}</div></div>
+      <div class="fin-stat"><div class="f-lbl">Gastos del mes</div><div class="f-val f-neg">${MXN(gas)}</div></div>
+      <div class="fin-stat"><div class="f-lbl">Balance del mes</div><div class="f-val ${ing-gas>=0?'f-pos':'f-neg'}">${MXN(ing-gas)}</div></div>
+      <div class="fin-stat"><div class="f-lbl">Balance histórico</div><div class="f-val ${ingT-gasT>=0?'f-pos':'f-neg'}">${MXN(ingT-gasT)}</div></div>
+      ${deudaTotal>0?`<div class="fin-stat"><div class="f-lbl">Deuda pendiente</div><div class="f-val f-neg">${MXN(deudaTotal)}</div></div>`:''}
+    </div></div>`;
+  html+=`<div class="card"><h2>Registrar movimiento</h2>
+    <div class="quick-add">
+      <input type="text" id="fin-con" placeholder="Concepto (ej. quincena, súper…)">
+      <input type="number" id="fin-monto" placeholder="Monto" min="0" step="0.01">
+      <select id="fin-tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
+      <input type="date" id="fin-fecha" value="${hoyStr()}">
+      <button class="btn" onclick="agregarMov()">+ Agregar</button>
+    </div>`;
+  const lista=[...movs].sort((a,b)=>a.fecha<b.fecha?1:-1).slice(0,30);
+  if(!lista.length) html+=`<div class="empty">Sin movimientos aún. Registra tu primer ingreso o gasto arriba.</div>`;
+  for(const m of lista){
+    html+=`<div class="mov">
+      <span class="mv-fecha">${fechaCorta(m.fecha)}</span>
+      <span class="mv-con">${esc(m.concepto)}</span>
+      <span class="mv-monto ${m.tipo==='ingreso'?'f-pos':'f-neg'}">${m.tipo==='ingreso'?'+':'−'}${MXN(m.monto)}</span>
+      <button class="btn small ghost" onclick="borrarMov('${m.id}')">🗑</button>
+    </div>`;
+  }
+  if(movs.length>30) html+=`<div class="note">Mostrando los 30 más recientes de ${movs.length}.</div>`;
+  html+=`</div>`;
+  html+=`<div class="card"><div class="section-head"><h2>Deudas <span class="hint">· registra abonos y ve cómo se saldan</span></h2>
+    <button class="btn small" onclick="editarDeuda()">+ Nueva deuda</button></div>`;
+  if(!S.finanzas.deudas.length) html+=`<div class="empty">Sin deudas registradas. 🎉</div>`;
+  for(const d of S.finanzas.deudas){
+    const abonado=d.abonos.reduce((s,a)=>s+a.monto,0);
+    const rest=Math.max(0,d.total-abonado);
+    const p=Math.min(abonado/d.total,1);
+    html+=`<div class="deuda">
+      <div class="d-head">
+        <div class="d-name">${esc(d.nombre)} ${rest===0?'<span class="tag" style="color:var(--good);border-color:var(--good)">saldada ✓</span>':''}</div>
+        <div class="d-nums">${MXN(abonado)} / ${MXN(d.total)} · restan <b>${MXN(rest)}</b></div>
+        <div class="row-actions">
+          ${rest>0?`<button class="btn small" onclick="abonar('${d.id}')">+ Abono</button>`:''}
+          <button class="btn small ghost" onclick="editarDeuda('${d.id}')">✎</button>
+          <button class="btn small ghost" onclick="borrarDeuda('${d.id}')">🗑</button>
+        </div>
+      </div>
+      <div class="mini-bar" style="height:8px"><div style="width:${p*100}%;background:${rest===0?'var(--good)':'var(--accent)'}"></div></div>
+    </div>`;
+  }
+  html+=`</div>`;
+  // ---- Proyectos financieros (casa, boda…) ----
+  html+=`<div class="card"><div class="section-head">
+    <h2>Proyectos financieros <span class="hint">· casa, boda, metas grandes</span></h2>
+    <button class="btn small" onclick="editarFinProyecto()">+ Nuevo proyecto</button></div>`;
+  if(!S.finanzas.proyectos.length) html+=`<div class="empty">Crea tu primer proyecto (ej. "Casa para mamá") y lleva su radiografía: cosas por comprar, ahorros y gastos.</div>`;
+  for(const fp of S.finanzas.proyectos){
+    const costo=fp.items.reduce((s,i)=>s+i.costo,0);
+    const comprado=fp.items.filter(i=>i.comprado).reduce((s,i)=>s+i.costo,0);
+    const aportes=fp.movs.filter(m=>m.tipo==='aporte').reduce((s,m)=>s+m.monto,0);
+    const gastos=fp.movs.filter(m=>m.tipo==='gasto').reduce((s,m)=>s+m.monto,0);
+    const fondo=aportes-gastos;
+    const avance=costo>0?Math.min((comprado+Math.max(0,fondo))/costo,1):0;
+    html+=`<div class="deuda" style="padding:12px 6px">
+      <div class="d-head">
+        <div class="d-name" style="font-size:15px">${esc(fp.nombre)}</div>
+        <div class="row-actions">
+          <button class="btn small ghost" onclick="editarFinProyecto('${fp.id}')">✎</button>
+          <button class="btn small ghost" onclick="borrarFinProyecto('${fp.id}')">🗑</button>
+        </div>
+      </div>
+      <div class="fin-resumen" style="margin-bottom:8px">
+        <div class="fin-stat"><div class="f-lbl">Costo estimado</div><div class="f-val">${MXN(costo)}</div></div>
+        <div class="fin-stat"><div class="f-lbl">Ya comprado</div><div class="f-val f-pos">${MXN(comprado)}</div></div>
+        <div class="fin-stat"><div class="f-lbl">Fondo ahorrado</div><div class="f-val ${fondo>=0?'f-pos':'f-neg'}">${MXN(fondo)}</div></div>
+        <div class="fin-stat"><div class="f-lbl">Falta por cubrir</div><div class="f-val f-neg">${MXN(Math.max(0,costo-comprado-Math.max(0,fondo)))}</div></div>
+      </div>
+      <div class="mini-bar" style="height:9px;margin-bottom:10px"><div style="width:${avance*100}%;background:var(--accent)"></div></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Avance financiero: <b>${Math.round(avance*100)}%</b></div>
+      <div class="area-title" style="margin-top:8px">Por comprar / construir</div>
+      ${fp.items.map(i=>`<div class="task ${i.comprado?'done':''}" style="padding:6px 8px">
+        <div class="chk" onclick="tglFinItem('${fp.id}','${i.id}')">${i.comprado?'✓':''}</div>
+        <div class="t-name" onclick="tglFinItem('${fp.id}','${i.id}')">${esc(i.nombre)}</div>
+        <span class="mv-monto">${MXN(i.costo)}</span>
+        <button class="w-edit" style="opacity:.7" onclick="delFinItem('${fp.id}','${i.id}')">🗑</button>
+      </div>`).join('')||'<div class="empty" style="font-size:12px">Sin artículos aún.</div>'}
+      <div class="quick-add" style="margin-top:6px">
+        <input type="text" id="fi-n-${fp.id}" placeholder="Artículo (ej. terreno, cemento…)">
+        <input type="number" id="fi-c-${fp.id}" placeholder="Costo" min="0">
+        <button class="btn small" onclick="addFinItem('${fp.id}')">+ Artículo</button>
+      </div>
+      <div class="area-title" style="margin-top:10px">Aportes y gastos del proyecto</div>
+      ${[...fp.movs].sort((a,b)=>a.fecha<b.fecha?1:-1).slice(0,5).map(m=>`<div class="mov">
+        <span class="mv-fecha">${fechaCorta(m.fecha)}</span>
+        <span class="mv-con">${esc(m.concepto)}</span>
+        <span class="mv-monto ${m.tipo==='aporte'?'f-pos':'f-neg'}">${m.tipo==='aporte'?'+':'−'}${MXN(m.monto)}</span>
+        <button class="w-edit" style="opacity:.7" onclick="delFinMov('${fp.id}','${m.id}')">🗑</button>
+      </div>`).join('')}
+      <div class="quick-add" style="margin-top:6px">
+        <input type="text" id="fm-n-${fp.id}" placeholder="Concepto (ej. ahorro quincenal)">
+        <input type="number" id="fm-c-${fp.id}" placeholder="Monto" min="0">
+        <select id="fm-t-${fp.id}"><option value="aporte">Aporte</option><option value="gasto">Gasto</option></select>
+        <button class="btn small" onclick="addFinMov('${fp.id}')">+ Registrar</button>
+      </div>
+    </div>`;
+  }
+  html+=`</div>`;
+  return html;
+}
+function editarFinProyecto(id){
+  const fp=id?S.finanzas.proyectos.find(x=>x.id===id):null;
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${fp?'Editar proyecto financiero':'Nuevo proyecto financiero'}</h3>
+    <div class="form-row"><label>Nombre (ej. Casa para mamá, Boda…)</label><input id="f-nombre" value="${fp?esc(fp.nombre):''}"></div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarFinProyecto('${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function guardarFinProyecto(id){
+  const nombre=$('#f-nombre').value.trim();
+  if(!nombre){ alert('Ponle nombre.'); return; }
+  if(id) S.finanzas.proyectos.find(x=>x.id===id).nombre=nombre;
+  else S.finanzas.proyectos.push({id:uid(), nombre, items:[], movs:[]});
+  save(); $('#dlg').close(); render();
+}
+function borrarFinProyecto(id){
+  const fp=S.finanzas.proyectos.find(x=>x.id===id);
+  if(confirm(`¿Borrar el proyecto "${fp.nombre}" con sus artículos y movimientos?`)){
+    S.finanzas.proyectos=S.finanzas.proyectos.filter(x=>x.id!==id); save(); render();
+  }
+}
+function addFinItem(pid){
+  const fp=S.finanzas.proyectos.find(x=>x.id===pid);
+  const n=$('#fi-n-'+pid).value.trim(), c=Number($('#fi-c-'+pid).value);
+  if(!n||!c||c<=0){ alert('Pon artículo y costo válido.'); return; }
+  fp.items.push({id:uid(), nombre:n, costo:c, comprado:false});
+  save(); render();
+}
+function tglFinItem(pid,iid){
+  const i=S.finanzas.proyectos.find(x=>x.id===pid).items.find(x=>x.id===iid);
+  i.comprado=!i.comprado; save(); render();
+}
+function delFinItem(pid,iid){
+  const fp=S.finanzas.proyectos.find(x=>x.id===pid);
+  fp.items=fp.items.filter(x=>x.id!==iid); save(); render();
+}
+function addFinMov(pid){
+  const fp=S.finanzas.proyectos.find(x=>x.id===pid);
+  const n=$('#fm-n-'+pid).value.trim(), c=Number($('#fm-c-'+pid).value);
+  if(!n||!c||c<=0){ alert('Pon concepto y monto válido.'); return; }
+  fp.movs.push({id:uid(), fecha:hoyStr(), tipo:$('#fm-t-'+pid).value, concepto:n, monto:c});
+  save(); render();
+}
+function delFinMov(pid,mid){
+  const fp=S.finanzas.proyectos.find(x=>x.id===pid);
+  fp.movs=fp.movs.filter(x=>x.id!==mid); save(); render();
+}
+function agregarMov(){
+  const con=$('#fin-con').value.trim();
+  const monto=Number($('#fin-monto').value);
+  if(!con||!monto||monto<=0){ alert('Pon concepto y monto válido.'); return; }
+  S.finanzas.movimientos.push({id:uid(), fecha:$('#fin-fecha').value||hoyStr(), tipo:$('#fin-tipo').value, concepto:con, monto});
+  save(); render();
+}
+function borrarMov(id){
+  const m=S.finanzas.movimientos.find(x=>x.id===id);
+  if(confirm(`¿Borrar "${m.concepto}" (${MXN(m.monto)})?`)){
+    S.finanzas.movimientos=S.finanzas.movimientos.filter(x=>x.id!==id); save(); render();
+  }
+}
+function editarDeuda(id){
+  const d=id?S.finanzas.deudas.find(x=>x.id===id):null;
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${d?'Editar deuda':'Nueva deuda'}</h3>
+    <div class="form-row"><label>Nombre (¿a quién o qué debes?)</label><input id="f-nombre" value="${d?esc(d.nombre):''}"></div>
+    <div class="form-row"><label>Monto total de la deuda</label><input id="f-total" type="number" min="1" step="0.01" value="${d?.total||''}"></div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarDeuda('${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function guardarDeuda(id){
+  const nombre=$('#f-nombre').value.trim();
+  const total=Number($('#f-total').value);
+  if(!nombre||!total||total<=0){ alert('Pon nombre y monto válido.'); return; }
+  if(id) Object.assign(S.finanzas.deudas.find(x=>x.id===id), {nombre,total});
+  else S.finanzas.deudas.push({id:uid(), nombre, total, abonos:[]});
+  save(); $('#dlg').close(); render();
+}
+function abonar(id){
+  const d=S.finanzas.deudas.find(x=>x.id===id);
+  const rest=d.total-d.abonos.reduce((s,a)=>s+a.monto,0);
+  const v=prompt(`Abono a "${d.nombre}" (restan ${MXN(rest)}):`);
+  const monto=Number(v);
+  if(!v||!monto||monto<=0) return;
+  d.abonos.push({fecha:hoyStr(), monto});
+  save(); render();
+}
+function borrarDeuda(id){
+  const d=S.finanzas.deudas.find(x=>x.id===id);
+  if(confirm(`¿Borrar la deuda "${d.nombre}" y su historial de abonos?`)){
+    S.finanzas.deudas=S.finanzas.deudas.filter(x=>x.id!==id); save(); render();
+  }
+}
+
+/* ---------- Vista: PROYECTOS ---------- */
+function pctRango(areaId,dias){
+  const hoy=hoyStr();
+  let s=0,c=0;
+  for(let i=0;i<dias;i++){
+    const p=pctDia(addDays(hoy,-i),areaId);
+    if(p!==null){ s+=p; c++; }
+  }
+  return c? s/c : null;
+}
+function saludProyecto(p){
+  if(!p.areaId) return {txt:'⏸ En pausa', color:'var(--muted)'};
+  const p7=pctRango(p.areaId,7);
+  if(p7===null) return {txt:'— Sin datos', color:'var(--muted)'};
+  if(p7>=0.7) return {txt:'🔥 Vivo · '+Math.round(p7*100)+'%', color:'var(--good)'};
+  if(p7>=0.4) return {txt:'⚠️ En riesgo · '+Math.round(p7*100)+'%', color:'var(--warn)'};
+  return {txt:'🥀 Muriendo · '+Math.round(p7*100)+'%', color:'var(--critical)'};
+}
+function statsHevy(){
+  if(!S.hevy || !S.hevy.workouts || !S.hevy.workouts.length) return null;
+  const hoy=hoyStr(), lun=lunesDe(hoy), lunPrev=addDays(lun,-7);
+  const ws=S.hevy.workouts;
+  const enRango=(a,b)=>ws.filter(w=>w.fecha>=a && w.fecha<b);
+  const vol=l=>l.reduce((s,w)=>s+(w.volumenKg||0),0);
+  const sem=ws.filter(w=>w.fecha>=lun);
+  const prev=enRango(lunPrev,lun);
+  const sems=[];
+  for(let i=5;i>=0;i--){
+    const a=addDays(lun,-7*i);
+    sems.push({ini:a, vol:vol(enRango(a, addDays(a,7)))});
+  }
+  const porEj={};
+  for(const w of ws) for(const e of (w.ejercicios||[]))
+    (porEj[e.t]=porEj[e.t]||[]).push({fecha:w.fecha, kg:e.kg||0, reps:e.reps||0});
+  const mejoras=[];
+  for(const t in porEj){
+    const l=porEj[t].sort((a,b)=>a.fecha<b.fecha?-1:1);
+    if(l.length<2) continue;
+    const ult=l[l.length-1];
+    const antes=Math.max(...l.slice(0,-1).map(x=>x.kg));
+    if(ult.kg>antes) mejoras.push({t, kg:ult.kg, delta:Math.round((ult.kg-antes)*10)/10});
+  }
+  mejoras.sort((a,b)=>b.delta-a.delta);
+  return {sem, volSem:vol(sem), volPrev:vol(prev), sems, mejoras:mejoras.slice(0,3)};
+}
+function panelBatman(){
+  const h=statsHevy();
+  if(!h) return '';
+  const kcalT=S.tareas.find(t=>/comidas/i.test(t.nombre));
+  let dk=0;
+  for(let i=0;i<7;i++){
+    const v=kcalT?valorTarea(addDays(hoyStr(),-i),kcalT.id):null;
+    if(v) dk++;
+  }
+  const c30=pctRango('fis',30)||0;
+  const idx=Math.round(100*(0.5*c30 + 0.3*Math.min(h.sem.length/5,1) + 0.2*dk/7));
+  const dv=h.volPrev?Math.round((h.volSem-h.volPrev)/h.volPrev*100):null;
+  const maxV=Math.max(...h.sems.map(s=>s.vol),1);
+  return `
+    <div class="p-stats" style="flex-wrap:wrap">
+      <span>🏋️ Entrenos semana: <b>${h.sem.length}/5</b></span>
+      <span>Volumen: <b>${(h.volSem/1000).toFixed(1)} t</b>${dv===null?'':` <b style="color:${dv>=0?'var(--good)':'var(--critical)'}">(${dv>=0?'+':''}${dv}%)</b>`}</span>
+      <span>Alimentación 7d: <b>${dk}/7</b></span>
+    </div>
+    <div class="spark" title="Volumen por semana (últimas 6)">
+      ${h.sems.map(s=>`<div style="height:${Math.max(2,s.vol/maxV*34)}px;background:var(--a3)" title="Semana del ${fechaCorta(s.ini)}: ${Math.round(s.vol).toLocaleString()} kg"></div>`).join('')}
+    </div>
+    ${h.mejoras.length?`<div style="font-size:12px;color:var(--ink-2);margin-bottom:8px">${h.mejoras.map(m=>`📈 ${esc(m.t)}: <b>${m.kg} kg</b> (+${m.delta})`).join('<br>')}</div>`:''}
+    <div class="mini-bar" style="height:8px"><div style="width:${idx}%;background:var(--accent)"></div></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Índice Batman: <b>${idx}%</b> · automático con Hevy (constancia 30d · entrenos · alimentación)</div>`;
+}
+function hevySemanas(n){
+  const lun=lunesDe(hoyStr());
+  const ws=(S.hevy&&S.hevy.workouts)||[];
+  const out=[];
+  for(let i=n-1;i>=0;i--){
+    const a=addDays(lun,-7*i), b=addDays(a,7);
+    const l=ws.filter(w=>w.fecha>=a&&w.fecha<b);
+    out.push({ini:a, n:l.length, vol:l.reduce((s,w)=>s+(w.volumenKg||0),0)});
+  }
+  return out;
+}
+function chartVolSemanal(){
+  const sems=hevySemanas(12);
+  const W=680,H=190,pad={l:42,r:6,t:14,b:24};
+  const max=Math.max(...sems.map(s=>s.vol),1);
+  const iw=(W-pad.l-pad.r)/12;
+  let out='';
+  for(const g of [0,0.5,1]){
+    const y=H-pad.b-(H-pad.t-pad.b)*g;
+    out+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/>
+      <text x="${pad.l-5}" y="${y+3}" font-size="9" fill="var(--muted)" text-anchor="end">${(max*g/1000).toFixed(1)}t</text>`;
+  }
+  sems.forEach((s,i)=>{
+    const h=Math.max(2,(H-pad.t-pad.b)*s.vol/max);
+    const x=pad.l+i*iw;
+    out+=`<rect x="${x+2}" y="${H-pad.b-h}" width="${iw-4}" height="${h}" rx="3" fill="var(--a3)">
+      <title>Semana del ${fechaCorta(s.ini)}: ${Math.round(s.vol).toLocaleString()} kg · ${s.n} entrenos</title></rect>
+      ${s.n?`<text x="${x+iw/2}" y="${H-pad.b-h-4}" font-size="9" fill="var(--muted)" text-anchor="middle">${s.n}</text>`:''}
+      ${i%2===0?`<text x="${x+iw/2}" y="${H-8}" font-size="8" fill="var(--muted)" text-anchor="middle">${s.ini.slice(8)}/${s.ini.slice(5,7)}</text>`:''}`;
+  });
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${out}</svg>`;
+}
+function ejerciciosFrecuentes(){
+  const cnt={};
+  for(const w of S.hevy.workouts) for(const e of (w.ejercicios||[])) cnt[e.t]=(cnt[e.t]||0)+1;
+  return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,10);
+}
+function chartEjercicio(nombre){
+  const pts=[];
+  for(const w of [...S.hevy.workouts].sort((a,b)=>a.fecha<b.fecha?-1:1)){
+    const e=(w.ejercicios||[]).find(x=>x.t===nombre);
+    if(e) pts.push({fecha:w.fecha, kg:e.kg, reps:e.reps});
+  }
+  if(pts.length<2) return `<div class="empty">Se necesitan al menos 2 sesiones de este ejercicio para graficar.</div>`;
+  const W=680,H=190,pad={l:42,r:14,t:14,b:24};
+  const lo=Math.min(...pts.map(p=>p.kg)), hi=Math.max(...pts.map(p=>p.kg));
+  const min=lo*0.92, max=hi*1.06||1;
+  const x=i=>pad.l+i*(W-pad.l-pad.r)/(pts.length-1);
+  const y=v=>H-pad.b-(H-pad.t-pad.b)*((v-min)/(max-min||1));
+  let out='';
+  for(const g of [lo,hi]){
+    out+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)" stroke-dasharray="3 3"/>
+      <text x="${pad.l-5}" y="${y(g)+3}" font-size="9" fill="var(--muted)" text-anchor="end">${g}</text>`;
+  }
+  let path='',dots='';
+  pts.forEach((p,i)=>{
+    path+=(i?' L':'M')+` ${x(i)} ${y(p.kg)}`;
+    dots+=`<circle cx="${x(i)}" cy="${y(p.kg)}" r="4.5" fill="var(--accent)" stroke="var(--surface-1)" stroke-width="2">
+      <title>${fechaLarga(p.fecha)}: ${p.kg} kg × ${p.reps} reps</title></circle>`;
+  });
+  const primero=pts[0], ultimo=pts[pts.length-1];
+  const delta=Math.round((ultimo.kg-primero.kg)*10)/10;
+  out+=`<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`+dots;
+  out+=`<text x="${x(0)}" y="${H-8}" font-size="9" fill="var(--muted)" text-anchor="start">${fechaCorta(primero.fecha)}</text>
+    <text x="${x(pts.length-1)}" y="${H-8}" font-size="9" fill="var(--muted)" text-anchor="end">${fechaCorta(ultimo.fecha)}</text>`;
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${out}</svg>
+    <div style="font-size:12px;color:var(--ink-2)">De <b>${primero.kg} kg</b> a <b>${ultimo.kg} kg</b> en ${pts.length} sesiones
+    <b style="color:${delta>=0?'var(--good)':'var(--critical)'}">(${delta>=0?'+':''}${delta} kg)</b></div>`;
+}
+function abrirProyecto(id){ UI.proyDetalle=id; UI.ejercicioSel=null; render(); window.scrollTo(0,0); }
+function vistaProyectoDetalle(){
+  const p=S.proyectos.find(x=>x.id===UI.proyDetalle);
+  if(!p){ UI.proyDetalle=null; return vistaProyectos(); }
+  const a=p.areaId?area(p.areaId):null;
+  const sal=saludProyecto(p);
+  let html=`<div class="fecha-nav">
+    <button class="icon-btn" onclick="UI.proyDetalle=null;render()">‹ Proyectos</button>
+    <div class="fecha">${esc(p.nombre)}</div>
+    <span style="color:${sal.color};font-size:13px;font-weight:var(--w-semi)">${sal.txt}</span>
+  </div>`;
+  const esBatman=p.nombre==='Batman' && S.hevy && S.hevy.workouts && S.hevy.workouts.length;
+  if(esBatman){
+    const ejs=ejerciciosFrecuentes();
+    if(!UI.ejercicioSel || !ejs.includes(UI.ejercicioSel)) UI.ejercicioSel=ejs[0];
+    html+=`<div class="card"><h2>Volumen semanal 🏋️ <span class="hint">· últimas 12 semanas · el número es cuántos entrenos</span></h2>${chartVolSemanal()}</div>`;
+    html+=`<div class="card"><div class="section-head">
+      <h2>Sobrecarga progresiva <span class="hint">· mejor serie por sesión</span></h2>
+      <select onchange="UI.ejercicioSel=this.value;render()" style="max-width:260px">
+        ${ejs.map(e=>`<option ${e===UI.ejercicioSel?'selected':''}>${esc(e)}</option>`).join('')}
+      </select></div>
+      ${chartEjercicio(UI.ejercicioSel)}</div>`;
+    html+=`<div class="card"><h2>Últimos entrenamientos</h2>
+      ${S.hevy.workouts.slice(0,8).map(w=>`<div class="mov">
+        <span class="mv-fecha">${fechaCorta(w.fecha)}</span>
+        <span class="mv-con">${esc(w.titulo)}</span>
+        <span class="mv-monto">${((w.volumenKg||0)/1000).toFixed(1)} t · ${w.duracionMin} min</span>
+      </div>`).join('')}
+      <div class="note">Última sincronización con Hevy: ${esc(S.hevy.ultimaSync||'—')}. Dile a Claude "sincroniza Hevy" para actualizar.</div></div>`;
+  }
+  if(a){
+    html+=`<div class="card"><h2>Constancia diaria — ${esc(a.nombre)} <span class="hint">· últimos 30 días</span></h2>${chartDiario30(a.id)}</div>`;
+    html+=`<div class="card"><h2>Rachas del área 🔥</h2>${chartRachas(a.id)}</div>`;
+  }
+  if(!a && !esBatman){
+    html+=`<div class="card"><div class="empty">Este proyecto no tiene área vinculada ni datos aún. Edítalo para ligarlo a un área.</div></div>`;
+  }
+  return html;
+}
+function vistaProyectos(){
+  let html=`<div class="section-head" style="margin:6px 0 12px">
+    <h2 style="font-size:16px;font-weight:var(--w-bold)">Proyectos de vida <span class="hint">· la constancia diaria los mantiene vivos</span></h2>
+    <button class="btn small" onclick="editarProyecto()">+ Nuevo</button></div>
+    <div class="proy-grid">`;
+  for(const p of S.proyectos){
+    const a=p.areaId?area(p.areaId):null;
+    const sal=saludProyecto(p);
+    const p30=p.areaId?pctRango(p.areaId,30):null;
+    const hb=p.nombre==='Batman'?panelBatman():(p.nombre==='Kairós'?panelKairos():'');
+    // sparkline: últimos 14 días
+    let spark='<div class="spark">';
+    for(let i=13;i>=0;i--){
+      const f=addDays(hoyStr(),-i);
+      const q=p.areaId?pctDia(f,p.areaId):null;
+      const h=q===null?2:Math.max(2,q*34);
+      spark+=`<div style="height:${h}px;background:${q===null?'var(--grid)':(a?areaColor(a):'var(--accent)')}" title="${fechaCorta(f)}: ${q===null?'—':Math.round(q*100)+'%'}"></div>`;
+    }
+    spark+='</div>';
+    html+=`<div class="card proy">
+      <div class="p-head">
+        ${a?`<span class="dot" style="background:${areaColor(a)}"></span>`:'<span class="dot" style="background:var(--grid)"></span>'}
+        <div class="p-titulo">${esc(p.nombre)}</div>
+        <div class="p-salud" style="color:${sal.color}">${sal.txt}</div>
+      </div>
+      <div class="p-desc">${esc(p.nota||'')}${a?` · Tareas del área <b>${esc(a.nombre)}</b>`:''}</div>
+      ${spark}
+      <div class="p-stats">
+        ${p.areaId?`<span>7 días: <b>${pctRango(p.areaId,7)===null?'—':Math.round(pctRango(p.areaId,7)*100)+'%'}</b></span>
+        <span>30 días: <b>${p30===null?'—':Math.round(p30*100)+'%'}</b></span>`:'<span>Sin tareas vinculadas</span>'}
+      </div>
+      ${hb || (p.medible?`<div class="mini-bar" style="height:8px"><div style="width:${p.avance||0}%;background:var(--accent)"></div></div>
+      <div class="avance-row">
+        <span style="font-size:12px;color:var(--muted)">Avance medible:</span>
+        <input type="number" min="0" max="100" value="${p.avance||0}"
+          onchange="setAvance('${p.id}',this.value)"><span style="font-size:12px">%</span>
+      </div>`:'')}
+      <div class="row-actions" style="margin-top:10px">
+        <button class="btn small" onclick="abrirProyecto('${p.id}')">📊 Análisis</button>
+        <button class="btn small ghost" onclick="editarProyecto('${p.id}')">✎ Editar</button>
+        <button class="btn small ghost" onclick="borrarProyecto('${p.id}')">🗑</button>
+      </div>
+    </div>`;
+  }
+  html+=`</div>
+  <div class="note">La salud se calcula con el cumplimiento de las tareas del área vinculada en los últimos 7 días:
+  ≥70% vivo 🔥 · 40–69% en riesgo ⚠️ · &lt;40% muriendo 🥀. Los proyectos medibles además llevan su % de avance manual.</div>`;
+  return html;
+}
+function setAvance(id,v){
+  const p=S.proyectos.find(x=>x.id===id);
+  p.avance=Math.max(0,Math.min(100,Number(v)||0));
+  save(); render();
+}
+function editarProyecto(id){
+  const p=id?S.proyectos.find(x=>x.id===id):null;
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${p?'Editar proyecto':'Nuevo proyecto'}</h3>
+    <div class="form-row"><label>Nombre</label><input id="f-nombre" value="${p?esc(p.nombre):''}"></div>
+    <div class="form-row"><label>Área vinculada (sus tareas miden la constancia)</label><select id="f-area">
+      <option value="">— Sin vincular (en pausa)</option>
+      ${S.areas.map(a=>`<option value="${a.id}" ${p&&p.areaId===a.id?'selected':''}>${esc(a.nombre)}</option>`).join('')}
+    </select></div>
+    <div class="form-row"><label>Descripción / acciones que lo mantienen vivo</label><input id="f-nota" value="${p?esc(p.nota||''):''}"></div>
+    <div class="form-row"><label><input type="checkbox" id="f-medible" style="width:auto;margin-right:6px" ${p?.medible?'checked':''}>
+      Tiene avance medible (%)</label></div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarProyecto('${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function guardarProyecto(id){
+  const nombre=$('#f-nombre').value.trim();
+  if(!nombre){ alert('Ponle nombre.'); return; }
+  const data={nombre, areaId:$('#f-area').value||null, nota:$('#f-nota').value.trim(), medible:$('#f-medible').checked};
+  if(id) Object.assign(S.proyectos.find(x=>x.id===id), data);
+  else S.proyectos.push(Object.assign({id:uid(), avance:0}, data));
+  save(); $('#dlg').close(); render();
+}
+function borrarProyecto(id){
+  const p=S.proyectos.find(x=>x.id===id);
+  if(confirm(`¿Borrar el proyecto "${p.nombre}"? (No borra las tareas del área.)`)){
+    S.proyectos=S.proyectos.filter(x=>x.id!==id); save(); render();
+  }
+}
+
+/* ---------- Vista: KAIRÓS ---------- */
+/* El plan (KPLAN) es solo lectura y viene de kairos-plan.json.
+   Lo único que se persiste en S.kairos es lo que él marca. */
+const KDIAS=['domingo','lunes','martes','miercoles','jueves','viernes','sabado']; // claves del JSON, sin acento
+const KEST=['pendiente','comprado','leído'];
+
+function semanaKairos(f){
+  if(!KPLAN) return null;
+  const ini=new Date(KPLAN.meta.inicio+'T00:00:00');
+  const d=new Date(f+'T00:00:00');
+  const n=Math.floor((d-ini)/604800000)+1;
+  return (n>=1 && n<=52) ? n : null;
+}
+function kSemana(n){ return KPLAN ? KPLAN.semanas.find(s=>s.n===n) : null; }
+/* lectura: nunca crea la entrada, para no llenar S.kairos.semanas con semanas solo vistas */
+function kProg(n){ return S.kairos.semanas[String(n)] || {hecho:[], nota:'', cerrada:false}; }
+function kProgRW(n){
+  const k=String(n);
+  if(!S.kairos.semanas[k]) S.kairos.semanas[k]={hecho:[], nota:'', cerrada:false};
+  const p=S.kairos.semanas[k];
+  if(!Array.isArray(p.hecho)) p.hecho=[];
+  return p;
+}
+function tglSubK(n,i){
+  const p=kProgRW(n);
+  p.hecho = p.hecho.includes(i) ? p.hecho.filter(x=>x!==i) : [...p.hecho,i].sort((a,b)=>a-b);
+  save(); render();
+}
+function cerrarSemana(n){
+  const p=kProgRW(n); p.cerrada=!p.cerrada; sincronizarAvanceKairos(); save(); render();
+}
+/* ---------- Enganches con Hoy y Proyectos ---------- */
+function avanceKairos(){
+  const cerradas=Object.values(S.kairos.semanas).filter(w=>w && w.cerrada).length;
+  return {cerradas, pct:Math.round(cerradas/52*1000)/10};
+}
+/* El avance del proyecto se calcula, no se teclea; se deja escrito en p.avance
+   para que cualquier cosa que lea el proyecto (respaldo, export) vea la verdad. */
+function sincronizarAvanceKairos(){
+  const p=S.proyectos.find(x=>x.nombre==='Kairós');
+  if(p) p.avance=avanceKairos().pct;
+}
+function panelKairos(){
+  const {cerradas,pct}=avanceKairos();
+  return `<div class="mini-bar" style="height:8px"><div style="width:${pct}%;background:var(--a5)"></div></div>
+    <div class="avance-row">
+      <span style="font-size:12px;color:var(--muted)">Avance: <b style="color:var(--ink)">${cerradas} de 52 semanas cerradas</b> · ${pct}%</span>
+      <button class="btn small ghost" onclick="setTab('kairos')">📖 Abrir</button>
+    </div>`;
+}
+/* Una sola línea en Hoy. Sigue la fecha que se esté viendo, no solo hoy. */
+function lineaKairosHoy(f){
+  if(!KPLAN) return '';
+  const n=semanaKairos(f);
+  if(n===null) return '';
+  const s=kSemana(n);
+  if(!s) return '';
+  const cuerpo = kProg(n).cerrada
+    ? `Semana ${n} · <b>cerrada</b>`
+    : `Semana ${n} · ${esc((s.dias&&s.dias[KDIAS[diaSemana(f)]]) || 'sin bloque este día')}`;
+  return `<div class="k-linea" onclick="setTab('kairos')" title="Ir a la pestaña Kairós">
+    <span>📖</span><span class="l-txt">${cuerpo}</span><span class="l-ir">›</span></div>`;
+}
+function estadoLibro(t){ return (S.kairos.libros[t]||{}).estado || 'pendiente'; }
+function cicloLibro(t){
+  const i=KEST.indexOf(estadoLibro(t));
+  S.kairos.libros[t]={estado:KEST[(i+1)%KEST.length]};
+  save(); render();
+}
+function chipLibro(t){
+  const e=estadoLibro(t);
+  const cls=e==='comprado'?'comprado':(e==='leído'?'leido':'');
+  return `<button class="k-est ${cls}" title="Clic para cambiar de estado"
+    onclick="event.stopPropagation();cicloLibro(${esc(JSON.stringify(t))})">${e}</button>`;
+}
+function kBloque(lbl,val,extra=''){
+  return val ? `<div class="k-blk"><div class="k-lbl">${lbl}</div>
+    <div class="k-val">${esc(val)}${extra}</div></div>` : '';
+}
+
+function vistaKairos(){
+  if(!KPLAN){
+    return `<div class="card"><h2>📖 Kairós</h2>
+      <div class="k-aviso"><span>⚠️</span><span>No se pudo cargar <b>kairos-plan.json</b>.
+      Si abriste la app con doble clic sobre el archivo, el navegador bloquea la lectura:
+      ábrela desde la nube o desde el servidor local.</span></div></div>`;
+  }
+  const hoy=hoyStr();
+  const nHoy=semanaKairos(hoy);
+  let html='';
+
+  if(hoy < KPLAN.meta.inicio){
+    const faltan=-diasDesde(KPLAN.meta.inicio);
+    html+=`<div class="card"><div class="k-aviso"><span>📖</span><span>
+      <b>Arranca el ${fechaLarga(KPLAN.meta.inicio).replace(',','')}</b> · ${faltan===1?'falta 1 día':'faltan '+faltan+' días'}.
+      Abajo tienes la semana 1 en vista previa.</span></div></div>`;
+    html+=bloqueSemana(1, true);
+  } else if(nHoy===null){
+    html+=`<div class="card"><div class="k-aviso"><span>🏁</span><span>
+      El plan terminó el <b>${fechaLarga(KPLAN.meta.fin).replace(',','')}</b>.</span></div></div>`;
+    html+=bloqueSemana(52, true);
+  } else {
+    html+=bloqueSemana(nHoy, false);
+  }
+  html+=seccionSemanas();
+  html+=seccionCapitulos();
+  html+=seccionProductos();
+  html+=seccionDecisiones();
+  html+=seccionActivos();
+  return html;
+}
+
+/* La semana real de hoy, o null si el plan no ha arrancado (o ya terminó).
+   Es la que se graba en los activos: un activo sellado con una semana falsa
+   destruye la trazabilidad, que es lo que le da valor a la tabla. */
+function semanaActual(){ return semanaKairos(hoyStr()); }
+/* Semana de referencia solo para filtrar y resaltar: aquí sí conviene caer a
+   la 1 antes de arrancar (las "próximas 8 semanas" son la 1 a la 9). */
+function semanaBase(){ return semanaActual() || 1; }
+function estadoSemana(n){
+  const p=kProg(n);
+  if(p.cerrada) return 'cerrada';
+  if(p.hecho.length) return 'curso';
+  const s=kSemana(n);
+  if(s && s.fin < hoyStr()) return 'vencida';
+  return 'pendiente';
+}
+const KSEM_COLOR={cerrada:'var(--good)', curso:'var(--a3)', vencida:'var(--critical)', pendiente:'var(--baseline)'};
+
+/* ---------- Sección 2: las 52 semanas (+ Biblioteca) ---------- */
+function seccionSemanas(){
+  const base=semanaBase();
+  let html=`<div class="card">
+    <div class="section-head"><h2>Las 52 semanas</h2>
+      <button class="btn small ${UI.kBiblio?'':'ghost'}" onclick="tglBiblio()">📚 Biblioteca</button>
+    </div>`;
+  if(UI.kBiblio) html+=biblioteca();
+  for(const s of KPLAN.semanas){
+    const est=estadoSemana(s.n);
+    const abierta=UI.kSem===s.n;
+    html+=`<div class="k-sem ${s.n===base?'actual':''}" onclick="tglSemana(${s.n})">
+      <span class="dot" style="background:${KSEM_COLOR[est]}"></span>
+      <span class="k-sem-n">${s.n}</span>
+      <div class="k-sem-main">
+        <div class="k-sem-tit">${esc(s.entregable||s.bloque)}</div>
+        <div class="k-sem-meta">${fechaCorta(s.inicio)} – ${fechaCorta(s.fin)} · ${esc(s.bloque)}${s.n===base?' · en curso':''}</div>
+      </div>
+      <span style="color:var(--muted); font-size:13px">${abierta?'▾':'›'}</span>
+    </div>`;
+    if(abierta) html+=`<div style="margin:4px 0 12px">${bloqueSemana(s.n, true)}</div>`;
+  }
+  return html+`</div>`;
+}
+function tglSemana(n){ UI.kSem = UI.kSem===n ? null : n; render(); }
+function tglBiblio(){ UI.kBiblio=!UI.kBiblio; render(); }
+function setFiltroBiblio(f){ UI.kFiltro=f; render(); }
+
+/* ---------- Biblioteca: las 63 entradas ----------
+   Se usa de pie en una librería: filas altas, botón de estado grande,
+   y por defecto solo lo pendiente de las próximas 8 semanas. */
+function biblioteca(){
+  const filtro=UI.kFiltro||'prox8';
+  const base=semanaBase();
+  const hasta=base+8;
+  const todas=KPLAN.biblioteca||[];
+  // contador siempre sobre el catálogo completo, no sobre lo filtrado
+  const cuenta={pendiente:0, comprado:0, 'leído':0};
+  for(const b of todas) cuenta[estadoLibro(b.titulo)]++;
+
+  let lista=todas.filter(b=>{
+    if(filtro==='todos') return true;
+    if(filtro==='pend') return estadoLibro(b.titulo)==='pendiente';
+    return estadoLibro(b.titulo)==='pendiente' && b.semana!=null && b.semana>=base && b.semana<=hasta;
+  });
+  // por semana ascendente; las que no tienen semana, al final
+  lista=lista.slice().sort((a,b)=>{
+    const x=a.semana==null?9999:a.semana, y=b.semana==null?9999:b.semana;
+    return x-y || String(a.titulo).localeCompare(String(b.titulo),'es');
+  });
+
+  const f=(id,lbl)=>`<button class="k-filtro ${filtro===id?'on':''}" onclick="setFiltroBiblio('${id}')">${lbl}</button>`;
+  let html=`<div style="border:1px solid var(--a5); border-radius:12px; padding:13px; margin-bottom:14px">
+    <div class="k-filtros">
+      ${f('prox8','Próximas 8 semanas')}${f('pend','Todo lo pendiente')}${f('todos','Las 63')}
+    </div>
+    <div class="k-cont">${cuenta.pendiente} pendientes · ${cuenta.comprado} comprados · ${cuenta['leído']} leídos</div>`;
+  if(!lista.length){
+    html+=`<div class="empty">${filtro==='prox8'
+      ? `Nada pendiente entre la semana ${base} y la ${hasta}. Cambia el filtro para ver el resto.`
+      : 'Nada que mostrar con este filtro.'}</div>`;
+  }
+  for(const b of lista){
+    const e=estadoLibro(b.titulo);
+    const cls=e==='comprado'?'comprado':(e==='leído'?'leido':'');
+    html+=`<div class="k-lib">
+      <div class="k-lib-main">
+        <div class="k-lib-tit">${esc(b.titulo)}</div>
+        <div class="k-lib-meta">
+          <span>${b.semana!=null?'S'+b.semana:'sin semana'}</span>
+          <span>·</span><span>${esc(b.carril)}</span>
+          ${b.idioma?`<span>·</span><span>${esc(b.idioma)}</span>`:''}
+          ${b.url?linkBtn(b.url):''}
+        </div>
+      </div>
+      <button class="k-lib-est ${cls}" onclick="cicloLibro(${esc(JSON.stringify(b.titulo))})">${e}</button>
+    </div>`;
+  }
+  return html+`</div>`;
+}
+
+/* ---------- Sección 3: los 17 capítulos ---------- */
+const KEST_TRABAJO=['pendiente','en curso','hecho'];
+function estadoCap(n){ return (S.kairos.capitulos[String(n)]||{}).estado || 'pendiente'; }
+function setEstadoCap(n,v){
+  const k=String(n);
+  const prev=S.kairos.capitulos[k]||{palabras:0};
+  S.kairos.capitulos[k]={estado:v, palabras:prev.palabras||0};
+  save(); render();
+}
+function seccionCapitulos(){
+  const caps=KPLAN.capitulos||[];
+  const hechos=caps.filter(c=>estadoCap(c.n)==='hecho').length;
+  let html=`<div class="card">
+    <div class="section-head"><h2>Los ${caps.length} capítulos</h2>
+      <span class="tag">${hechos} de ${caps.length} hechos</span></div>
+    <div class="k-tabla"><table>
+      <tr><th class="c-n">#</th><th>Título</th><th>Sem</th><th class="c-fuente">Fuente</th><th>Estado</th></tr>`;
+  for(const c of caps){
+    const e=estadoCap(c.n);
+    html+=`<tr>
+      <td class="c-n">${c.n}</td>
+      <td>${esc(c.titulo)}</td>
+      <td style="color:var(--muted); font-variant-numeric:tabular-nums">${c.semana}</td>
+      <td class="c-fuente">${esc(c.fuente||'')}</td>
+      <td><select onchange="setEstadoCap(${c.n}, this.value)">
+        ${KEST_TRABAJO.map(v=>`<option value="${v}" ${e===v?'selected':''}>${v}</option>`).join('')}
+      </select></td>
+    </tr>`;
+  }
+  return html+`</table></div></div>`;
+}
+
+/* ---------- Sección 4: los 6 productos ---------- */
+function estadoProd(id){ return (S.kairos.productos[id]||{}).estado || 'pendiente'; }
+function setEstadoProd(id,v){ S.kairos.productos[id]={estado:v}; save(); render(); }
+function seccionProductos(){
+  const prods=KPLAN.productos||[];
+  let html=`<div class="card"><h2>Los ${prods.length} productos</h2><div class="k-prods">`;
+  for(const p of prods){
+    const e=estadoProd(p.id);
+    html+=`<div class="k-prod">
+      <div class="p-id">${esc(p.id)} · ${fechaCorta(p.fecha)}${p.nivel?' · '+esc(p.nivel):''}</div>
+      <div class="p-nom">${esc(p.nombre)}</div>
+      ${p.que_es?`<div class="k-blk"><div class="k-lbl">Qué es</div><div class="k-val">${esc(p.que_es)}</div></div>`:''}
+      ${p.listo_cuando?`<div class="k-blk"><div class="k-lbl">Listo cuando</div><div class="k-val">${esc(p.listo_cuando)}</div></div>`:''}
+      <div style="margin-top:11px"><select onchange="setEstadoProd('${esc(p.id)}', this.value)">
+        ${KEST_TRABAJO.map(v=>`<option value="${v}" ${e===v?'selected':''}>${v}</option>`).join('')}
+      </select></div>
+    </div>`;
+  }
+  return html+`</div></div>`;
+}
+
+/* ---------- Sección 5: las 11 decisiones ---------- */
+function decision(id){ return S.kairos.decisiones[id] || {decidido:false, respuesta:'', fecha:null}; }
+function guardarRespuesta(id, v){
+  const d=decision(id);
+  S.kairos.decisiones[id]={decidido:d.decidido, respuesta:v, fecha:d.fecha};
+  save(); // sin render: se dispara al salir del campo y no quiero perder el foco
+}
+function tglDecision(id){
+  const d=decision(id);
+  S.kairos.decisiones[id]={decidido:!d.decidido, respuesta:d.respuesta, fecha:!d.decidido?hoyStr():null};
+  save(); render();
+}
+function seccionDecisiones(){
+  const decs=KPLAN.decisiones||[];
+  const hoy=hoyStr();
+  const pend=decs.filter(x=>!decision(x.id).decidido).length;
+  let html=`<div class="card">
+    <div class="section-head"><h2>Las ${decs.length} decisiones</h2>
+      <span class="tag">${pend} sin decidir</span></div>`;
+  for(const d of decs){
+    const st=decision(d.id);
+    // D10 (estructura fiscal) no trae fecha límite: sin fecha nunca vence
+    const vencida=!st.decidido && !!d.fecha_limite && d.fecha_limite < hoy;
+    html+=`<div class="k-dec ${vencida?'vencida':''} ${st.decidido?'decidida':''}">
+      <div class="k-dec-head">
+        <span class="tag" style="${vencida?'color:var(--critical);border-color:var(--critical)':'border-color:var(--a5);color:var(--a5)'}">${esc(d.id)}</span>
+        <b style="font-size:14px">${esc(d.titulo)}</b>
+      </div>
+      <div class="k-sem-meta" style="${vencida?'color:var(--critical)':''}">
+        ${d.fecha_limite
+          ? `Límite: ${fechaCorta(d.fecha_limite)} · semana ${d.semana_limite}${vencida?' · VENCIDA':''}`
+          : 'Sin fecha límite'}
+        ${st.decidido&&st.fecha?` · decidida el ${fechaCorta(st.fecha)}`:''}
+      </div>
+      ${d.por_que?`<div class="note">${esc(d.por_que)}</div>`:''}
+      <input type="text" placeholder="Tu respuesta…" value="${esc(st.respuesta||'')}"
+        onchange="guardarRespuesta('${esc(d.id)}', this.value)">
+      <div style="margin-top:9px">
+        <button class="btn small ${st.decidido?'':'ghost'}" onclick="tglDecision('${esc(d.id)}')">
+          ${st.decidido?'✓ Decidida':'Marcar como decidida'}</button>
+      </div>
+    </div>`;
+  }
+  return html+`</div>`;
+}
+
+/* ---------- Sección 6: Banco de Activos ----------
+   Es lo que va a usar cada sábado durante 52 semanas, así que el alta manda:
+   el formulario vive en UI (no en S) para que sobreviva al render() que
+   dispara cada save(), y así se capturan activos uno tras otro sin volver a
+   elegir tipo, fuente ni etiqueta. */
+const KETIQUETAS=['NÚCLEO','HEURÍSTICO','ESCÉNICO','EXCLUIDO'];
+/* vacía mientras el plan no haya arrancado: mejor campo vacío que dato falso */
+function fuenteDeLaSemana(){ const n=semanaActual(); const s=n?kSemana(n):null; return s?(s.lectura||''):''; }
+function formActivo(){
+  if(!UI.kForm) UI.kForm={
+    tipo:(KPLAN.tipos_activo||[''])[0],
+    contenido:'',
+    fuente:fuenteDeLaSemana(),   // casi siempre es la lectura de la semana
+    etiqueta:'NÚCLEO',
+    capitulo:'',
+    producto:''
+  };
+  return UI.kForm;
+}
+function setForm(campo,v){ formActivo()[campo]=v; }
+/* Vuelca lo que hay en pantalla a UI.kForm. Hay que llamarlo antes de cualquier
+   render() disparado desde el propio formulario: si no, reconstruye los campos
+   con los valores viejos y se pierde lo que él llevara escrito. */
+function capturarForm(){
+  const f=formActivo();
+  const $v=id=>{ const e=document.getElementById(id); return e?e.value:null; };
+  const c=$v('ka-contenido'); if(c!==null) f.contenido=c;
+  const t=$v('ka-tipo');      if(t!==null) f.tipo=t;
+  const u=$v('ka-fuente');    if(u!==null) f.fuente=u;
+  const p=$v('ka-cap');       if(p!==null) f.capitulo=p;
+  const q=$v('ka-prod');      if(q!==null) f.producto=q;
+  return f;
+}
+function setEtiqueta(v){ capturarForm().etiqueta=v; render(); }
+function tglFormMas(){ capturarForm(); UI.kFormMas=!UI.kFormMas; render(); }
+
+function addActivo(){
+  // se lee del DOM porque al pulsar Enter no se dispara el onchange del campo
+  const f=capturarForm();
+  f.contenido=f.contenido.trim(); f.fuente=f.fuente.trim();
+  if(!f.contenido){ alert('Escribe el contenido del activo.'); return; }
+  S.kairos.activos.push({
+    id:uid(), tipo:f.tipo, contenido:f.contenido, fuente:f.fuente,
+    capitulo:f.capitulo?Number(f.capitulo):null,
+    producto:f.producto||null,
+    etiqueta:f.etiqueta, estado:'borrador',
+    semana:semanaActual(),   // null si el plan aún no arranca
+    creado:hoyStr()
+  });
+  f.contenido='';               // solo se limpia el contenido: lo demás se repite
+  save(); render();
+  const el=document.getElementById('ka-contenido'); if(el) el.focus();
+}
+function tglEstadoActivo(id){
+  const a=S.kairos.activos.find(x=>x.id===id);
+  if(a){ a.estado = a.estado==='listo' ? 'borrador' : 'listo'; save(); render(); }
+}
+function borrarActivo(id){
+  const a=S.kairos.activos.find(x=>x.id===id);
+  if(a && confirm(`¿Borrar este activo?\n\n"${a.contenido}"`)){
+    S.kairos.activos=S.kairos.activos.filter(x=>x.id!==id); save(); render();
+  }
+}
+function setFiltroAct(campo,v){ capturarForm(); UI[campo]=v; render(); }
+function volverFuenteSemana(){ capturarForm().fuente=fuenteDeLaSemana(); render(); }
+function limpiarCapProd(){ const f=capturarForm(); f.capitulo=''; f.producto=''; render(); }
+function exportarActivosCSV(){
+  const a=S.kairos.activos;
+  if(!a.length){ alert('Todavía no hay activos que exportar.'); return; }
+  const cols=['id','tipo','contenido','fuente','capitulo','producto','etiqueta','estado','semana','creado'];
+  const q=v=>{ const s=v==null?'':String(v); return /[",\n\r;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  const csv=[cols.join(','), ...a.map(x=>cols.map(c=>q(x[c])).join(','))].join('\r\n');
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}); // BOM: Excel respeta los acentos
+  const el=document.createElement('a');
+  el.href=URL.createObjectURL(blob);
+  el.download='banco-de-activos-'+hoyStr()+'.csv';
+  el.click();
+  URL.revokeObjectURL(el.href);
+}
+
+function seccionActivos(){
+  const tipos=KPLAN.tipos_activo||[];
+  const acts=S.kairos.activos||[];
+  const f=formActivo();
+  const fTipo=UI.kFTipo||'', fCap=UI.kFCap||'', fProd=UI.kFProd||'';
+  const opt=(v,sel)=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(v)}</option>`;
+
+  let html=`<div class="card">
+    <div class="section-head"><h2>Banco de Activos</h2>
+      <button class="btn small ghost" onclick="exportarActivosCSV()">⬇ CSV</button></div>`;
+
+  /* contador por tipo: los 7 siempre, porque el cero es la información */
+  html+=`<div class="k-tipos">`;
+  for(const t of tipos){
+    const n=acts.filter(a=>a.tipo===t).length;
+    html+=`<div class="k-tipo ${n?'':'cero'}"><div class="t-n">${n}</div><div class="t-l">${esc(t)}</div></div>`;
+  }
+  html+=`</div>`;
+
+  /* alta rápida */
+  html+=`<div class="k-form">
+    <div class="k-f-row"><div class="k-f-lbl">Contenido</div>
+      <input type="text" id="ka-contenido" value="${esc(f.contenido)}" placeholder="El activo, en una frase…"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();addActivo();}">
+    </div>
+    <div class="k-f-row k-f-2">
+      <div><div class="k-f-lbl">Tipo</div>
+        <select id="ka-tipo" onchange="setForm('tipo',this.value)">${tipos.map(t=>opt(t,f.tipo)).join('')}</select></div>
+      <div><div class="k-f-lbl">Fuente</div>
+        <input type="text" id="ka-fuente" value="${esc(f.fuente)}" onchange="setForm('fuente',this.value)"></div>
+    </div>
+    <div class="k-f-row"><div class="k-f-lbl">Etiqueta</div>
+      <div class="k-etqs">${KETIQUETAS.map(e=>
+        `<button class="k-etq ${f.etiqueta===e?'on':''}" onclick="setEtiqueta('${e}')">${e}</button>`).join('')}</div>
+    </div>`;
+  if(UI.kFormMas){
+    html+=`<div class="k-f-row k-f-2">
+      <div><div class="k-f-lbl">Capítulo</div>
+        <select id="ka-cap" onchange="setForm('capitulo',this.value)">
+          <option value="">— ninguno —</option>
+          ${(KPLAN.capitulos||[]).map(c=>`<option value="${c.n}" ${String(c.n)===String(f.capitulo)?'selected':''}>${c.n}. ${esc(c.titulo)}</option>`).join('')}
+        </select></div>
+      <div><div class="k-f-lbl">Producto</div>
+        <select id="ka-prod" onchange="setForm('producto',this.value)">
+          <option value="">— ninguno —</option>
+          ${(KPLAN.productos||[]).map(p=>`<option value="${esc(p.id)}" ${p.id===f.producto?'selected':''}>${esc(p.id)}: ${esc(p.nombre)}</option>`).join('')}
+        </select></div>
+    </div>`;
+  }
+  /* Capítulo y producto son pegajosos como el resto del formulario, así que
+     cuando están plegados hay que enseñar lo que se sigue aplicando: si no,
+     etiquetaría activos con un capítulo que él ya no ve. */
+  const fijados=[f.capitulo?'cap. '+f.capitulo:'', f.producto||''].filter(Boolean).join(' · ');
+  html+=`<div class="io-row" style="margin-top:11px; align-items:center">
+      <button class="btn k-add" onclick="addActivo()">＋ Agregar activo</button>
+      <button class="btn ghost small" onclick="tglFormMas()">${UI.kFormMas?'− Menos':'＋ Capítulo y producto'}</button>
+      <span class="k-sem-meta" style="margin:0">${semanaActual()?'Semana '+semanaActual():'Sin semana'} · ${fechaCorta(hoyStr())}</span>
+    </div>`;
+  if(!UI.kFormMas && fijados){
+    html+=`<div class="note">Se está aplicando <b>${esc(fijados)}</b> a cada activo nuevo.
+      <button class="k-est" onclick="limpiarCapProd()">Quitar</button></div>`;
+  }
+  if(fuenteDeLaSemana() && f.fuente!==fuenteDeLaSemana()){
+    html+=`<div class="note">Fuente distinta a la lectura de la semana.
+      <button class="k-est" onclick="volverFuenteSemana()">Volver a «${esc(fuenteDeLaSemana())}»</button></div>`;
+  }
+  html+=`</div>`;
+
+  /* filtros */
+  if(acts.length){
+    const capsUsados=[...new Set(acts.map(a=>a.capitulo).filter(c=>c!=null))].sort((a,b)=>a-b);
+    const prodUsados=[...new Set(acts.map(a=>a.producto).filter(Boolean))].sort();
+    html+=`<div class="k-f-row k-f-2" style="margin-bottom:11px">
+      <div><div class="k-f-lbl">Tipo</div>
+        <select onchange="setFiltroAct('kFTipo',this.value)">
+          <option value="">Todos los tipos</option>${tipos.map(t=>opt(t,fTipo)).join('')}</select></div>
+      <div class="k-f-2">
+        <div><div class="k-f-lbl">Capítulo</div>
+          <select onchange="setFiltroAct('kFCap',this.value)">
+            <option value="">Todos</option>
+            ${capsUsados.map(c=>`<option value="${c}" ${String(c)===fCap?'selected':''}>Cap. ${c}</option>`).join('')}</select></div>
+        <div><div class="k-f-lbl">Producto</div>
+          <select onchange="setFiltroAct('kFProd',this.value)">
+            <option value="">Todos</option>
+            ${prodUsados.map(p=>`<option value="${esc(p)}" ${p===fProd?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
+      </div>
+    </div>`;
+  }
+
+  /* lista */
+  let lista=acts.filter(a=>
+    (!fTipo || a.tipo===fTipo) &&
+    (!fCap  || String(a.capitulo)===fCap) &&
+    (!fProd || a.producto===fProd));
+  lista=lista.slice().reverse(); // lo último capturado, arriba
+
+  if(!acts.length){
+    html+=`<div class="empty">El banco está vacío. Se llena los sábados, en el bloque de cierre y extracción.</div>`;
+  } else if(!lista.length){
+    html+=`<div class="empty">Ningún activo cumple ese filtro.</div>`;
+  } else {
+    html+=`<div class="k-sem-meta" style="margin-bottom:6px">${lista.length} de ${acts.length}</div>`;
+    for(const a of lista){
+      html+=`<div class="k-act">
+        <div class="k-act-main">
+          <div class="k-act-txt">${esc(a.contenido)}</div>
+          <div class="k-act-meta">
+            <span class="tag" style="border-color:var(--a5); color:var(--a5)">${esc(a.tipo)}</span>
+            <span class="tag">${esc(a.etiqueta)}</span>
+            <span>${a.semana!=null?'S'+a.semana:'sin semana'}</span>
+            ${a.capitulo!=null?`<span>· cap. ${a.capitulo}</span>`:''}
+            ${a.producto?`<span>· ${esc(a.producto)}</span>`:''}
+            ${a.fuente?`<span>· ${esc(a.fuente)}</span>`:''}
+          </div>
+        </div>
+        <button class="k-act-est ${a.estado==='listo'?'listo':''}" onclick="tglEstadoActivo('${a.id}')">${a.estado}</button>
+        <button class="btn small ghost" onclick="borrarActivo('${a.id}')">🗑</button>
+      </div>`;
+    }
+  }
+  return html+`</div>`;
+}
+
+/* ---------- Sembrar Kairós en las estructuras que ya existen ----------
+   El ritmo semanal va como tareas recurrentes (una por tipo de bloque, no
+   una por día: con dias:[1,2,3] el registro sigue siendo por fecha) y los
+   hitos con fecha van como eventuales. Las 52 semanas NO se siembran:
+   inundarían la vista Hoy y ya viven en la pestaña Kairós. */
+const KTAREAS=[
+  {nombre:'Kairós: lectura',             dias:[1,2,3]},
+  {nombre:'Kairós: escritura',           dias:[4,5]},
+  {nombre:'Kairós: cierre y extracción', dias:[6]},
+  {nombre:'Kairós: carril de negocio',   dias:[0]},
+];
+const nombreDecision = d => 'Decidir: ' + d.titulo;
+const nombreProducto = p => p.id + ': ' + p.nombre;
+
+/* Qué falta por sembrar. Se resuelve por nombre, así que sembrar dos veces no
+   duplica y una siembra incompleta se completa sola. */
+function pendienteSembrar(){
+  const out={tareas:[], decisiones:[], productos:[], proyecto:false, sinFecha:[]};
+  if(!KPLAN) return out;
+  out.proyecto = !S.proyectos.some(p=>p.nombre==='Kairós');
+  for(const t of KTAREAS) if(!S.tareas.some(x=>x.nombre===t.nombre)) out.tareas.push(t);
+  for(const d of (KPLAN.decisiones||[])){
+    const n=nombreDecision(d);
+    if(S.eventuales.some(e=>e.nombre===n)) continue;
+    if(!d.fecha_limite){ out.sinFecha.push(n); continue; } // un eventual sin fecha rompería la vista Hoy
+    out.decisiones.push(d);
+  }
+  for(const p of (KPLAN.productos||[])){
+    const n=nombreProducto(p);
+    if(S.eventuales.some(e=>e.nombre===n)) continue;
+    if(!p.fecha){ out.sinFecha.push(n); continue; }
+    out.productos.push(p);
+  }
+  return out;
+}
+function sembrarKairos(){
+  if(!KPLAN){ alert('No se pudo cargar kairos-plan.json, así que no hay plan que sembrar.'); return; }
+  const p=pendienteSembrar();
+  const resumen=[
+    p.proyecto          ? 'el proyecto «Kairós»' : '',
+    p.tareas.length     ? `${p.tareas.length} ${p.tareas.length===1?'tarea recurrente':'tareas recurrentes'}` : '',
+    p.decisiones.length ? `${p.decisiones.length} ${p.decisiones.length===1?'decisión':'decisiones'}` : '',
+    p.productos.length  ? `${p.productos.length} ${p.productos.length===1?'producto':'productos'}` : ''
+  ].filter(Boolean).join(', ');
+  if(!resumen){ alert('El plan Kairós ya está sembrado. No hay nada que agregar.'); return; }
+  if(!confirm(`Se va a agregar al área Proyectos:\n\n${resumen}\n\n¿Continuar?`)) return;
+
+  if(p.proyecto)
+    S.proyectos.push({id:uid(), nombre:'Kairós', areaId:'pro', medible:true, avance:avanceKairos().pct,
+      nota:'Plan de 52 semanas · el avance sale de las semanas cerradas'});
+  for(const t of p.tareas)
+    S.tareas.push({id:uid(), nombre:t.nombre, areaId:'pro', dias:[...t.dias], hora:'', dur:120,
+      tipo:'check', meta:0, unidad:'', semanaMes:null, link:'', activa:true});
+  const ev=(nombre,fecha)=>({id:uid(), nombre, areaId:'pro', fecha, hora:'', link:'', hecha:false, hechaEl:null});
+  for(const d of p.decisiones) S.eventuales.push(ev(nombreDecision(d), d.fecha_limite));
+  for(const q of p.productos)  S.eventuales.push(ev(nombreProducto(q), q.fecha));
+  save(); render();
+  alert(`Sembrado: ${resumen}.`
+    + (p.sinFecha.length ? `\n\nSin fecha en el plan, no se sembraron:\n${p.sinFecha.join('\n')}` : ''));
+}
+function cardKairos(){
+  if(!KPLAN) return `<div class="card"><h2>📖 Kairós</h2>
+    <div class="empty">No se pudo cargar <b>kairos-plan.json</b>; sin el plan no se puede sembrar.</div></div>`;
+  const p=pendienteSembrar();
+  const falta=p.tareas.length+p.decisiones.length+p.productos.length+(p.proyecto?1:0);
+  // por nombre exacto: él ya tenía tareas suyas que empiezan con "Kairós: "
+  const nombresEv=[...(KPLAN.decisiones||[]).map(nombreDecision), ...(KPLAN.productos||[]).map(nombreProducto)];
+  const evK=nombresEv.filter(n=>S.eventuales.some(e=>e.nombre===n)).length;
+  const tK=KTAREAS.filter(t=>S.tareas.some(x=>x.nombre===t.nombre)).length;
+  return `<div class="card">
+    <div class="section-head"><h2>📖 Kairós</h2>
+      <span class="tag" style="${falta?'':'border-color:var(--good);color:var(--good)'}">${falta?falta+' por sembrar':'sembrado'}</span></div>
+    <div class="note" style="margin-top:0">
+      Agrega al área <b>Proyectos</b> el ritmo semanal (4 tareas recurrentes de 2 h) y los 17 hitos
+      con fecha: 11 decisiones y 6 productos. Las 52 semanas no se siembran — viven en la pestaña Kairós.
+      Puedes pulsarlo las veces que quieras: solo agrega lo que falte.
+    </div>
+    <div class="io-row" style="margin-top:10px">
+      <button class="btn ${falta?'':'ghost'}" onclick="sembrarKairos()">🌱 Sembrar plan Kairós</button>
+    </div>
+    <div class="note">Ahora mismo: ${tK} de 4 tareas y ${evK} de 17 eventuales.</div>
+  </div>`;
+}
+
+/* Renderiza una semana completa. previa=true cuando no es la semana en curso
+   (no se muestra la tarea de hoy, porque hoy no cae dentro de ella). */
+function bloqueSemana(n, previa){
+  const s=kSemana(n);
+  if(!s) return `<div class="card"><div class="empty">No encontré la semana ${n} en el plan.</div></div>`;
+  const p=kProg(n);
+  const subs=s.subtareas||[];
+  const hechas=subs.filter((_,i)=>p.hecho.includes(i)).length;
+  const pct=subs.length?hechas/subs.length:0;
+  const fase=(KPLAN.fases||[]).find(f=>n>=f.semanas[0] && n<=f.semanas[1]);
+  let html='';
+
+  /* --- cabecera --- */
+  html+=`<div class="card">
+    <div class="section-head">
+      <div class="k-head">
+        <span class="k-num">Semana ${s.n}</span>
+        <span class="k-rango">${fechaCorta(s.inicio)} – ${fechaCorta(s.fin)}</span>
+      </div>
+      <button class="btn small ${p.cerrada?'':'ghost'}" onclick="cerrarSemana(${n})"
+        title="Marca la semana como cerrada; alimenta el avance del proyecto Kairós">
+        ${p.cerrada?'✓ Cerrada':'Cerrar semana'}</button>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px">
+      <span class="tag" style="border-color:var(--a5); color:var(--a5)">${esc(s.bloque)}</span>
+      ${fase?`<span class="tag">Fase ${fase.n} · ${esc(fase.nombre)}</span>`:''}
+      <span class="tag">${s.horas} h</span>
+    </div>
+    <div class="ring-wrap">
+      ${anillo(pct)}
+      <div class="ring-txt">
+        <div class="big">${subs.length?Math.round(pct*100)+'%':'—'}</div>
+        <div class="lbl">${hechas} de ${subs.length} subtareas del entregable</div>
+      </div>
+    </div>
+  </div>`;
+
+  /* --- la tarea de hoy --- */
+  if(!previa){
+    const clave=KDIAS[diaSemana(hoyStr())];
+    const tareaHoy=s.dias?s.dias[clave]:'';
+    html+=`<div class="card">
+      <h2>Hoy <span class="hint">· ${DIAS_LARGO[diaSemana(hoyStr())]}</span></h2>
+      <div class="k-hoy k-prev">${tareaHoy?esc(tareaHoy):'Sin bloque asignado para hoy.'}</div>
+    </div>`;
+  }
+
+  /* --- el trabajo de la semana --- */
+  html+=`<div class="card"><h2>El trabajo de la semana</h2>`;
+  html+=kBloque('Lectura', s.lectura, ' '+chipLibro(s.lectura));
+  const cap=s.capitulo!=null ? (KPLAN.capitulos||[]).find(c=>c.n===s.capitulo) : null;
+  if(cap) html+=kBloque('Capítulo '+cap.n, cap.titulo);
+  if(s.entregable){
+    html+=`<div class="k-blk"><div class="k-lbl">Entregable</div><div class="k-val">${esc(s.entregable)}</div>`;
+    for(let i=0;i<subs.length;i++){
+      const on=p.hecho.includes(i);
+      html+=`<div class="task ${on?'done':''}" onclick="tglSubK(${n},${i})">
+        <div class="chk">${on?'✓':''}</div>
+        <div class="t-name">${esc(subs[i])}</div>
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  html+=kBloque('Listo cuando', s.listo_cuando);
+  html+=`</div>`;
+
+  /* --- producto y negocio --- */
+  const hayNeg=s.pieza_producto||s.carril_negocio||s.carril_lento;
+  if(hayNeg){
+    html+=`<div class="card"><h2>Producto y negocio</h2>`;
+    html+=kBloque('Pieza de producto', s.pieza_producto);
+    html+=kBloque('Carril de negocio', s.carril_negocio);
+    html+=kBloque('Carril lento', s.carril_lento);
+    html+=`</div>`;
+  }
+  return html;
+}
+
+/* ---------- Vista: GESTIONAR ---------- */
+function vistaGestionar(){
+  let html='';
+  html+=`<div class="card"><div class="section-head"><h2>Tareas recurrentes</h2>
+    <button class="btn small" onclick="editarTarea()">+ Nueva tarea</button></div>`;
+  for(const a of S.areas){
+    const ts=S.tareas.filter(t=>t.areaId===a.id).sort((x,y)=>(x.hora||'99')<(y.hora||'99')?-1:1);
+    if(!ts.length) continue;
+    html+=`<div class="area-title"><span class="dot" style="background:${areaColor(a)}"></span>${esc(a.nombre)}
+      <button class="btn small ghost" style="margin-left:auto" onclick="renombrarArea('${a.id}')">✎ nombre</button></div>`;
+    for(const t of ts){
+      html+=`<div class="manage-task ${t.activa?'':'inactive'}">
+        <div class="mt-name">${esc(t.nombre)}
+          ${t.tipo==='num'?`<span class="tag">meta ${t.meta} ${esc(t.unidad||'')}</span>`:''}
+          ${t.semanaMes?`<span class="tag">${SEM_L[t.semanaMes]}</span>`:''}
+        </div>
+        <div class="mt-days">${t.dias.length===7?'Diario':[1,2,3,4,5,6,0].filter(d=>t.dias.includes(d)).map(d=>DIAS_L[d]).join('·')} ${t.hora||''}${t.hora?` · ${t.dur||30}m`:''}</div>
+        <div class="row-actions">
+          <button class="btn small ghost" onclick="editarTarea('${t.id}')">✎</button>
+          <button class="btn small ghost" title="${t.activa?'Pausar':'Reactivar'}" onclick="toggleActiva('${t.id}')">${t.activa?'⏸':'▶'}</button>
+          <button class="btn small ghost" onclick="borrarTarea('${t.id}')">🗑</button>
+        </div>
+      </div>`;
+    }
+  }
+  html+=`</div>`;
+  html+=`<div class="card"><div class="section-head"><h2>Misiones</h2>
+    <button class="btn small" onclick="editarMision()">+ Nueva</button></div>`;
+  for(const a of S.areas){
+    const ms=S.misiones.filter(m=>m.areaId===a.id);
+    if(!ms.length) continue;
+    html+=`<div class="area-title"><span class="dot" style="background:${areaColor(a)}"></span>${esc(a.nombre)}</div>`;
+    for(const m of ms){
+      html+=`<div class="manage-task">
+        <div class="mt-name">${esc(m.nombre)}</div>
+        <span class="tag">${m.freq}${m.freq==='mensual'&&m.diaLimite&&m.diaLimite<28?` · día ${m.diaLimite}`:''}</span>
+        <div class="row-actions">
+          <button class="btn small ghost" onclick="editarMision('${m.id}')">✎</button>
+          <button class="btn small ghost" onclick="borrarMision('${m.id}')">🗑</button>
+        </div>
+      </div>`;
+    }
+  }
+  html+=`</div>`;
+  html+=`<div class="grid-2">`;
+  html+=cardPersonas('familias','Familias del Grupo 2');
+  html+=cardPersonas('revisitas','Revisitas');
+  html+=`</div>`;
+  html+=cardKairos();
+  html+=`<div class="card"><h2>Datos</h2>
+    <div class="io-row">
+      <button class="btn ghost" onclick="exportar()">⬇ Exportar respaldo</button>
+      <button class="btn ghost" onclick="$('#file-imp').click()">⬆ Importar respaldo</button>
+      <button class="btn danger" onclick="resetear()">Restablecer todo</button>
+      <input type="file" id="file-imp" accept=".json" style="display:none" onchange="importar(this)">
+    </div>
+    <div style="margin-top:12px">
+      ${viaNube()?`
+        <div style="font-size:13px;color:${UI.nubeEstado==='ok'?'var(--good)':'var(--warn)'};font-weight:var(--w-semi)">
+          ☁️ Nube conectada: <b>${esc(ghCfg().repo)}</b> · estado: ${esc(UI.nubeEstado||'—')}</div>
+        <div class="io-row" style="margin-top:6px">
+          <button class="btn small ghost" onclick="leerNube();render()">↻ Sincronizar ahora</button>
+          <button class="btn small ghost" onclick="desconectarNube()">Desconectar nube</button>
+        </div>
+        <div class="note">Tus datos viven en tu repositorio privado de GitHub y se sincronizan entre todos tus
+        dispositivos. Funciona sin la PC encendida.</div>`
+      :`
+        <div style="font-size:13px;font-weight:var(--w-semi)">☁️ Conectar a la nube (GitHub)</div>
+        <div class="quick-add" style="margin-top:6px">
+          <input type="text" id="gh-repo" placeholder="usuario/vida-datos">
+          <input type="text" id="gh-token" placeholder="Token (ghp_…)">
+          <button class="btn small" onclick="conectarNube()">Conectar</button>
+        </div>
+        <div class="note">Con la nube conectada, el celular funciona aunque la PC esté apagada y todos tus
+        dispositivos comparten los mismos datos. Pídele los pasos a Claude.</div>`}
+    </div>
+    ${viaNube()?'':viaServidor?`<div style="margin-top:12px">
+      <div style="font-size:13px;color:var(--good);font-weight:var(--w-semi)">✓ Sincronización automática activa — datos.json se guarda solo (servidor local)</div>
+      <div class="note">Abriste la app con <b>Sistema de Vida.bat</b>. Claude Code puede leer y escribir tus datos
+      (sincronizar Hevy, reportes en Sheets, análisis) sin que hagas nada más.</div>
+    </div>`
+    :soportaArchivo?`<div style="margin-top:12px">
+      ${fileHandle
+        ?`<div style="font-size:13px;color:var(--good);font-weight:var(--w-semi)">✓ Archivo de datos vinculado — guardado automático en datos.json</div>`
+        :UI.archivoPendiente
+          ?`<button class="btn" onclick="reactivarArchivo()">🔄 Reactivar sincronización con datos.json</button>`
+          :`<button class="btn ghost" onclick="vincularArchivo()">🔗 Vincular archivo de datos (datos.json)</button>`}
+      ${UI.errorArchivo?`<div style="font-size:13px;color:var(--critical);font-weight:var(--w-semi);margin-top:6px">⚠ ${esc(UI.errorArchivo)}</div>`:''}
+      <div class="note">Al vincular, la app espeja tus datos en <b>datos.json</b> dentro de la carpeta
+      <b>sistema-de-vida</b>. Eso permite que Claude Code lea tu progreso, sincronice Hevy y genere
+      reportes en Google Sheets. Guárdalo con ese nombre exacto en esa carpeta.</div>
+    </div>`:''}
+    <div class="note">Los datos viven en este navegador (localStorage). Exporta un respaldo .json de vez en cuando.
+    Para cambios de fondo pídeselos a Claude Code: todo está en <b>sistema-de-vida/index.html</b>.</div>
+  </div>`;
+  return html;
+}
+function cardPersonas(col,titulo){
+  let html=`<div class="card"><div class="section-head"><h2>${titulo}</h2>
+    <button class="btn small" onclick="editarPersona('${col}')">+ Añadir</button></div>`;
+  for(const p of S[col]){
+    const last=p.visitas[p.visitas.length-1];
+    html+=`<div class="manage-task">
+      <div class="mt-name">${esc(p.nombre)}${p.zona?` <span class="tag">${esc(p.zona)}</span>`:''}</div>
+      <div class="mt-days">${last?fechaCorta(last):'—'}</div>
+      <div class="row-actions">
+        <button class="btn small ghost" onclick="editarPersona('${col}','${p.id}')">✎</button>
+        <button class="btn small ghost" onclick="borrarPersona('${col}','${p.id}')">🗑</button>
+      </div>
+    </div>`;
+  }
+  return html+`</div>`;
+}
+function renombrarArea(id){
+  const a=area(id);
+  const nuevo=prompt('Nuevo nombre del área:', a.nombre);
+  if(nuevo && nuevo.trim()){ a.nombre=nuevo.trim(); save(); render(); }
+}
+function toggleActiva(id){ const t=S.tareas.find(x=>x.id===id); t.activa=!t.activa; save(); render(); }
+function borrarTarea(id){
+  const t=S.tareas.find(x=>x.id===id);
+  if(confirm(`¿Borrar "${t.nombre}"? Su historial también dejará de contar.`)){
+    S.tareas=S.tareas.filter(x=>x.id!==id); save(); render();
+  }
+}
+function borrarMision(id){
+  const m=S.misiones.find(x=>x.id===id);
+  if(confirm(`¿Borrar "${m.nombre}"?`)){ S.misiones=S.misiones.filter(x=>x.id!==id); save(); render(); }
+}
+function borrarPersona(col,id){
+  const p=S[col].find(x=>x.id===id);
+  if(confirm(`¿Borrar a "${p.nombre}"?`)){ S[col]=S[col].filter(x=>x.id!==id); save(); render(); }
+}
+
+/* ---------- Diálogos tareas/misiones/personas ---------- */
+let dlgDias=[];
+function editarTarea(id){
+  const t=id?S.tareas.find(x=>x.id===id):null;
+  dlgDias=t?[...t.dias]:[1,2,3,4,5];
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${t?'Editar tarea':'Nueva tarea'}</h3>
+    <div class="form-row"><label>Nombre</label><input id="f-nombre" value="${t?esc(t.nombre):''}"></div>
+    <div class="form-row"><label>Área</label><select id="f-area">
+      ${S.areas.map(a=>`<option value="${a.id}" ${t&&t.areaId===a.id?'selected':''}>${esc(a.nombre)}</option>`).join('')}
+    </select></div>
+    <div class="form-row"><label>Días de la semana</label><div class="days-picker" id="f-dias">
+      ${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="${dlgDias.includes(d)?'on':''}" onclick="tglDia(${d},this)">${DIAS_L[d]}</button>`).join('')}
+    </div></div>
+    <div class="form-row"><label>Repetición en el mes</label><select id="f-semmes">
+      <option value="" ${!t||!t.semanaMes?'selected':''}>Todas las semanas</option>
+      <option value="1" ${t?.semanaMes===1?'selected':''}>Solo la 1ª semana (p. ej. primer lunes)</option>
+      <option value="2" ${t?.semanaMes===2?'selected':''}>Solo la 2ª semana</option>
+      <option value="3" ${t?.semanaMes===3?'selected':''}>Solo la 3ª semana</option>
+      <option value="4" ${t?.semanaMes===4?'selected':''}>Solo la 4ª semana</option>
+      <option value="9" ${t?.semanaMes===9?'selected':''}>Solo la última semana</option>
+    </select></div>
+    <div class="form-row form-2col">
+      <div><label>Hora (opcional)</label><input id="f-hora" type="time" value="${t?.hora||''}"></div>
+      <div><label>Duración (min)</label><input id="f-dur" type="number" min="5" step="5" value="${t?.dur||30}"></div>
+    </div>
+    <div class="form-row"><label>Enlace directo (URL opcional — botón 🔗 en la tarea)</label>
+      <input id="f-link" placeholder="https://…" value="${t?esc(t.link||''):''}"></div>
+    <div class="form-row"><label>Tipo</label><select id="f-tipo" onchange="$('#f-meta-row').style.display=this.value==='num'?'block':'none'">
+      <option value="check" ${!t||t.tipo==='check'?'selected':''}>Marcar hecho / no hecho</option>
+      <option value="num" ${t&&t.tipo==='num'?'selected':''}>Numérica (con meta diaria)</option>
+    </select></div>
+    <div class="form-row" id="f-meta-row" style="display:${t&&t.tipo==='num'?'block':'none'}">
+      <label>Meta diaria y unidad</label>
+      <div class="form-2col">
+        <input id="f-meta" type="number" placeholder="50" value="${t?.meta||''}">
+        <input id="f-unidad" placeholder="leads, kcal…" value="${t?esc(t.unidad||''):''}">
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarTarea('${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function tglDia(d,btn){
+  if(dlgDias.includes(d)) dlgDias=dlgDias.filter(x=>x!==d);
+  else dlgDias.push(d);
+  btn.classList.toggle('on');
+}
+function guardarTarea(id){
+  const nombre=$('#f-nombre').value.trim();
+  if(!nombre){ alert('Ponle nombre a la tarea.'); return; }
+  if(!dlgDias.length){ alert('Elige al menos un día.'); return; }
+  const data={
+    nombre, areaId:$('#f-area').value, dias:[...dlgDias].sort(),
+    hora:$('#f-hora').value||'', dur:Number($('#f-dur').value)||30,
+    link:$('#f-link').value.trim(),
+    semanaMes:Number($('#f-semmes').value)||null,
+    tipo:$('#f-tipo').value,
+    meta:Number($('#f-meta')?.value)||0, unidad:$('#f-unidad')?.value.trim()||''
+  };
+  if(data.tipo==='num' && !data.meta){ alert('Las tareas numéricas necesitan una meta.'); return; }
+  if(id) Object.assign(S.tareas.find(x=>x.id===id), data);
+  else S.tareas.push(Object.assign({id:uid(), activa:true}, data));
+  save(); $('#dlg').close(); render();
+}
+let dlgDiasPerm=[];
+function tglDiaPerm(d,btn){
+  if(dlgDiasPerm.includes(d)) dlgDiasPerm=dlgDiasPerm.filter(x=>x!==d);
+  else dlgDiasPerm.push(d);
+  btn.classList.toggle('on');
+}
+function editarMision(id){
+  const m=id?S.misiones.find(x=>x.id===id):null;
+  dlgDiasPerm=m&&m.diasPermitidos?[...m.diasPermitidos]:[];
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${m?'Editar misión':'Nueva misión'}</h3>
+    <div class="form-row"><label>Nombre</label><input id="f-nombre" value="${m?esc(m.nombre):''}"></div>
+    <div class="form-row"><label>Área</label><select id="f-area">
+      ${S.areas.map(a=>`<option value="${a.id}" ${m&&m.areaId===a.id?'selected':''}>${esc(a.nombre)}</option>`).join('')}
+    </select></div>
+    <div class="form-row"><label>Frecuencia</label><select id="f-freq">
+      ${['semanal','mensual','bimestral'].map(f=>`<option value="${f}" ${m&&m.freq===f?'selected':''}>${f}</option>`).join('')}
+    </select></div>
+    <div class="form-row"><label>Días en que puede hacerse (vacío = cualquier día; controla cuándo aparece en HOY)</label>
+      <div class="days-picker">
+      ${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="${dlgDiasPerm.includes(d)?'on':''}" onclick="tglDiaPerm(${d},this)">${DIAS_L[d]}</button>`).join('')}
+    </div></div>
+    <div class="form-row"><label>Enlace directo (URL opcional — botón 🔗 en la misión)</label>
+      <input id="f-link" placeholder="https://…" value="${m?esc(m.link||''):''}"></div>
+    <div class="form-row"><label>Día límite del mes (solo mensuales; 28 = fin de mes)</label>
+      <input id="f-dia" type="number" min="1" max="28" value="${m?.diaLimite||28}"></div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarMision('${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function guardarMision(id){
+  const nombre=$('#f-nombre').value.trim();
+  if(!nombre){ alert('Ponle nombre.'); return; }
+  const data={nombre, areaId:$('#f-area').value, freq:$('#f-freq').value, diaLimite:Number($('#f-dia').value)||28,
+    link:$('#f-link').value.trim(),
+    diasPermitidos:dlgDiasPerm.length?[...dlgDiasPerm].sort():null};
+  if(id) Object.assign(S.misiones.find(x=>x.id===id), data);
+  else S.misiones.push(Object.assign({id:uid()}, data));
+  save(); $('#dlg').close(); render();
+}
+function editarPersona(col,id){
+  const p=id?S[col].find(x=>x.id===id):null;
+  const esRev=col==='revisitas';
+  const last=p?p.visitas[p.visitas.length-1]:null;
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h3>${p?'Editar':'Añadir'} ${esRev?'revisita':'familia'}</h3>
+    <div class="form-row"><label>Nombre</label><input id="f-nombre" value="${p?esc(p.nombre):''}"></div>
+    ${esRev?`<div class="form-row"><label>Zona</label><input id="f-zona" value="${p?esc(p.zona||''):''}" placeholder="1 · República"></div>
+    <div class="form-row"><label>Nota</label><input id="f-nota" value="${p?esc(p.nota||''):''}"></div>`:''}
+    <div class="form-row"><label>Última visita (corrígela o bórrala si te equivocaste)</label>
+      <input id="f-visita" type="date" value="${last||''}"></div>
+    <div class="dlg-actions">
+      <button class="btn ghost" onclick="$('#dlg').close()">Cancelar</button>
+      <button class="btn" onclick="guardarPersona('${col}','${id||''}')">Guardar</button>
+    </div>`;
+  dlg.showModal();
+}
+function guardarPersona(col,id){
+  const nombre=$('#f-nombre').value.trim();
+  if(!nombre){ alert('Ponle nombre.'); return; }
+  const data={nombre};
+  if(col==='revisitas'){ data.zona=$('#f-zona').value.trim(); data.nota=$('#f-nota').value.trim(); }
+  const fVisita=$('#f-visita').value;
+  let p;
+  if(id){ p=S[col].find(x=>x.id===id); Object.assign(p,data); }
+  else { p=Object.assign({id:uid(), visitas:[]}, data); S[col].push(p); }
+  if(fVisita){ if(p.visitas.length) p.visitas[p.visitas.length-1]=fVisita; else p.visitas.push(fVisita); }
+  else if(p.visitas.length) p.visitas.pop();
+  p.visitas.sort();
+  save(); $('#dlg').close(); render();
+}
+
+/* ---------- Exportar / Importar ---------- */
+function exportar(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='sistema-de-vida-'+hoyStr()+'.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importar(input){
+  const file=input.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.version || !data.tareas) throw new Error('formato');
+      if(confirm('Esto reemplazará los datos actuales con el respaldo. ¿Continuar?')){
+        S=migrate(data); save(); render();
+      }
+    }catch(err){ alert('El archivo no es un respaldo válido.'); }
+    input.value='';
+  };
+  reader.readAsText(file);
+}
+function resetear(){
+  if(confirm('¿Restablecer TODO? Se pierde el historial y las tareas personalizadas.')
+     && confirm('Última confirmación: esta acción no se puede deshacer. ¿Seguro?')){
+    S=seed(); save(); render();
+  }
+}
+
+/* ---------- Archivo de datos (puente con Claude Code) ----------
+   La app espeja su estado en datos.json (misma carpeta) usando la
+   File System Access API. Claude Code puede leer/escribir ese archivo
+   (sync Hevy, reportes a Sheets, análisis). Reglas de conflicto:
+   gana el _rev más alto; _writer indica quién escribió al final. */
+const viaServidor = location.protocol==='http:' || location.protocol==='https:';
+// id de este dispositivo (PC, celular…) para que varios aparatos compartan datos.json sin pisarse
+const DEV_ID=(()=>{
+  let d=localStorage.getItem('sistemaVida.dev');
+  if(!d){ d='dev-'+Math.random().toString(36).slice(2,8); localStorage.setItem('sistemaVida.dev', d); }
+  return d;
+})();
+let eraNuevo=false; // primer arranque en este navegador: adoptar datos.json si existe
+async function leerServidor(adoptarSiNuevo){
+  try{
+    const r=await fetch('/datos?t='+Date.now());
+    if(!r.ok) return;
+    const data=await r.json();
+    if(!data || !data.version) return;
+    const externo=(data._rev||0)>(S._rev||0) && data._writer && data._writer!==DEV_ID;
+    if(externo || (adoptarSiNuevo && (data._rev||0)>0)){
+      S=migrate(data);
+      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      render();
+    }
+  }catch(e){}
+}
+/* ---------- Nube (GitHub) — el celular y la PC comparten datos.json en un repo privado ---------- */
+function ghCfg(){
+  try{ return JSON.parse(localStorage.getItem('sistemaVida.gh'))||null; }catch(e){ return null; }
+}
+const viaNube=()=>!!ghCfg();
+let ghSha=null, tNube=null;
+async function leerNube(adoptarSiNuevo){
+  const c=ghCfg(); if(!c) return;
+  try{
+    const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/datos.json?t=${Date.now()}`,{
+      headers:{Authorization:'Bearer '+c.token, Accept:'application/vnd.github+json'}, cache:'no-store'});
+    if(r.status===404){ ghSha=null; escribirNubeAhora(); return; } // repo vacío: subir estado actual
+    if(r.status===401){ UI.nubeEstado='token inválido'; render(); return; }
+    if(!r.ok){ UI.nubeEstado='error '+r.status; return; }
+    const j=await r.json();
+    ghSha=j.sha;
+    const data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+    UI.nubeEstado='ok';
+    if(!data || !data.version) return;
+    const externo=(data._rev||0)>(S._rev||0) && data._writer && data._writer!==DEV_ID;
+    if(externo || (adoptarSiNuevo && (data._rev||0)>0)){
+      S=migrate(data);
+      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      render();
+    }
+  }catch(e){ UI.nubeEstado='sin conexión'; }
+}
+function escribirNube(){ clearTimeout(tNube); tNube=setTimeout(escribirNubeAhora, 1200); }
+async function escribirNubeAhora(){
+  const c=ghCfg(); if(!c) return;
+  try{
+    S._writer=DEV_ID;
+    const body={message:'sync '+hoyStr(), content:btoa(unescape(encodeURIComponent(JSON.stringify(S,null,1))))};
+    if(ghSha) body.sha=ghSha;
+    const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/datos.json`,{
+      method:'PUT',
+      headers:{Authorization:'Bearer '+c.token, Accept:'application/vnd.github+json'},
+      body:JSON.stringify(body)});
+    if(r.ok){ const j=await r.json(); ghSha=j.content.sha; UI.nubeEstado='ok'; }
+    else if(r.status===409 || r.status===422){ await leerNube(); escribirNube(); } // otro dispositivo escribió: releer y reintentar
+    else UI.nubeEstado='error '+r.status;
+  }catch(e){ UI.nubeEstado='sin conexión (se reintenta al guardar de nuevo)'; }
+}
+function conectarNube(){
+  const token=$('#gh-token').value.trim();
+  const repo=$('#gh-repo').value.trim();
+  if(!token || !repo){ alert('Pon el token y el repositorio (usuario/nombre-repo).'); return; }
+  localStorage.setItem('sistemaVida.gh', JSON.stringify({token, repo}));
+  UI.nubeEstado='conectando…';
+  render();
+  leerNube(true).then(()=>render());
+}
+function desconectarNube(){
+  if(confirm('¿Desconectar la nube en este dispositivo? (Los datos locales se conservan.)')){
+    localStorage.removeItem('sistemaVida.gh'); ghSha=null; render();
+  }
+}
+
+let fileHandle=null;
+function idb(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('sv-fs',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('h');
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error);
+  });
+}
+async function idbGet(k){
+  const d=await idb();
+  return new Promise((res,rej)=>{
+    const t=d.transaction('h').objectStore('h').get(k);
+    t.onsuccess=()=>res(t.result); t.onerror=()=>rej(t.error);
+  });
+}
+async function idbSet(k,v){
+  const d=await idb();
+  return new Promise((res,rej)=>{
+    const t=d.transaction('h','readwrite').objectStore('h').put(v,k);
+    t.onsuccess=()=>res(); t.onerror=()=>rej(t.error);
+  });
+}
+const soportaArchivo = 'showSaveFilePicker' in window;
+async function vincularArchivo(){
+  let h;
+  try{
+    h=await showSaveFilePicker({
+      suggestedName:'datos.json',
+      types:[{description:'JSON', accept:{'application/json':['.json']}}],
+    });
+  }catch(e){ return; } // usuario canceló
+  fileHandle=h;
+  UI.errorArchivo='';
+  try{
+    await escribirArchivoAhora(true); // escribir PRIMERO; si falla, mostrarlo
+    localStorage.setItem('sistemaVida.archivo','1');
+  }catch(e){
+    fileHandle=null;
+    UI.errorArchivo='No se pudo escribir el archivo: '+e.name+' — '+e.message;
+  }
+  try{ await idbSet('datos', h); }catch(e){ /* sin persistencia entre sesiones; se pedirá re-vincular */ }
+  UI.archivoPendiente=false;
+  render();
+}
+async function initArchivo(){
+  if(!soportaArchivo || viaServidor) return;
+  let h=null;
+  try{ h=await idbGet('datos'); }catch(e){}
+  if(h){
+    try{
+      const p=await h.queryPermission({mode:'readwrite'});
+      if(p==='granted'){ fileHandle=h; await leerArchivo(); render(); return; }
+    }catch(e){}
+    UI.archivoPendiente=true; render();
+  } else if(localStorage.getItem('sistemaVida.archivo')){
+    UI.archivoPendiente=true; render();
+  }
+}
+async function reactivarArchivo(){
+  let h=null;
+  try{ h=await idbGet('datos'); }catch(e){}
+  if(h){
+    try{
+      if((await h.requestPermission({mode:'readwrite'}))==='granted'){
+        fileHandle=h; UI.archivoPendiente=false;
+        await leerArchivo();
+      }
+    }catch(e){}
+    render();
+  } else {
+    await vincularArchivo(); // el navegador no guardó el acceso: volver a elegir el archivo
+  }
+}
+let tEscritura=null;
+function escribirArchivo(){
+  clearTimeout(tEscritura);
+  if(viaServidor){
+    tEscritura=setTimeout(()=>{
+      S._writer=DEV_ID;
+      fetch('/datos',{method:'POST', body:JSON.stringify(S,null,1)}).catch(()=>{});
+    },400);
+  } else if(fileHandle){
+    tEscritura=setTimeout(escribirArchivoAhora, 400);
+  }
+}
+async function escribirArchivoAhora(estricto){
+  if(!fileHandle) return;
+  try{
+    S._writer='app';
+    const w=await fileHandle.createWritable();
+    await w.write(JSON.stringify(S,null,1));
+    await w.close();
+    UI.errorArchivo='';
+  }catch(e){
+    UI.errorArchivo='Error al escribir datos.json: '+e.name+' — '+e.message;
+    if(estricto) throw e;
+  }
+}
+async function leerArchivo(){
+  if(!fileHandle) return;
+  try{
+    const f=await fileHandle.getFile();
+    const data=JSON.parse(await f.text());
+    // si alguien externo (Claude) dejó una versión más nueva, adoptarla
+    if(data && data.version && (data._rev||0)>(S._rev||0) && data._writer && data._writer!=='app'){
+      S=migrate(data);
+      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      render();
+    } else {
+      await escribirArchivoAhora();
+    }
+  }catch(e){}
+}
+window.addEventListener('focus', ()=>{ if(viaNube()) leerNube(); else if(viaServidor) leerServidor(); else if(fileHandle) leerArchivo(); });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) return; if(viaNube()) leerNube(); else if(viaServidor) leerServidor(); });
+window.addEventListener('online', ()=>{ if(viaNube()) escribirNube(); });
+if(viaServidor && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- Tema ---------- */
+function initTheme(){
+  document.body.dataset.theme = localStorage.getItem('sistemaVida.theme') || 'dark';
+}
+$('#theme-toggle').onclick=()=>{
+  const next=document.body.dataset.theme==='dark'?'light':'dark';
+  document.body.dataset.theme=next;
+  localStorage.setItem('sistemaVida.theme', next);
+};
+
+/* ---------- Init ---------- */
+load();
+initTheme();
+render();
+cargarKairos().then(()=>{ if(UI.tab==='kairos') render(); }); // el plan llega asíncrono
+if(viaNube()) leerNube(eraNuevo);
+else { initArchivo(); if(viaServidor) leerServidor(eraNuevo); }
+</script>
+</body>
+</html>

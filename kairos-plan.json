@@ -1,0 +1,2431 @@
+{
+ "meta": {
+  "nombre": "Kairós · Plan anual",
+  "version": "9.0",
+  "inicio": "2026-08-24",
+  "fin": "2027-08-22",
+  "semanas": 52,
+  "areaId": "pro",
+  "generado": "2026-08-21"
+ },
+ "fases": [
+  {
+   "n": 1,
+   "nombre": "Escribir el libro",
+   "semanas": [
+    1,
+    20
+   ],
+   "inicio": "2026-08-24",
+   "fin": "2027-01-10",
+   "horas_semana": 14
+  },
+  {
+   "n": 2,
+   "nombre": "Ensamblar, vender y administrar",
+   "semanas": [
+    21,
+    52
+   ],
+   "inicio": "2027-01-11",
+   "fin": "2027-08-22",
+   "horas_semana": 12
+  }
+ ],
+ "ritmo": {
+  "lunes": "Lectura · 2 h",
+  "martes": "Lectura · 2 h",
+  "miercoles": "Lectura · 2 h",
+  "jueves": "Escritura · 2 h",
+  "viernes": "Escritura · 2 h",
+  "sabado": "Cierre y extracción · 2 h",
+  "domingo": "Carril de negocio · 2 h"
+ },
+ "orden_de_sacrificio": [
+  "Práctica de campo",
+  "Carril lento",
+  "Carril de negocio",
+  "Extracción de piezas",
+  "El capítulo (último recurso)"
+ ],
+ "tipos_activo": [
+  "mecanismo",
+  "procedimiento",
+  "ejercicio",
+  "demostración",
+  "error típico",
+  "dato verificable",
+  "caso"
+ ],
+ "semanas": [
+  {
+   "n": 1,
+   "fase": 1,
+   "inicio": "2026-08-24",
+   "fin": "2026-08-30",
+   "bloque": "Arquitectura",
+   "capitulo": null,
+   "lectura": "Kahneman — partes I a III",
+   "entregable": "Índice maestro del libro",
+   "subtareas": [
+    "Tesis del libro en una frase. Si necesitas dos, todavía no la tienes.",
+    "Los cinco bloques con una frase de función cada uno.",
+    "Ficha de los 17 capítulos: tesis · evidencia · ejercicio del lector · pieza de producto que genera.",
+    "Formato fijo de capítulo que todos van a respetar.",
+    "Voz del libro en media página."
+   ],
+   "listo_cuando": "Documento de 6 a 8 páginas. Si un capítulo no tiene ejercicio, todavía no es un capítulo.",
+   "pieza_producto": "Abrir el Banco de Activos con sus siete columnas y el archivo de veredictos.",
+   "carril_negocio": "Housel · capítulos 1 a 4. Descargar los cinco papers del paquete de apariencia (los necesitas en S6)",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Kahneman · introducción y parte I",
+    "martes": "Kahneman · parte II (heurísticos)",
+    "miercoles": "Kahneman · parte III + cierre de fichas",
+    "jueves": "Índice maestro del libro · primera mitad",
+    "viernes": "Índice maestro del libro · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Housel · capítulos 1 a 4. Descargar los cinco papers del paquete de apariencia (los necesitas en S6)"
+   },
+   "horas": 14
+  },
+  {
+   "n": 2,
+   "fase": 1,
+   "inicio": "2026-08-31",
+   "fin": "2026-09-06",
+   "bloque": "I · Fundamentos",
+   "capitulo": 1,
+   "lectura": "Kahneman — partes IV y V",
+   "entregable": "Capítulo 1 completo",
+   "subtareas": [
+    "Redactar el capítulo entero. 3.500 a 5.000 palabras.",
+    "El caso de apertura tiene que ser tuyo y tiene que dolerte un poco.",
+    "Explicar el mecanismo del acierto falso sin usar «sesgo» más de tres veces.",
+    "Incluir el ejercicio del lector con su plantilla."
+   ],
+   "listo_cuando": "Borrador completo, no esquema. Un borrador feo terminado vale más que medio capítulo pulido.",
+   "pieza_producto": "P1 · bloque 1: extraer la versión hablada de 15 minutos.",
+   "carril_negocio": "Housel · capítulos 5 a 12",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Kahneman · parte IV",
+    "martes": "Kahneman · parte V y conclusiones",
+    "miercoles": "Cierre de fichado + ficha del capítulo 1",
+    "jueves": "Escribir capítulo 1 · primera mitad",
+    "viernes": "Escribir capítulo 1 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Housel · capítulos 5 a 12"
+   },
+   "horas": 14
+  },
+  {
+   "n": 3,
+   "fase": 1,
+   "inicio": "2026-09-07",
+   "fin": "2026-09-13",
+   "bloque": "I · Fundamentos",
+   "capitulo": 2,
+   "lectura": "Mercier & Sperber + Haidt",
+   "entregable": "Capítulo 2 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Desarrollar el modelo de tres capas del motivo. Es tuyo y reaparece en el curso y el programa.",
+    "Escribir el procedimiento de acceso a cada capa.",
+    "Ejercicio: pedir el mecanismo en vez de la conclusión."
+   ],
+   "listo_cuando": "El modelo de tres capas tiene que caber en un diagrama de una página.",
+   "pieza_producto": "P2 · módulo 1: el modelo de tres capas abre el curso.",
+   "carril_negocio": "Housel · cierre",
+   "carril_lento": "La Rochefoucauld · Máximas — completo, salteado, en dos sesiones. Es tu capítulo 2 en forma de aforismo: el amor propio disfrazado de virtud es el modelo de las tres capas del motivo, escrito trescientos años antes.Pascal · solo la sección del divertissement, unas veinte páginas. Por qué el hombre se llena de ocupaciones para no quedarse a solas consigo. Abre muy bien el capítulo 2.",
+   "dias": {
+    "lunes": "Mercier y Sperber · partes I y II",
+    "martes": "Mercier y Sperber · cierre",
+    "miercoles": "Haidt · partes I y II + ficha del capítulo 2",
+    "jueves": "Escribir capítulo 2 · primera mitad",
+    "viernes": "Escribir capítulo 2 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Housel · cierre"
+   },
+   "horas": 14
+  },
+  {
+   "n": 4,
+   "fase": 1,
+   "inicio": "2026-09-14",
+   "fin": "2026-09-20",
+   "bloque": "I · Fundamentos",
+   "capitulo": 3,
+   "lectura": "Manual de la entrevista psicológica — completo",
+   "entregable": "Capítulo 3 + fichado triple",
+   "subtareas": [
+    "Redactar el capítulo 3 completo. Es la bisagra del libro.",
+    "Fichado triple en tres documentos separados, para no reabrir el libro en todo el año: (a) observación → cap. 3 · (b) técnicas verbales → cap. 14 · (c) ética → cap. 17.",
+    "Rúbrica de calidad de entrevista: doce criterios, escala de 1 a 3."
+   ],
+   "listo_cuando": "Los tres fichados cerrados. Si alguno queda a medias, en S17 tendrás que releer cuatrocientas páginas.",
+   "pieza_producto": "P2 · módulo 2 y P5 · semana 2.",
+   "carril_negocio": "Fried y Hansson · primera mitad",
+   "carril_lento": "Dostoievski · Memorias del subsuelo — 150 páginas. El mejor retrato que existe de la racionalización y el autosabotaje. Entra al Banco de Activos como caso, que es la categoría que más te va a costar llenar con material propio.",
+   "dias": {
+    "lunes": "Manual · parte I (fundamentos y actitudes)",
+    "martes": "Manual · parte II (técnicas verbales) → fichado (b)",
+    "miercoles": "Manual · parte III (ética) → fichado (c) + ficha del capítulo 3",
+    "jueves": "Escribir capítulo 3 · primera mitad",
+    "viernes": "Escribir capítulo 3 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Fried y Hansson · primera mitad"
+   },
+   "horas": 14
+  },
+  {
+   "n": 5,
+   "fase": 1,
+   "inicio": "2026-09-21",
+   "fin": "2026-09-27",
+   "bloque": "II · Identificar",
+   "capitulo": 4,
+   "lectura": "Gosling, Snoop",
+   "entregable": "Capítulo 4 completo",
+   "subtareas": [
+    "Redactar el capítulo entero. Es la corrección más importante del método.",
+    "Construir la tabla de las tres clases de señal: qué es, dónde se encuentra, qué predice, con cuánta confianza.",
+    "Escribir explícitamente qué no se lee: rostro, complexión, rasgos heredados. Con el motivo.",
+    "Anotar los datos de exactitud por rasgo desde un espacio."
+   ],
+   "listo_cuando": "La tabla debe servir sola, sin el capítulo alrededor.",
+   "pieza_producto": "P1 · bloque 4 y P2 · módulo 1.",
+   "carril_negocio": "Fried y Hansson · segunda mitad",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Gosling · capítulos 1 a 4",
+    "martes": "Gosling · capítulos 5 al final",
+    "miercoles": "Material crítico de fisiognomía + ficha del capítulo 4",
+    "jueves": "Escribir capítulo 4 · primera mitad",
+    "viernes": "Escribir capítulo 4 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Fried y Hansson · segunda mitad"
+   },
+   "horas": 14
+  },
+  {
+   "n": 6,
+   "fase": 1,
+   "inicio": "2026-09-28",
+   "fin": "2026-10-04",
+   "bloque": "II · Identificar",
+   "capitulo": 5,
+   "lectura": "Paquete de apariencia · 5 papers + 4 capítulos",
+   "entregable": "Capítulo 5 — el capítulo insignia",
+   "subtareas": [
+    "Redactar el capítulo entero. Es el más largo y el más importante comercialmente: dale hasta 7.000 palabras si las necesita.",
+    "Construir la tabla de los cuatro registros: qué compró · qué mantiene · qué exhibe · cómo lo porta. Con qué mirar y qué no concluir en cada uno.",
+    "Escribir la regla de la desviación: la señal no está en la prenda, está en la distancia respecto al código del contexto.",
+    "Escribir la sección de tatuajes con el dato de consenso alto y exactitud nula. Es tu mejor demostración de que el consenso no es exactitud.",
+    "Escribir la sección de lujo con el reencuadre: no señala dinero, compra trato.",
+    "Maquetar el checklist de lectura de apariencia en una hoja."
+   ],
+   "listo_cuando": "El checklist tiene que poder aplicarse en los treinta segundos que tardas en saludar a alguien. Si necesita más, recórtalo.",
+   "pieza_producto": "P0 · hoja 2, P1 · bloque 4, P2 · módulo 1, P5 · semana 3. Es la pieza más reutilizada del catálogo.",
+   "carril_negocio": "Osterwalder · el lienzo aplicado a Kairós, primera versión",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Naumann y cols. (2009) + Borkenau y Liebler (1992)",
+    "martes": "Chopik y cols. (2025) + Nelissen y Meijers (2011) + Johnson y cols. (2002)",
+    "miercoles": "Veblen y Bourdieu selectivos + Goffman cap. I + ficha del capítulo 5",
+    "jueves": "Escribir capítulo 5 · primera mitad",
+    "viernes": "Escribir capítulo 5 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Osterwalder · el lienzo aplicado a Kairós, primera versión"
+   },
+   "horas": 14
+  },
+  {
+   "n": 7,
+   "fase": 1,
+   "inicio": "2026-10-05",
+   "fin": "2026-10-11",
+   "bloque": "II · Identificar",
+   "capitulo": 6,
+   "lectura": "Nettle, Personalidad",
+   "entregable": "Capítulo 6 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Construir la tabla de marcadores: por cada eje, tres señales en reunión, tres en correo y tres en el entorno.",
+    "Traducir los cinco ejes a vocabulario de negocio, sin una palabra de psicología.",
+    "Anotar el tamaño de efecto de cada rasgo."
+   ],
+   "listo_cuando": "La tabla debe poder usarla alguien que no leyó el capítulo.",
+   "pieza_producto": "P1 · bloque 4, P2 · módulo 1, P5 · semana 3.",
+   "carril_negocio": "Osterwalder · cerrar el lienzo. Decidir el segmento primario.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Nettle · capítulos 1 a 3",
+    "martes": "Nettle · capítulos 4 a 6",
+    "miercoles": "Nettle · cierre + ficha del capítulo 6",
+    "jueves": "Escribir capítulo 6 · primera mitad",
+    "viernes": "Escribir capítulo 6 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Osterwalder · cerrar el lienzo. Decidir el segmento primario."
+   },
+   "horas": 14
+  },
+  {
+   "n": 8,
+   "fase": 1,
+   "inicio": "2026-10-12",
+   "fin": "2026-10-18",
+   "bloque": "II · Identificar",
+   "capitulo": 7,
+   "lectura": "Greene + Babiak & Hare",
+   "entregable": "Capítulo 7 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Plantilla del mapa motivacional: una página, cuatro campos, con espacio para la evidencia.",
+    "Guía de ocho perfiles difíciles: tres señales tempranas · error típico · maniobra correcta.",
+    "Las señales tienen que ser conductas, no adjetivos."
+   ],
+   "listo_cuando": "El mapa motivacional debe llenarse en veinte minutos por alguien sin formación.",
+   "pieza_producto": "P2 · módulo 1, P5 · semana 3, y la guía de perfiles entra en P4.",
+   "carril_negocio": "Mapa motivacional aplicado a diez personas reales",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Greene · deseo y envidia",
+    "martes": "Greene · grandiosidad y agresión",
+    "miercoles": "Babiak y Hare · completo + ficha del capítulo 7",
+    "jueves": "Escribir capítulo 7 · primera mitad",
+    "viernes": "Escribir capítulo 7 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Mapa motivacional aplicado a diez personas reales"
+   },
+   "horas": 14
+  },
+  {
+   "n": 9,
+   "fase": 1,
+   "inicio": "2026-10-19",
+   "fin": "2026-10-25",
+   "bloque": "II · Identificar",
+   "capitulo": 8,
+   "lectura": "Erikson + dossier crítico",
+   "entregable": "Capítulo 8 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Desmontar los cuatro sistemas con el mismo esquema de cuatro apartados.",
+    "Escribir la sección del efecto Forer como guion para demostración en vivo.",
+    "Escribir la sección de calibración por los dos ejes."
+   ],
+   "listo_cuando": "Tono de perito. Si suena a rencor de competidor, reescríbelo.",
+   "pieza_producto": "P1 · bloques 2 y 3. Escribir el guion de la demostración Forer con las frases exactas.",
+   "carril_negocio": "Cuatro veredictos de golpe: DISC, MBTI, eneagrama y biotipos",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Erikson · completo",
+    "martes": "Dossier: fiabilidad de MBTI, DISC y eneagrama",
+    "miercoles": "Redacción del dossier + ficha del capítulo 8",
+    "jueves": "Escribir capítulo 8 · primera mitad",
+    "viernes": "Escribir capítulo 8 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Cuatro veredictos de golpe: DISC, MBTI, eneagrama y biotipos"
+   },
+   "horas": 14
+  },
+  {
+   "n": 10,
+   "fase": 1,
+   "inicio": "2026-10-26",
+   "fin": "2026-11-01",
+   "bloque": "II · Identificar",
+   "capitulo": 9,
+   "lectura": "Sin lectura nueva · semana de producto",
+   "entregable": "Capítulo 9 + PRODUCTO P0",
+   "subtareas": [
+    "Redactar el capítulo 9: preparación previa, fuentes abiertas, contexto organizacional.",
+    "Desarrollar el mapa de presiones.",
+    "Maquetar P0 en dos hojas: protocolo de preparación + checklist de apariencia (de S6).",
+    "Escribir la página de captura."
+   ],
+   "listo_cuando": "El mapa de presiones tiene que caber en media hoja y responderse en quince minutos.",
+   "pieza_producto": "P0 terminado. Primer activo publicable.",
+   "carril_negocio": "Decidir: segmento primario y qué no vas a vender.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Redacción del capítulo 9",
+    "martes": "Desarrollo del mapa de presiones",
+    "miercoles": "Marco legal de datos personales",
+    "jueves": "Escribir capítulo 9 · primera mitad",
+    "viernes": "Escribir capítulo 9 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Decidir: segmento primario y qué no vas a vender."
+   },
+   "horas": 14
+  },
+  {
+   "n": 11,
+   "fase": 1,
+   "inicio": "2026-11-02",
+   "fin": "2026-11-08",
+   "bloque": "III · Calibrar",
+   "capitulo": 10,
+   "lectura": "Knapp & Hall — parte 1",
+   "entregable": "Capítulo 10 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Detallar los cuatro pasos aplicados al cuerpo, con técnica y error típico.",
+    "Sección de línea base en cinco minutos, con las preguntas neutras concretas.",
+    "Sección de tasa base con tres ejemplos numéricos."
+   ],
+   "listo_cuando": "Si el lector sigue queriendo un diccionario de gestos, no está bien escrito.",
+   "pieza_producto": "P2 · módulo 2. Probar P0 en cinco reuniones y corregirlo.",
+   "carril_negocio": "Primera medición de lista contactable. Fijar meta semanal.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Knapp y Hall · introducción y kinésica",
+    "martes": "Knapp y Hall · funciones de lo no verbal",
+    "miercoles": "Cierre + ficha del capítulo 10",
+    "jueves": "Escribir capítulo 10 · primera mitad",
+    "viernes": "Escribir capítulo 10 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Primera medición de lista contactable. Fijar meta semanal."
+   },
+   "horas": 14
+  },
+  {
+   "n": 12,
+   "fase": 1,
+   "inicio": "2026-11-09",
+   "fin": "2026-11-15",
+   "bloque": "III · Calibrar",
+   "capitulo": 11,
+   "lectura": "Knapp & Hall — parte 2 + Navarro",
+   "entregable": "Capítulo 11 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Sección de lectura de sala: quién manda, por qué señales, en qué orden mirarlas.",
+    "Lista de prohibiciones: diez afirmaciones que Kairós no hace nunca, con su motivo.",
+    "Sección de voz: prosodia, pausas, disfluencias."
+   ],
+   "listo_cuando": "La lista de prohibiciones es tu firma. Documento aparte, publicable.",
+   "pieza_producto": "P0 publicado. P2 · módulo 2 y P4: la lectura de sala es el ejercicio estrella del corporativo.",
+   "carril_negocio": "Diez llamadas analizadas solo por audio",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Knapp y Hall · paralenguaje y proxémica",
+    "martes": "Knapp y Hall · apariencia y entorno",
+    "miercoles": "Navarro · completo, crítico + ficha del capítulo 11",
+    "jueves": "Escribir capítulo 11 · primera mitad",
+    "viernes": "Escribir capítulo 11 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Diez llamadas analizadas solo por audio"
+   },
+   "horas": 14
+  },
+  {
+   "n": 13,
+   "fase": 1,
+   "inicio": "2026-11-16",
+   "fin": "2026-11-22",
+   "bloque": "III · Calibrar",
+   "capitulo": 12,
+   "lectura": "Ekman, Emociones reveladas",
+   "entregable": "Capítulo 12 · primera mitad + montaje de P1",
+   "subtareas": [
+    "Redactar la primera mitad: mecánica, valencia y activación, emociones sociales.",
+    "Montar el taller P1: ensamblar los cinco bloques ya escritos en S2, S5, S6 y S9 en un guion continuo de dos horas.",
+    "Diseñar la demostración Forer en vivo.",
+    "Definir precio, plataforma, fecha y cupo."
+   ],
+   "listo_cuando": "El taller debe poder venderse sin el libro terminado. Es autónomo.",
+   "pieza_producto": "P1 · montaje. No creas contenido: ensamblas lo escrito.",
+   "carril_negocio": "Decidir precio y nombre de P1. Abrir inscripciones.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Ekman · capítulos 1 a 4",
+    "martes": "Ekman · capítulos 5 al final",
+    "miercoles": "Montaje del taller + ficha del capítulo 12",
+    "jueves": "Escribir capítulo 12 · primera mitad",
+    "viernes": "Escribir capítulo 12 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Decidir precio y nombre de P1. Abrir inscripciones."
+   },
+   "horas": 14
+  },
+  {
+   "n": 14,
+   "fase": 1,
+   "inicio": "2026-11-23",
+   "fin": "2026-11-29",
+   "bloque": "III · Calibrar",
+   "capitulo": 12,
+   "lectura": "Barrett, La vida secreta del cerebro",
+   "entregable": "Capítulo 12 completo + LANZAMIENTO P1",
+   "subtareas": [
+    "Redactar la segunda mitad: el debate sobre universalidad, por qué el contexto domina.",
+    "Documento de dos columnas: qué puedo y qué no afirmar leyendo una cara.",
+    "Impartir el taller. Grabarlo íntegro: es materia prima de P2.",
+    "Recoger todas las preguntas y objeciones."
+   ],
+   "listo_cuando": "Primera venta real de Kairós. El objetivo no es facturar: es validar el ángulo y cualificar la lista.",
+   "pieza_producto": "P1 entregado.",
+   "carril_negocio": "Registrar objeciones literalmente. Agendar dos sesiones con contador.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Barrett · primera mitad",
+    "martes": "Barrett · segunda mitad",
+    "miercoles": "Ensayo del taller completo, cronometrado",
+    "jueves": "Escribir capítulo 12 · primera mitad",
+    "viernes": "Escribir capítulo 12 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Registrar objeciones literalmente. Agendar dos sesiones con contador."
+   },
+   "horas": 14
+  },
+  {
+   "n": 15,
+   "fase": 1,
+   "inicio": "2026-11-30",
+   "fin": "2026-12-06",
+   "bloque": "III · Calibrar",
+   "capitulo": 13,
+   "lectura": "Escandell, Introducción a la pragmática",
+   "entregable": "Capítulo 13 · primera mitad",
+   "subtareas": [
+    "Redactar la primera mitad: actos de habla, implicatura, cortesía y cara.",
+    "Sección de atenuadores como medidores de compromiso, con correos reales.",
+    "Empezar el catálogo de treinta formas mexicanas de decir que no."
+   ],
+   "listo_cuando": "El capítulo que ningún competidor tuyo puede escribir. Dale el espacio que merece.",
+   "pieza_producto": "P2 · módulo 3.",
+   "carril_negocio": "Transcribir y analizar seis conversaciones reales",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Escandell · capítulos 1 a 3",
+    "martes": "Escandell · capítulos 4 y 5",
+    "miercoles": "Escandell · cortesía + ficha del capítulo 13",
+    "jueves": "Escribir capítulo 13 · primera mitad",
+    "viernes": "Escribir capítulo 13 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Transcribir y analizar seis conversaciones reales"
+   },
+   "horas": 14
+  },
+  {
+   "n": 16,
+   "fase": 1,
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "bloque": "III · Calibrar",
+   "capitulo": 13,
+   "lectura": "Watzlawick + Calsamiglia (selectivo)",
+   "entregable": "Capítulo 13 completo",
+   "subtareas": [
+    "Redactar la segunda mitad: turnos, pausas, respuestas despreferidas, pronombres y distancia.",
+    "Cerrar el catálogo de treinta formas de decir que no.",
+    "Protocolo de escucha analítica: seis puntos que quepan en una tarjeta."
+   ],
+   "listo_cuando": "Si el protocolo necesita apuntes para aplicarse, es demasiado largo.",
+   "pieza_producto": "P2 · módulo 3 completo. Es también imán secundario de captación.",
+   "carril_negocio": "Cincuenta correos analizados prediciendo el desenlace",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Watzlawick · los cinco axiomas",
+    "martes": "Calsamiglia y Tusón · turnos y marcadores",
+    "miercoles": "Cierre del catálogo de negaciones",
+    "jueves": "Escribir capítulo 13 · primera mitad",
+    "viernes": "Escribir capítulo 13 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Cincuenta correos analizados prediciendo el desenlace"
+   },
+   "horas": 14
+  },
+  {
+   "n": 17,
+   "fase": 1,
+   "inicio": "2026-12-14",
+   "fin": "2026-12-20",
+   "bloque": "IV · Influir",
+   "capitulo": 14,
+   "lectura": "Rowland + Fexeus (crítico)",
+   "entregable": "Capítulo 14 completo",
+   "subtareas": [
+    "Redactar el capítulo usando el fichado (b) de S4. No abras el Manual otra vez.",
+    "Las doce técnicas de elicitación, cada una con una frase que puedas decir mañana.",
+    "Desarrollar la devolución calibrada: qué se devuelve, con qué evidencia, cómo se declara la incertidumbre.",
+    "Guion de demostración de lectura en frío con su desmontaje."
+   ],
+   "listo_cuando": "La devolución calibrada es la pieza más original del libro. Que sea un procedimiento, no una idea.",
+   "pieza_producto": "P2 · módulo 4, P5 · semanas 7 y 8, y el guion entra en P4.",
+   "carril_negocio": "Tres lecturas en frío en vivo con desmontaje. Sin desmontaje no cuenta.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Rowland · estructura y declaraciones",
+    "martes": "Rowland · fishing y salidas",
+    "miercoles": "Fexeus · lectura crítica rápida + ficha del capítulo 14",
+    "jueves": "Escribir capítulo 14 · primera mitad",
+    "viernes": "Escribir capítulo 14 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Tres lecturas en frío en vivo con desmontaje. Sin desmontaje no cuenta."
+   },
+   "horas": 14
+  },
+  {
+   "n": 18,
+   "fase": 1,
+   "inicio": "2026-12-21",
+   "fin": "2026-12-27",
+   "bloque": "IV · Influir",
+   "capitulo": 15,
+   "lectura": "Ekman, Cómo detectar mentiras + Masip",
+   "entregable": "Capítulo 15 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Sección de demolición: los cinco mitos, con fuentes.",
+    "Sección de lo que sí funciona: carga cognitiva y uso estratégico de la evidencia.",
+    "Protocolo de una página: conducir una conversación donde mentir salga caro."
+   ],
+   "listo_cuando": "Publica tu propia tasa medida, sea cual sea.",
+   "pieza_producto": "P4: el protocolo es el módulo más vendible del corporativo.",
+   "carril_negocio": "Diez entrevistas con engaño controlado. Medir tu tasa real.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Ekman · primera mitad",
+    "martes": "Ekman · segunda mitad",
+    "miercoles": "Artículos de Masip y Garrido + ficha del capítulo 15",
+    "jueves": "Escribir capítulo 15 · primera mitad",
+    "viernes": "Escribir capítulo 15 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Diez entrevistas con engaño controlado. Medir tu tasa real."
+   },
+   "horas": 14
+  },
+  {
+   "n": 19,
+   "fase": 1,
+   "inicio": "2026-12-28",
+   "fin": "2027-01-03",
+   "bloque": "IV · Influir",
+   "capitulo": 16,
+   "lectura": "Cialdini, Influencia",
+   "entregable": "Capítulo 16 completo",
+   "subtareas": [
+    "Redactar el capítulo entero.",
+    "Tabla del perfil a la palanca: qué principio corresponde a qué motivación leída.",
+    "Sección de encuadre previo.",
+    "Todos los ejemplos de contexto laboral hispano."
+   ],
+   "listo_cuando": "La tabla del perfil a la palanca convierte el libro en un método y no en una colección de temas.",
+   "pieza_producto": "P2 · módulo 4 y P5 · semana 8.",
+   "carril_negocio": "Semana corta por calendario. Descansa dos días.",
+   "carril_lento": "Dostoievski · El Gran Inquisidor — solo ese capítulo de Los hermanos Karamázov, unas cuarenta páginas. Por qué la gente entrega su libertad a cambio de seguridad. Va junto a Cialdini a propósito: explica el mecanismo que ningún manual de persuasión nombra.",
+   "dias": {
+    "lunes": "Cialdini · capítulos 1 a 3",
+    "martes": "Cialdini · capítulos 4 a 7",
+    "miercoles": "Cierre + ficha del capítulo 16",
+    "jueves": "Escribir capítulo 16 · primera mitad",
+    "viernes": "Escribir capítulo 16 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Semana corta por calendario. Descansa dos días."
+   },
+   "horas": 14
+  },
+  {
+   "n": 20,
+   "fase": 1,
+   "inicio": "2027-01-04",
+   "fin": "2027-01-10",
+   "bloque": "V · Cierre",
+   "capitulo": 17,
+   "lectura": "Sin lectura · códigos deontológicos",
+   "entregable": "Capítulo 17 + BORRADOR COMPLETO",
+   "subtareas": [
+    "Redactar el capítulo 17 con el fichado (c) de S4.",
+    "Escribir el código ético de Kairós, publicable, con casos límite.",
+    "Revisión de estructura y voz de los bloques I y II.",
+    "Inventario del Banco de Activos: comprobar que P2 tiene todo su contenido."
+   ],
+   "listo_cuando": "BORRADOR COMPLETO DE CÓDIGO HUMANO TERMINADO. La corrección fina va en S21 a S24.",
+   "pieza_producto": "Balance: P0 publicado, P1 impartido y cobrado, P2 con todo su contenido escrito.",
+   "carril_negocio": "Balance financiero del semestre: ingreso de P1, costo de libros, saldo real.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Códigos deontológicos + redacción del capítulo 17",
+    "martes": "Código ético de Kairós",
+    "miercoles": "Revisión de bloques I y II",
+    "jueves": "Escribir capítulo 17 · primera mitad",
+    "viernes": "Escribir capítulo 17 · segunda mitad",
+    "sabado": "Cierre de semana y extracción de piezas al Banco de Activos",
+    "domingo": "Balance financiero del semestre: ingreso de P1, costo de libros, saldo real."
+   },
+   "horas": 14
+  },
+  {
+   "n": 21,
+   "fase": 2,
+   "inicio": "2027-01-11",
+   "fin": "2027-01-17",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Cialdini, Pre-suasión",
+   "entregable": "Documento de encuadre previo en cuatro páginas.",
+   "subtareas": [
+    "Documento de encuadre previo en cuatro páginas.",
+    "Revisión editorial del capítulo 16."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P3: corrección de estilo, capítulos 1 y 2.",
+   "carril_negocio": "Michalowicz · primera mitad. Abrir las cuentas separadas.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Michalowicz · primera mitad. Abrir las cuentas separadas."
+   },
+   "horas": 12
+  },
+  {
+   "n": 22,
+   "fase": 2,
+   "inicio": "2027-01-18",
+   "fin": "2027-01-24",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Aronson, El animal social — selectivo",
+   "entregable": "Fichas de los diez efectos con aplicación laboral.",
+   "subtareas": [
+    "Fichas de los diez efectos con aplicación laboral.",
+    "Marcar cuáles replicaron: va al dossier."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P3: capítulos 3 a 6.",
+   "carril_negocio": "Michalowicz · segunda mitad. Fijar porcentajes de reparto.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Michalowicz · segunda mitad. Fijar porcentajes de reparto."
+   },
+   "horas": 12
+  },
+  {
+   "n": 23,
+   "fase": 2,
+   "inicio": "2027-01-25",
+   "fin": "2027-01-31",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Heath & Heath, Ideas que pegan",
+   "entregable": "Reescribir la promesa central y las descripciones de producto.",
+   "subtareas": [
+    "Reescribir la promesa central y las descripciones de producto.",
+    "Reescribir la página de venta de P2."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P3: capítulos 7 a 10.",
+   "carril_negocio": "Berman y Knight · estado de resultados y flujo",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Berman y Knight · estado de resultados y flujo"
+   },
+   "horas": 12
+  },
+  {
+   "n": 24,
+   "fase": 2,
+   "inicio": "2027-02-01",
+   "fin": "2027-02-07",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Ariely + Thaler y Sunstein (selectivo)",
+   "entregable": "Rediseñar la secuencia de oferta.",
+   "subtareas": [
+    "Rediseñar la secuencia de oferta.",
+    "Definir la escalera completa de precios de P1 a P5."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P3: capítulos 11 a 17. Manuscrito corregido.",
+   "carril_negocio": "Berman y Knight · márgenes. Calcular el punto de equilibrio de Kairós.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Berman y Knight · márgenes. Calcular el punto de equilibrio de Kairós."
+   },
+   "horas": 12
+  },
+  {
+   "n": 25,
+   "fase": 2,
+   "inicio": "2027-02-08",
+   "fin": "2027-02-14",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Sutherland, Alquimia",
+   "entregable": "Guionizar los cuatro módulos de P2. Todo el contenido está escrito: es adaptación a formato hablado.",
+   "subtareas": [
+    "Guionizar los cuatro módulos de P2. Todo el contenido está escrito: es adaptación a formato hablado.",
+    "Cada módulo con promesa, demostración, mecanismo, procedimiento, ejercicio y error típico.",
+    "Diseñar el cuaderno de ejercicios."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P2 · guiones terminados.",
+   "carril_negocio": "Decidir: precio, formato y garantía de P2. Vía de publicación del libro.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Decidir: precio, formato y garantía de P2. Vía de publicación del libro."
+   },
+   "horas": 12
+  },
+  {
+   "n": 26,
+   "fase": 2,
+   "inicio": "2027-02-15",
+   "fin": "2027-02-21",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Miller & Rollnick, La entrevista motivacional",
+   "entregable": "Grabar los módulos 1 y 2 de P2.",
+   "subtareas": [
+    "Grabar los módulos 1 y 2 de P2.",
+    "Protocolo de conversación de cambio en una página."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P2 · grabación.",
+   "carril_negocio": "Berman y Knight · cierre. Primer estado de resultados de Kairós.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Berman y Knight · cierre. Primer estado de resultados de Kairós."
+   },
+   "horas": 12
+  },
+  {
+   "n": 27,
+   "fase": 2,
+   "inicio": "2027-02-22",
+   "fin": "2027-02-28",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Stone, Patton y Heen, Conversaciones difíciles",
+   "entregable": "Grabar los módulos 3 y 4 de P2.",
+   "subtareas": [
+    "Grabar los módulos 3 y 4 de P2.",
+    "Protocolo de conversación difícil con guion para cinco escenarios."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P2 · grabación completa.",
+   "carril_negocio": "Ries · solo el ciclo construir-medir-aprender",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Ries · solo el ciclo construir-medir-aprender"
+   },
+   "horas": 12
+  },
+  {
+   "n": 28,
+   "fase": 2,
+   "inicio": "2027-03-01",
+   "fin": "2027-03-07",
+   "bloque": "A · Influencia",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "LANZAMIENTO DE P2.",
+   "subtareas": [
+    "LANZAMIENTO DE P2.",
+    "Preventa del libro en el mismo movimiento.",
+    "Registrar todas las objeciones: insumo del guion de venta de P5."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P2 en el mercado. Primer ingreso serio.",
+   "carril_negocio": "Aplicar el reparto de efectivo al primer ingreso real.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Aplicar el reparto de efectivo al primer ingreso real."
+   },
+   "horas": 12
+  },
+  {
+   "n": 29,
+   "fase": 2,
+   "inicio": "2027-03-08",
+   "fin": "2027-03-14",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Fisher & Ury, Obtenga el sí",
+   "entregable": "Plantilla de preparación de negociación.",
+   "subtareas": [
+    "Plantilla de preparación de negociación.",
+    "Empezar el módulo de negociación de P4."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P3: maquetación y portada.",
+   "carril_negocio": "Sesión 1 con contador: estructura fiscal y facturación.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Sesión 1 con contador: estructura fiscal y facturación."
+   },
+   "horas": 12
+  },
+  {
+   "n": 30,
+   "fase": 2,
+   "inicio": "2027-03-15",
+   "fin": "2027-03-21",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Malhotra & Bazerman, El negociador genial",
+   "entregable": "LANZAMIENTO DE CÓDIGO HUMANO.",
+   "subtareas": [
+    "LANZAMIENTO DE CÓDIGO HUMANO.",
+    "Fichas de sesgos de negociación para P4."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P3 publicado.",
+   "carril_negocio": "Sesión 2 con contador: deducciones y régimen.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Sesión 2 con contador: deducciones y régimen."
+   },
+   "horas": 12
+  },
+  {
+   "n": 31,
+   "fase": 2,
+   "inicio": "2027-03-22",
+   "fin": "2027-03-28",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Voss, Rompe la barrera del no",
+   "entregable": "Doce tácticas con guion mexicano y contramedida.",
+   "subtareas": [
+    "Doce tácticas con guion mexicano y contramedida.",
+    "Detección de tácticas duras para P4."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P4: módulo de negociación al 40%.",
+   "carril_negocio": "Revisión mensual de números.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Revisión mensual de números."
+   },
+   "horas": 12
+  },
+  {
+   "n": 32,
+   "fase": 2,
+   "inicio": "2027-03-29",
+   "fin": "2027-04-04",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Ury, Supere el no",
+   "entregable": "Protocolo de desescalada.",
+   "subtareas": [
+    "Protocolo de desescalada.",
+    "Guion para el interlocutor que ataca en público."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P4: módulo de conflicto listo.",
+   "carril_negocio": "—",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "—"
+   },
+   "horas": 12
+  },
+  {
+   "n": 33,
+   "fase": 2,
+   "inicio": "2027-04-05",
+   "fin": "2027-04-11",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Rackham, SPIN Selling",
+   "entregable": "Guion de diagnóstico comercial.",
+   "subtareas": [
+    "Guion de diagnóstico comercial.",
+    "Plantilla de devolución escrita al cliente."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Módulo de P4 y herramienta de venta de P5.",
+   "carril_negocio": "—",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "—"
+   },
+   "horas": 12
+  },
+  {
+   "n": 34,
+   "fase": 2,
+   "inicio": "2027-04-12",
+   "fin": "2027-04-18",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Hormozi, Ofertas de 100 millones",
+   "entregable": "Definir la oferta de P5: promesa, mecanismo, entregables, garantía, precio, plazo, cupo.",
+   "subtareas": [
+    "Definir la oferta de P5: promesa, mecanismo, entregables, garantía, precio, plazo, cupo.",
+    "Calcular valor percibido contra costo de la inacción."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: oferta definida. Validar en diez conversaciones.",
+   "carril_negocio": "Decidir: B2B sí o no. Modalidad de P5.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Decidir: B2B sí o no. Modalidad de P5."
+   },
+   "horas": 12
+  },
+  {
+   "n": 35,
+   "fase": 2,
+   "inicio": "2027-04-19",
+   "fin": "2027-04-25",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Dixon & Adamson, El vendedor desafiante",
+   "entregable": "Guion completo de la llamada de venta de P5.",
+   "subtareas": [
+    "Guion completo de la llamada de venta de P5.",
+    "Las ocho objeciones frecuentes, de S14 y S28."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: guion de venta listo.",
+   "carril_negocio": "Revisión mensual de números.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Revisión mensual de números."
+   },
+   "horas": 12
+  },
+  {
+   "n": 36,
+   "fase": 2,
+   "inicio": "2027-04-26",
+   "fin": "2027-05-02",
+   "bloque": "B · Negociación",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "Consolidar S29 a S35 en el playbook de negociación.",
+   "subtareas": [
+    "Consolidar S29 a S35 en el playbook de negociación."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P4: módulo de negociación completo.",
+   "carril_negocio": "—",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "—"
+   },
+   "horas": 12
+  },
+  {
+   "n": 37,
+   "fase": 2,
+   "inicio": "2027-05-03",
+   "fin": "2027-05-09",
+   "bloque": "C · Poder",
+   "capitulo": null,
+   "lectura": "Johnstone, Impro",
+   "entregable": "Quince ejercicios de estatus con criterio de logro.",
+   "subtareas": [
+    "Quince ejercicios de estatus con criterio de logro.",
+    "Diseñar el ejercicio de estatus en vivo de P4 y P5."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Inscribirte a un grupo de improvisación presencial.",
+   "carril_negocio": "Gerber · primera mitad",
+   "carril_lento": "Gracián · Oráculo manual — primer tercio. Trescientos aforismos sobre moverse entre personas. Ventaja: es original en español, no traducido. Se lee salteado.",
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Gerber · primera mitad"
+   },
+   "horas": 12
+  },
+  {
+   "n": 38,
+   "fase": 2,
+   "inicio": "2027-05-10",
+   "fin": "2027-05-16",
+   "bloque": "C · Poder",
+   "capitulo": null,
+   "lectura": "Keltner, La paradoja del poder",
+   "entregable": "Módulo: cómo tratar con alguien que acaba de ascender.",
+   "subtareas": [
+    "Módulo: cómo tratar con alguien que acaba de ascender.",
+    "Fichas de efectos del poder para P4."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Lectura de sala en diez reuniones reales.",
+   "carril_negocio": "Gerber · segunda mitad. Listar qué puedes documentar y delegar.",
+   "carril_lento": "Gracián · segundo tercio.",
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Gerber · segunda mitad. Listar qué puedes documentar y delegar."
+   },
+   "horas": 12
+  },
+  {
+   "n": 39,
+   "fase": 2,
+   "inicio": "2027-05-17",
+   "fin": "2027-05-23",
+   "bloque": "C · Poder",
+   "capitulo": null,
+   "lectura": "Goffman, La presentación de la persona — completo",
+   "entregable": "Módulo «leer la fachada»: escenario y trastienda.",
+   "subtareas": [
+    "Módulo «leer la fachada»: escenario y trastienda.",
+    "Protocolo de observación de rituales de deferencia."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P4: módulo de liderazgo al 50%.",
+   "carril_negocio": "Revisión mensual de números.",
+   "carril_lento": "Gracián · último tercio.",
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Revisión mensual de números."
+   },
+   "horas": 12
+  },
+  {
+   "n": 40,
+   "fase": 2,
+   "inicio": "2027-05-24",
+   "fin": "2027-05-30",
+   "bloque": "C · Poder",
+   "capitulo": null,
+   "lectura": "Pfeffer, El poder",
+   "entregable": "Metodología de mapeo de poder organizacional.",
+   "subtareas": [
+    "Metodología de mapeo de poder organizacional.",
+    "Propuesta comercial de P4: dos páginas con caso de referencia."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P4: propuesta lista. Ya puedes venderlo.",
+   "carril_negocio": "Decidir: precio y unidad de venta de P4.",
+   "carril_lento": "Maquiavelo · El príncipe — corto y directo. Va con Pfeffer a propósito: percepción, reputación y timing aplicados a poder organizacional.",
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Decidir: precio y unidad de venta de P4."
+   },
+   "horas": 12
+  },
+  {
+   "n": 41,
+   "fase": 2,
+   "inicio": "2027-05-31",
+   "fin": "2027-06-06",
+   "bloque": "C · Poder",
+   "capitulo": null,
+   "lectura": "Edmondson, La organización sin miedo",
+   "entregable": "Módulo de seguridad psicológica.",
+   "subtareas": [
+    "Módulo de seguridad psicológica.",
+    "Ensamblar P4 completo: cuatro horas."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P4 LISTO. Mayor ticket por hora invertida.",
+   "carril_negocio": "Prospección: veinte empresas objetivo listadas.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Prospección: veinte empresas objetivo listadas."
+   },
+   "horas": 12
+  },
+  {
+   "n": 42,
+   "fase": 2,
+   "inicio": "2027-06-07",
+   "fin": "2027-06-13",
+   "bloque": "C · Presencia",
+   "capitulo": null,
+   "lectura": "Stanislavski + manual de técnica vocal",
+   "entregable": "Rutina diaria de quince minutos.",
+   "subtareas": [
+    "Rutina diaria de quince minutos.",
+    "Protocolo de intervención: objetivo, obstáculo, acción."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Aplicación directa a impartir P4 y P5.",
+   "carril_negocio": "Jorgenson · completo",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Jorgenson · completo"
+   },
+   "horas": 12
+  },
+  {
+   "n": 43,
+   "fase": 2,
+   "inicio": "2027-06-14",
+   "fin": "2027-06-20",
+   "bloque": "C · Presencia",
+   "capitulo": null,
+   "lectura": "Sapolsky (selectivo) + Bados",
+   "entregable": "Protocolo de presión en una página.",
+   "subtareas": [
+    "Protocolo de presión en una página.",
+    "Por qué tu lectura se degrada bajo amenaza: entra en P5."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Aplicado en diez situaciones de presión real.",
+   "carril_negocio": "Revisión mensual de números.",
+   "carril_lento": "Epicteto · Enquiridión — una sentada. Separar lo que depende de ti de lo que no. Es la lección de sostenibilidad de un plan de 52 semanas, y llega justo cuando la vas a necesitar.",
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Revisión mensual de números."
+   },
+   "horas": 12
+  },
+  {
+   "n": 44,
+   "fase": 2,
+   "inicio": "2027-06-21",
+   "fin": "2027-06-27",
+   "bloque": "C · Presencia",
+   "capitulo": null,
+   "lectura": "Weston + Schopenhauer",
+   "entregable": "Veinte historias propias con versión de sesenta segundos.",
+   "subtareas": [
+    "Veinte historias propias con versión de sesenta segundos.",
+    "Diez estratagemas de junta con su desmontaje."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Módulo corto de P4.",
+   "carril_negocio": "—",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "—"
+   },
+   "horas": 12
+  },
+  {
+   "n": 45,
+   "fase": 2,
+   "inicio": "2027-06-28",
+   "fin": "2027-07-04",
+   "bloque": "D · Método",
+   "capitulo": null,
+   "lectura": "Brown, Roediger y McDaniel, Apréndelo bien",
+   "entregable": "Rediseño inverso de cada módulo.",
+   "subtareas": [
+    "Rediseño inverso de cada módulo.",
+    "Eliminar todo contenido sin objetivo observable."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: estructura pedagógica definida.",
+   "carril_negocio": "—",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "—"
+   },
+   "horas": 12
+  },
+  {
+   "n": 46,
+   "fase": 2,
+   "inicio": "2027-07-05",
+   "fin": "2027-07-11",
+   "bloque": "D · Método",
+   "capitulo": null,
+   "lectura": "Ericsson & Pool, Número uno",
+   "entregable": "Diseñar los ocho laboratorios de P5.",
+   "subtareas": [
+    "Diseñar los ocho laboratorios de P5.",
+    "Role-play grabado con devolución, también módulo de P4."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: laboratorios listos.",
+   "carril_negocio": "Revisión mensual de números.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Revisión mensual de números."
+   },
+   "horas": 12
+  },
+  {
+   "n": 47,
+   "fase": 2,
+   "inicio": "2027-07-12",
+   "fin": "2027-07-18",
+   "bloque": "D · Método",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "MÉTODO KAIRÓS v1.0: manual maestro completo.",
+   "subtareas": [
+    "MÉTODO KAIRÓS v1.0: manual maestro completo.",
+    "Guía de facilitador.",
+    "Niveles de dominio y certificación interna."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: materiales completos.",
+   "carril_negocio": "Decidir: certificación sí o no.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Decidir: certificación sí o no."
+   },
+   "horas": 12
+  },
+  {
+   "n": 48,
+   "fase": 2,
+   "inicio": "2027-07-19",
+   "fin": "2027-07-25",
+   "bloque": "D · Método",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "Dossier de fundamentos: cada técnica con etiqueta y fuente.",
+   "subtareas": [
+    "Dossier de fundamentos: cada técnica con etiqueta y fuente.",
+    "Enviarlo a revisión de un psicólogo externo."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "El gasto de mayor retorno del año.",
+   "carril_negocio": "—",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "—"
+   },
+   "horas": 12
+  },
+  {
+   "n": 49,
+   "fase": 2,
+   "inicio": "2027-07-26",
+   "fin": "2027-08-01",
+   "bloque": "D · Negocio",
+   "capitulo": null,
+   "lectura": "Ries & Trout + Sharp (selectivo)",
+   "entregable": "Documento de posicionamiento.",
+   "subtareas": [
+    "Documento de posicionamiento.",
+    "Revisión final de la escalera de precios."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: página de venta redactada.",
+   "carril_negocio": "Revisión mensual de números.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Revisión mensual de números."
+   },
+   "horas": 12
+  },
+  {
+   "n": 50,
+   "fase": 2,
+   "inicio": "2027-08-02",
+   "fin": "2027-08-08",
+   "bloque": "D · Negocio",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "Sistema de medición de P5.",
+   "subtareas": [
+    "Sistema de medición de P5.",
+    "Apertura de inscripciones y campaña."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5: inscripciones abiertas.",
+   "carril_negocio": "Decidir: cupo y frecuencia de cohortes.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Decidir: cupo y frecuencia de cohortes."
+   },
+   "horas": 12
+  },
+  {
+   "n": 51,
+   "fase": 2,
+   "inicio": "2027-08-09",
+   "fin": "2027-08-15",
+   "bloque": "D · Negocio",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "ARRANQUE DE LA COHORTE PILOTO.",
+   "subtareas": [
+    "ARRANQUE DE LA COHORTE PILOTO.",
+    "Medición basal antes de la primera sesión."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "P5 en marcha.",
+   "carril_negocio": "Proyección de ingreso 2028 con números reales.",
+   "carril_lento": null,
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Proyección de ingreso 2028 con números reales."
+   },
+   "horas": 12
+  },
+  {
+   "n": 52,
+   "fase": 2,
+   "inicio": "2027-08-16",
+   "fin": "2027-08-22",
+   "bloque": "D · Cierre",
+   "capitulo": null,
+   "lectura": "Sin lectura",
+   "entregable": "Balance del año.",
+   "subtareas": [
+    "Balance del año.",
+    "Plan de autoridad a 36 meses y calendario del año dos."
+   ],
+   "listo_cuando": null,
+   "pieza_producto": "Cierre.",
+   "carril_negocio": "Estado de resultados anual. Decisión de reinversión.",
+   "carril_lento": "Para 2028: Los hermanos Karamázov completo y William James, Las variedades de la experiencia religiosa. Ninguno cabe este año y ninguno le hace falta al plan.",
+   "dias": {
+    "lunes": "Lectura · bloque 1",
+    "martes": "Lectura · bloque 2",
+    "miercoles": "Lectura · bloque 3 y fichado",
+    "jueves": "Entregable · primera mitad",
+    "viernes": "Entregable · segunda mitad",
+    "sabado": "Montaje de producto y extracción de piezas",
+    "domingo": "Estado de resultados anual. Decisión de reinversión."
+   },
+   "horas": 12
+  }
+ ],
+ "capitulos": [
+  {
+   "n": 1,
+   "titulo": "I · Por qué no sabes leer todavía",
+   "semana": 2,
+   "semana_txt": "S2",
+   "fuente": "Kahneman, Pensar rápido, pensar despacio",
+   "que_entra": "No el catálogo completo de sesgos. Cuatro piezas: cómo una impresión se autoconfirma; por qué la confianza subjetiva no predice exactitud; la regresión a la media como explicación de éxitos falsos; y que un procedimiento simple vence a la intuición experta.",
+   "estructura": [
+    "La escena de apertura: una lectura tuya que salió mal y costó algo",
+    "Cómo se fabrica un acierto falso: el mecanismo completo",
+    "Por qué el que lleva veinte años leyendo gente no acierta más, solo está más seguro",
+    "La promesa: dejar la intuición y adoptar un procedimiento",
+    "Ejercicio: escribir la lectura antes de verificarla"
+   ],
+   "listo_cuando": "Que el lector termine incómodo con su propia certeza. Si termina sintiéndose perceptivo, el capítulo falló."
+  },
+  {
+   "n": 2,
+   "titulo": "I · Por qué no sabes leer todavía",
+   "semana": 3,
+   "semana_txt": "S3",
+   "fuente": "Mercier & Sperber + Haidt",
+   "que_entra": "De Mercier y Sperber, una sola idea: la razón sirve para justificarse ante otros, no para acertar a solas. De Haidt: la intuición decide y la justificación llega después.",
+   "estructura": [
+    "La confabulación: dar razones falsas con absoluta sinceridad",
+    "Las tres capas de un motivo: lo que dice · lo que cree · lo que lo mueve",
+    "Por qué los datos casi nunca cambian una postura",
+    "Cómo se accede a cada capa: qué pregunta abre cuál",
+    "Ejercicio: pedir el mecanismo, no la conclusión"
+   ],
+   "listo_cuando": "Que el lector deje de tomar como dato lo que la gente dice de sí misma."
+  },
+  {
+   "n": 3,
+   "titulo": "I · Por qué no sabes leer todavía",
+   "semana": 4,
+   "semana_txt": "S4",
+   "fuente": "Manual de la entrevista psicológica — fichado (a)",
+   "que_entra": "Cómo se estructura una observación con propósito: describir sin interpretar, definición operacional, registro, y la actitud de no contaminar lo que observas.",
+   "estructura": [
+    "Los cuatro pasos: línea base → cambio → estímulo → pregunta",
+    "Cómo se establece una línea base en los primeros cinco minutos",
+    "Tasa base: la pregunta que destruye casi todo el lenguaje corporal comercial",
+    "Por qué un cambio dice que pasó algo, nunca qué pasó",
+    "El principio: el mercado vende un diccionario; aquí hay un procedimiento"
+   ],
+   "listo_cuando": "Capítulo bisagra. Todo lo anterior lo justifica y todo lo posterior lo aplica."
+  },
+  {
+   "n": 4,
+   "titulo": "II · Identificar",
+   "semana": 5,
+   "semana_txt": "S5",
+   "fuente": "Gosling, Snoop + material crítico de fisiognomía",
+   "que_entra": "De Gosling, sus tres clases de señal: declaraciones de identidad (lo que alguien elige mostrar a otros), reguladores de estado (lo que pone para sí mismo) y residuo conductual (huellas involuntarias de lo que hace). Y sus datos de exactitud por rasgo desde un espacio: apertura se lee bien, responsabilidad razonablemente, extraversión y amabilidad mal.",
+   "estructura": [
+    "La corrección central del método: el rostro y la complexión son herencia; la ropa, el aseo, los objetos y el entorno son decisiones",
+    "Por qué la fisiognomía falla — breve, solo el mecanismo del error",
+    "Las tres clases de señal y qué predice cada una",
+    "Qué se lee bien desde un espacio y qué no, con los rasgos nombrados",
+    "El error de leer un objeto aislado: la señal está en el conjunto y en la coherencia"
+   ],
+   "listo_cuando": "Salva tu «lo identificas al vuelo» sin fisiognomía. La frase: no leas el cuerpo, lee las decisiones."
+  },
+  {
+   "n": 5,
+   "titulo": "II · Identificar",
+   "semana": 6,
+   "semana_txt": "S6",
+   "fuente": "Paquete de lectura de apariencia — papers y capítulos",
+   "que_entra": "Este capítulo no tiene un libro detrás porque no existe. Se construye con cinco papers y cuatro capítulos sueltos. Lo esencial que entra: de Naumann, que la apariencia estática predice poco y la apariencia con expresión y postura espontáneas predice casi todo. De Chopik, que en tatuajes hay consenso máximo y exactitud casi nula. De Nelissen y Meijers, que exhibir lujo compra trato preferente real. De Veblen y Bourdieu, la diferencia entre señalar dinero y señalar origen. De Goffman, el concepto de fachada.",
+   "estructura": [
+    "Los cuatro registros de la señal: qué compró · qué mantiene · qué exhibe · cómo lo porta",
+    "Prendas: la señal no está en la prenda, está en la distancia respecto al código del contexto. Un traje en un despacho no dice nada; un traje en una reunión de fundadores lo dice todo",
+    "Joyas y reloj: señal costosa. La pregunta no es cuánto cuesta, es para quién se puso. Discreción y ostentación como dos estrategias distintas",
+    "Acicalamiento: esfuerzo invertido y hacia quién va dirigido. Distinguir el esfuerzo habitual del esfuerzo de hoy es la lectura más rentable del capítulo",
+    "Tatuajes: el caso donde el consenso es máximo y la exactitud casi nula. Se lee la decisión de exhibirlo, no el dibujo",
+    "Calzado: el objeto más descuidado y el que más residuo conductual acumula",
+    "La regla del capítulo: la ropa es una señal estática y dice poco; la manera de portarla es dinámica y dice casi todo. Ahí está la diferencia entre leer y adivinar",
+    "Qué predice la apariencia y qué no, con las cifras y las fuentes en la mano"
+   ],
+   "listo_cuando": "Este es el capítulo que puede convertirse en tu marca. Es lo que el mercado promete y nadie entrega bien. Al escribirlo con evidencia, quedas como el único que lo hizo en español."
+  },
+  {
+   "n": 6,
+   "titulo": "II · Identificar",
+   "semana": 7,
+   "semana_txt": "S7",
+   "fuente": "Nettle, Personalidad",
+   "que_entra": "Los cinco ejes como dimensiones continuas, sus marcadores conductuales y los tamaños de efecto: qué predice cada rasgo y cuánto. Y que ningún rasgo es bueno o malo: cada uno tiene coste y beneficio.",
+   "estructura": [
+    "Por qué las categorías fracasaron y las dimensiones no",
+    "Tabla de marcadores: por cada eje, tres señales en reunión, tres en correo y tres en el entorno",
+    "Las combinaciones que importan más que los rasgos aislados",
+    "Qué se puede afirmar tras veinte minutos y qué no",
+    "Ejercicio: perfilar tres conocidos y contrastar con un inventario"
+   ],
+   "listo_cuando": "Reemplazo directo del biotipo: misma función de «tendencias naturales», pero verificable."
+  },
+  {
+   "n": 7,
+   "titulo": "II · Identificar",
+   "semana": 8,
+   "semana_txt": "S8",
+   "fuente": "Greene + Babiak & Hare",
+   "que_entra": "De Greene, no su teoría sino su catálogo de patrones observables: los disfraces de la envidia, la grandiosidad, la necesidad de reconocimiento. Entra etiquetado como heurístico. De Babiak y Hare, las señales tempranas de los perfiles que cuestan dinero.",
+   "estructura": [
+    "Mapa motivacional: qué persigue · de qué huye · qué valor no negociaría · qué reconocimiento busca",
+    "Las dos rutas al estatus: dominancia y prestigio",
+    "La envidia en la oficina y sus tres disfraces habituales",
+    "Ocho perfiles difíciles con señal temprana y maniobra correcta",
+    "Cómo se infieren valores desde decisiones costosas, no desde declaraciones"
+   ],
+   "listo_cuando": "Leer motivación predice mejor que leer emoción. Es el capítulo que más se cita después."
+  },
+  {
+   "n": 8,
+   "titulo": "II · Identificar",
+   "semana": 9,
+   "semana_txt": "S9",
+   "fuente": "Erikson + dossier crítico",
+   "que_entra": "De Erikson, por qué funciona tan bien como producto comercial y cuáles son los dos ejes reales bajo los cuatro colores. El dossier aporta los datos que hunden a MBTI y eneagrama.",
+   "estructura": [
+    "Los cuatro sistemas desmontados con el mismo esquema de cuatro apartados",
+    "El efecto Forer como explicación de por qué esos tests convencen — y por qué tú también caerías",
+    "Los dos ejes que sí existen: asertividad y orientación a la persona",
+    "Calibrar comunicación con esos dos ejes",
+    "Protocolo de ocho preguntas para evaluar cualquier método que te vendan"
+   ],
+   "listo_cuando": "Tono de perito, no de competidor molesto. El capítulo con más potencial comercial."
+  },
+  {
+   "n": 9,
+   "titulo": "II · Identificar",
+   "semana": 10,
+   "semana_txt": "S10",
+   "fuente": "Sin lectura nueva · semana de producto",
+   "que_entra": "Se escribe con lo fichado de Gosling y del paquete de apariencia, más tu experiencia de preparación comercial en Stratium.",
+   "estructura": [
+    "Preparación previa: fuentes abiertas, verificación, triangulación",
+    "Mapa de presiones: a quién rinde cuentas, qué le puede costar el puesto, qué plazo lo aprieta",
+    "Lectura del contexto organizacional: quién decide, quién influye, quién bloquea",
+    "Límites legales y éticos: qué se investiga y qué se declara",
+    "Ejercicio: el protocolo aplicado a la próxima reunión importante"
+   ],
+   "listo_cuando": "El mapa de presiones es la pieza de mayor valor comercial del bloque II."
+  },
+  {
+   "n": 10,
+   "titulo": "III · Calibrar",
+   "semana": 11,
+   "semana_txt": "S11",
+   "fuente": "Knapp & Hall — parte 1",
+   "que_entra": "La taxonomía real de gestos, las funciones de lo no verbal, y la evidencia de que ningún gesto aislado tiene significado fijo.",
+   "estructura": [
+    "El procedimiento del capítulo 3 aplicado al cuerpo",
+    "Agrupaciones y congruencia: por qué un solo indicador nunca basta",
+    "Cómo distinguir un cambio de estado de un rasgo estable",
+    "Los sesgos del observador: por qué lees peor a quien ya conoces",
+    "Ejercicio: cuaderno de campo con formato de registro"
+   ],
+   "listo_cuando": "Sustituye «leerla como con subtítulos» por algo más fiable: detectar el cambio y saber qué preguntar."
+  },
+  {
+   "n": 11,
+   "titulo": "III · Calibrar",
+   "semana": 12,
+   "semana_txt": "S12",
+   "fuente": "Knapp & Hall — parte 2 + Navarro",
+   "que_entra": "El inventario de lo que sí correlaciona: postura y dominancia, sincronía, proxémica, cronémica, prosodia. De Navarro, su insistencia en línea base y contexto, corrigiendo su exceso en las conductas de apaciguamiento.",
+   "estructura": [
+    "Lo que sí correlaciona, con el tamaño de su efecto declarado",
+    "La voz: prosodia, pausas, y por qué las disfluencias no indican mentira",
+    "Lectura de sala: quién manda de verdad, y en qué orden mirar las señales",
+    "Cronémica: puntualidad y tiempo concedido como señal de estatus",
+    "Lista de prohibiciones: las diez afirmaciones que este método no hace nunca"
+   ],
+   "listo_cuando": "La lista de prohibiciones es tu firma. Vale más que la lista de técnicas."
+  },
+  {
+   "n": 12,
+   "titulo": "III · Calibrar",
+   "semana": 13,
+   "semana_txt": "S13–14",
+   "fuente": "Ekman + Barrett",
+   "que_entra": "De Ekman, la mecánica de la expresión y las emociones sociales. De Barrett, el correctivo: el contexto domina y un rostro aislado es ambiguo. Leer los dos es lo que da criterio.",
+   "estructura": [
+    "Los dos ejes prácticos: valencia y activación",
+    "Vergüenza y culpa: dos emociones opuestas en conducta que casi todos confunden",
+    "El desprecio como señal de ruptura; orgullo auténtico frente a arrogante",
+    "Por qué el contexto manda sobre el rostro",
+    "Qué puedo y qué no puedo afirmar leyendo una cara"
+   ],
+   "listo_cuando": "Reemplaza microexpresiones por hipótesis a confirmar. El límite declarado es argumento de venta."
+  },
+  {
+   "n": 13,
+   "titulo": "III · Calibrar",
+   "semana": 15,
+   "semana_txt": "S15–16",
+   "fuente": "Escandell + Watzlawick y Calsamiglia",
+   "que_entra": "De Escandell: actos de habla, implicatura y cortesía. De Watzlawick, dos axiomas: contenido y relación, y la puntuación de la secuencia. De Calsamiglia, turnos, pausas y marcadores.",
+   "estructura": [
+    "Compromiso real frente a cortesía: cómo se distinguen",
+    "Atenuadores y condicionales como medidores de compromiso",
+    "La indirectividad mexicana: treinta formas de decir que no sin decirlo",
+    "Turnos, interrupciones y pausas como mapa de poder medible",
+    "Protocolo de escucha analítica: seis puntos que caben en una tarjeta"
+   ],
+   "listo_cuando": "El capítulo que ningún competidor tuyo puede escribir."
+  },
+  {
+   "n": 14,
+   "titulo": "IV · Influir y cerrar",
+   "semana": 17,
+   "semana_txt": "S17",
+   "fuente": "Rowland + Manual de entrevista, fichado (b)",
+   "que_entra": "De Rowland, la mecánica de la elicitación encubierta y cómo el efecto Forer fabrica la sensación de ser comprendido. Del Manual, las técnicas verbales validadas.",
+   "estructura": [
+    "Por qué el interrogatorio cierra y la conversación abre",
+    "Doce técnicas de elicitación, cada una con su frase en español mexicano",
+    "Devolución calibrada: el reemplazo honesto del efecto Barnum",
+    "Cómo detectar que te están eliciando a ti",
+    "El límite ético: qué se declara y qué no"
+   ],
+   "listo_cuando": "La devolución calibrada es la pieza más original del libro."
+  },
+  {
+   "n": 15,
+   "titulo": "IV · Influir y cerrar",
+   "semana": 18,
+   "semana_txt": "S18",
+   "fuente": "Ekman, Cómo detectar mentiras + Masip y Garrido",
+   "que_entra": "De Ekman, lo que sostiene y dónde se pasa. De Masip y Garrido, en español y acceso abierto: la precisión real, los mitos, y las técnicas de carga cognitiva.",
+   "estructura": [
+    "Los cinco mitos, con el dato de precisión real",
+    "Por qué entrenar microexpresiones da confianza sin exactitud",
+    "Lo que sí funciona: orden inverso, detalle inesperado, tarea dual",
+    "Uso estratégico de la evidencia",
+    "Conducir una conversación donde mentir salga caro"
+   ],
+   "listo_cuando": "El capítulo que más credibilidad te da, porque promete menos que la competencia."
+  },
+  {
+   "n": 16,
+   "titulo": "IV · Influir y cerrar",
+   "semana": 19,
+   "semana_txt": "S19",
+   "fuente": "Cialdini, Influencia",
+   "que_entra": "Los siete principios con su condición de funcionamiento y de fracaso. Y sobre todo presuasión: el trabajo persuasivo ocurre en el encuadre previo.",
+   "estructura": [
+    "Del perfil a la palanca: qué principio corresponde a qué motivación leída",
+    "El reemplazo de «apelar a los pecados capitales»: orientación, valores e identidad",
+    "El encuadre previo: preparar el momento anterior a la propuesta",
+    "Resistencia: reactancia, inoculación y advertencia previa",
+    "Leer sin influir es voyeurismo; influir sin leer es empujar"
+   ],
+   "listo_cuando": "Aquí tu frase «sabes qué quiere y se lo das exactamente así» se vuelve defendible: es ajuste, no sometimiento."
+  },
+  {
+   "n": 17,
+   "titulo": "V · Límites",
+   "semana": 20,
+   "semana_txt": "S20",
+   "fuente": "Manual de entrevista, fichado (c) + deontología",
+   "que_entra": "Del fichado (c): límites del rol no clínico, señales de derivación y la ética del que observa sin contaminar.",
+   "estructura": [
+    "Qué no puede hacer alguien formado en esto",
+    "Cuándo callarse, y por qué es habilidad y no carencia",
+    "Señales de que alguien necesita ayuda profesional",
+    "La línea entre influencia y manipulación: autonomía y consentimiento",
+    "El daño que puede hacer un lector mal formado — incluido tú"
+   ],
+   "listo_cuando": "Cierra el libro devolviendo el poder al lector con una condición."
+  }
+ ],
+ "productos": [
+  {
+   "id": "P0",
+   "nivel": "Imán · gratis",
+   "semana": 10,
+   "fecha": "2026-11-01",
+   "nombre": "Protocolo de preparación + checklist de apariencia",
+   "que_es": "Dos hojas. La primera: qué averiguar de alguien antes de sentarte con esa persona, incluido el mapa de presiones. La segunda: el checklist de lectura de apariencia — los cuatro registros, qué mirar en cada uno y qué no se puede concluir.",
+   "listo_cuando": "Que un director lo use el lunes siguiente y note la diferencia en una junta.",
+   "construccion": [
+    "Hoja 1: capítulo 9 (S10)",
+    "Hoja 2: capítulo 5 (S6) — el checklist es lo que va a hacer que se comparta",
+    "S10 redactar y maquetar",
+    "S11 probarlo en cinco reuniones y corregirlo",
+    "S12 publicarlo a cambio de contacto"
+   ],
+   "para_que": "Captura de lista. El checklist de apariencia es lo más compartible que vas a producir en todo el año."
+  },
+  {
+   "id": "P1",
+   "nivel": "Entrada · ticket bajo",
+   "semana": 14,
+   "fecha": "2026-11-29",
+   "nombre": "Taller en vivo «El mapa falso» · 2 h",
+   "que_es": "Sesión en vivo. Por qué los tests de personalidad, los biotipos y las microexpresiones no funcionan, y qué procedimiento sí. Con demostración del efecto Forer sobre los propios asistentes y su desmontaje.",
+   "listo_cuando": "Que el asistente salga capaz de desmontar cualquier método que le vendan, y con ganas de aprender el que sí sirve.",
+   "construccion": [
+    "Bloque 1 · 15 min — la ilusión de leer personas. Capítulo 1 (S2)",
+    "Bloque 2 · 25 min — demostración Forer en vivo y desmontaje. Capítulo 8 (S9)",
+    "Bloque 3 · 25 min — desmontaje de DISC, MBTI, eneagrama y biotipos. Capítulo 8 (S9)",
+    "Bloque 4 · 30 min — lectura de apariencia bien hecha: los cuatro registros y la regla de la desviación respecto al código. Capítulos 4 y 5 (S5–S6). Es el bloque que justifica el precio",
+    "Bloque 5 · 15 min — adelanto del procedimiento de cuatro pasos. Capítulo 3 (S4)",
+    "Cierre · 10 min — oferta del curso, que aún no existe pero ya se anuncia"
+   ],
+   "para_que": "Primera venta real. Convierte audiencia en lista cualificada y valida que se paga por este ángulo."
+  },
+  {
+   "id": "P2",
+   "nivel": "Núcleo · ticket medio",
+   "semana": 28,
+   "fecha": "2027-03-07",
+   "nombre": "Curso asincrónico «Leer sin adivinar» · 4 módulos",
+   "que_es": "Cuatro módulos de 60 a 75 minutos grabados, con cuaderno de ejercicios. Sigue los tres pasos del método.",
+   "listo_cuando": "Que al terminar, el alumno lea a un desconocido con procedimiento y sepa decir hasta dónde llega su lectura.",
+   "construccion": [
+    "Módulo 1 · Antes de hablar — decisiones frente a herencia, los cuatro registros de la apariencia, entorno, preparación, cinco ejes, mapa motivacional. Capítulos 4 a 9",
+    "Módulo 2 · El procedimiento — línea base, cambio, estímulo, pregunta; cuerpo y voz. Capítulos 3, 10, 11",
+    "Módulo 3 · Escuchar — actos de habla, atenuadores, el «no» disfrazado, escucha analítica. Capítulo 13",
+    "Módulo 4 · Preguntar y mover — doce técnicas de elicitación, devolución calibrada, del perfil a la palanca. Capítulos 14, 16, 17",
+    "Cuaderno de ejercicios — uno por módulo",
+    "S25 guionizar · S26–27 grabar · S28 lanzar"
+   ],
+   "para_que": "Primer ingreso serio. Todo su contenido existe ya en el libro: no investigas nada nuevo."
+  },
+  {
+   "id": "P3",
+   "nivel": "Autoridad",
+   "semana": 30,
+   "fecha": "2027-03-21",
+   "nombre": "Código Humano",
+   "que_es": "El libro. Diecisiete capítulos, cinco bloques, los tres pasos.",
+   "listo_cuando": "No vende por sí solo. Legitima todo lo demás y abre puertas que ningún anuncio abre.",
+   "construccion": [
+    "S1–S20 escrito",
+    "S21–S24 corrección y verificación de citas",
+    "S25–S29 vía de publicación, maquetación, portada",
+    "S30 lanzamiento, apoyado en el curso ya vendido"
+   ],
+   "para_que": "Activo transversal. Sostiene el precio de todo lo demás."
+  },
+  {
+   "id": "P4",
+   "nivel": "Corporativo · ticket alto",
+   "semana": 41,
+   "fecha": "2027-06-06",
+   "nombre": "Taller in-company · media jornada",
+   "que_es": "Cuatro horas presenciales para equipos comerciales o de dirección, aplicadas a su contexto.",
+   "listo_cuando": "Que el equipo salga con un protocolo escrito que puedan usar esa misma semana.",
+   "construccion": [
+    "Base: bloques 3, 4 y 5 del taller P1, ampliados",
+    "Añadir lectura de sala y mapa de presiones aplicados a su industria (capítulos 9 y 11)",
+    "Añadir módulo de negociación (S31–S32, S36)",
+    "Añadir módulo de seguridad psicológica del equipo (S41)",
+    "Añadir role-play grabado con devolución (S46)",
+    "Requiere propuesta comercial de dos páginas y caso de referencia: se construyen en S40"
+   ],
+   "para_que": "Mayor ticket por hora invertida. No requiere audiencia: requiere tres reuniones bien preparadas."
+  },
+  {
+   "id": "P5",
+   "nivel": "Insignia · ticket máximo",
+   "semana": 51,
+   "fecha": "2027-08-15",
+   "nombre": "Programa en cohorte · 8 semanas",
+   "que_es": "Ocho semanas, de ocho a doce participantes. Sesión semanal en vivo, laboratorio entre sesiones, devolución individual y medición antes y después.",
+   "listo_cuando": "Que el participante llegue a nivel de aplicación con evidencia: veinte lecturas registradas y verificadas.",
+   "construccion": [
+    "Semanas 1–2 · Fundamentos — la ilusión de leer, las tres capas del motivo, el procedimiento",
+    "Semanas 3–4 · Identificar — decisiones frente a herencia, los cuatro registros, cinco ejes, mapa motivacional, preparación",
+    "Semanas 5–6 · Calibrar — línea base y cambio, cuerpo y voz, escucha analítica",
+    "Semanas 7–8 · Influir — elicitación, devolución calibrada, del perfil a la palanca",
+    "Laboratorio semanal con registro obligatorio: diseñado en S46",
+    "Medición antes, después y a 90 días: diseñada en S50",
+    "Materiales: manual maestro y guía de facilitador (S47)"
+   ],
+   "para_que": "El modelo de escala y la fuente de tus datos propios."
+  }
+ ],
+ "decisiones": [
+  {
+   "id": "D01",
+   "titulo": "Segmento primario del año 1",
+   "semana_limite": 10,
+   "fecha_limite": "2026-11-01",
+   "por_que": "Ventas, mandos medios, directivos o emprendedores. No puedes escribir la página de captura de P0 sin esto: el mapa de presiones de un vendedor no es el de un director."
+  },
+  {
+   "id": "D02",
+   "titulo": "Precio y nombre de P1",
+   "semana_limite": 13,
+   "fecha_limite": "2026-11-22",
+   "por_que": "Ticket bajo deliberado: cualifica, no factura. Decide también si es gratuito con cupo o de pago simbólico: cambia quién asiste."
+  },
+  {
+   "id": "D03",
+   "titulo": "Precio, formato y garantía de P2",
+   "semana_limite": 25,
+   "fecha_limite": "2027-02-14",
+   "por_que": "Acceso vitalicio o anual, con o sin comunidad, con o sin sesión en vivo. La garantía afecta la conversión más que el precio."
+  },
+  {
+   "id": "D04",
+   "titulo": "Vía de publicación del libro",
+   "semana_limite": 25,
+   "fecha_limite": "2027-02-14",
+   "por_que": "Editorial tradicional (lento, más legitimidad) o autopublicación (rápido, más control y margen). Con lanzamiento en marzo, solo la segunda es compatible."
+  },
+  {
+   "id": "D05",
+   "titulo": "B2B sí o no este año",
+   "semana_limite": 34,
+   "fecha_limite": "2027-04-18",
+   "por_que": "P4 exige prospección corporativa y ciclos largos. Mayor ticket y mayor distracción."
+  },
+  {
+   "id": "D06",
+   "titulo": "Precio y unidad de venta de P4",
+   "semana_limite": 40,
+   "fecha_limite": "2027-05-30",
+   "por_que": "Por sesión, por participante o por programa. Define tu techo de ingreso corporativo."
+  },
+  {
+   "id": "D07",
+   "titulo": "Modalidad de P5",
+   "semana_limite": 34,
+   "fecha_limite": "2027-04-18",
+   "por_que": "En vivo online, presencial o híbrido. Determina cupo, precio y si vendes fuera de la Ciudad de México."
+  },
+  {
+   "id": "D08",
+   "titulo": "Cupo y frecuencia de cohortes",
+   "semana_limite": 50,
+   "fecha_limite": "2027-08-08",
+   "por_que": "Ocho a doce por cohorte, dos o tres al año. De ahí sale toda la proyección de ingreso."
+  },
+  {
+   "id": "D09",
+   "titulo": "Certificación sí o no",
+   "semana_limite": 47,
+   "fecha_limite": "2027-07-18",
+   "por_que": "Si certificas, necesitas criterios de dominio verificables. Añade valor percibido y añade trabajo."
+  },
+  {
+   "id": "D10",
+   "titulo": "Estructura fiscal",
+   "semana_limite": 14,
+   "fecha_limite": "2026-11-29",
+   "por_que": "Persona física con actividad empresarial o sociedad. Se resuelve con contador, no leyendo."
+  },
+  {
+   "id": "D11",
+   "titulo": "Qué no vas a vender",
+   "semana_limite": 10,
+   "fecha_limite": "2026-11-01",
+   "por_que": "Nada de detección de mentiras como servicio, nada de perfilación de terceros por encargo. Publicarlo es posicionamiento."
+  }
+ ],
+ "biblioteca": [
+  {
+   "titulo": "Housel, La psicología del dinero",
+   "carril": "negocio",
+   "etapa": "Etapa 1 · Mentalidad y modelo",
+   "idioma": "[ES]",
+   "para_que": "Tu elección, y es buena — pero conviene saber qué es. Es mentalidad personal con el dinero: riesgo, suerte, margen de seguridad. No enseña a administrar una empresa. Léelo por la cabeza, no por la contabilidad."
+  },
+  {
+   "titulo": "Fried y Hansson, Reinicia",
+   "carril": "negocio",
+   "etapa": "Etapa 1 · Mentalidad y modelo",
+   "idioma": "[ES]",
+   "para_que": "Corto y contrario al ruido. Negocio pequeño por diseño, sin inversión, sin crecer por crecer. Es el modelo de Kairós y te ahorra tres años de imitar startups que no se te parecen."
+  },
+  {
+   "titulo": "Osterwalder, Generación de modelos de negocio",
+   "carril": "negocio",
+   "etapa": "Etapa 1 · Mentalidad y modelo",
+   "idioma": "[ES]",
+   "para_que": "Selectivo: solo el lienzo y los ejemplos de servicios. Te obliga a poner en una hoja quién paga, por qué, con qué costo y con qué canal."
+  },
+  {
+   "titulo": "Michalowicz, La ganancia es primero",
+   "carril": "negocio",
+   "etapa": "Etapa 2 · Administración y dinero",
+   "idioma": "[ES]",
+   "para_que": "El más urgente de la lista. Sistema de manejo de efectivo: cuentas separadas, porcentajes fijos, la utilidad se aparta antes de gastar. Evita que factures bien y no tengas dinero."
+  },
+  {
+   "titulo": "Berman y Knight, Finanzas para managers",
+   "carril": "negocio",
+   "etapa": "Etapa 2 · Administración y dinero",
+   "idioma": "[ES?]",
+   "para_que": "Leer un estado de resultados, un flujo y un balance. Margen, punto de equilibrio, costo de adquisición. Esta es tu carencia real, no la mentalidad."
+  },
+  {
+   "titulo": "Ries, El método Lean Startup",
+   "carril": "negocio",
+   "etapa": "Etapa 2 · Administración y dinero",
+   "idioma": "[ES]",
+   "para_que": "Tu otra elección, pero selectiva: quédate con el ciclo construir-medir-aprender. Sáltate el aparato de MVP y pivote: es para startups de producto con incertidumbre de ingeniería. Dos capítulos bastan."
+  },
+  {
+   "titulo": "Gerber, El mito del emprendedor",
+   "carril": "negocio",
+   "etapa": "Etapa 3 · Sistema y escala",
+   "idioma": "[ES]",
+   "para_que": "Trabajar en el negocio y no dentro. Para alguien que es el producto, evita que Kairós sea un empleo mal pagado con tu nombre."
+  },
+  {
+   "titulo": "Jorgenson, Almanaque de Naval Ravikant",
+   "carril": "negocio",
+   "etapa": "Etapa 3 · Sistema y escala",
+   "idioma": "[ES]",
+   "para_que": "Corto. Apalancamiento: productos con costo marginal cero. El marco de por qué un curso grabado vale más que tu hora."
+  },
+  {
+   "titulo": "Contador fiscal en México",
+   "carril": "negocio",
+   "etapa": "Etapa 3 · Sistema y escala",
+   "idioma": "[Asesoría]",
+   "para_que": "No hay libro que sustituya esto. Estructura jurídica, régimen, facturación, deducciones. Dos sesiones valen más que cinco libros. Agéndalas en cuanto cobres P1."
+  },
+  {
+   "titulo": "La Rochefoucauld — Reflexiones o sentencias y máximas morales",
+   "carril": "lento",
+   "semana": 3,
+   "cuando": "S3",
+   "para_que": "Alimenta el capítulo 2 y el banco de citas. El amor propio disfrazado de virtud, máxima por máxima.",
+   "url": "https://www.ellibrototal.com/ltotal/ficha.jsp?idLibro=6619"
+  },
+  {
+   "titulo": "Pascal — Pensamientos — solo el divertissement",
+   "carril": "lento",
+   "semana": 3,
+   "cuando": "S3",
+   "para_que": "Veinte páginas. Abre el capítulo 2 mejor que ninguna otra cosa que hayas leído.",
+   "url": "https://archive.org/details/pascal-pensamientos"
+  },
+  {
+   "titulo": "Dostoievski — Memorias del subsuelo",
+   "carril": "lento",
+   "semana": 4,
+   "cuando": "S4",
+   "para_que": "El caso maestro de racionalización y autosabotaje. Material de contenido de altísimo valor.",
+   "url": "https://www.elejandria.com/libro/memorias-del-subsuelo/dostoyevski-fiodor/1792"
+  },
+  {
+   "titulo": "Dostoievski — El Gran Inquisidor — capítulo suelto",
+   "carril": "lento",
+   "semana": 19,
+   "cuando": "S19",
+   "para_que": "Cuarenta páginas sobre por qué se entrega la libertad a cambio de seguridad. Va con Cialdini.",
+   "url": "https://www.elejandria.com/libro/los-hermanos-karamazov/dostoyevski-fiodor/428"
+  },
+  {
+   "titulo": "Gracián — Oráculo manual y arte de prudencia",
+   "carril": "lento",
+   "semana": 37,
+   "cuando": "S37–S39",
+   "para_que": "Trescientos aforismos sobre moverse entre personas. Original en español: ventaja cultural real frente a un mercado que solo lee traducciones.",
+   "url": "https://www.elejandria.com/libro/oraculo-manual-y-arte-de-prudencia/baltasar-gracian/863"
+  },
+  {
+   "titulo": "Maquiavelo — El príncipe",
+   "carril": "lento",
+   "semana": 40,
+   "cuando": "S40",
+   "para_que": "Percepción, reputación y timing. Va con Pfeffer y con el mapeo de poder organizacional.",
+   "url": "https://www.elejandria.com/libro/el-principe/nicolas-maquiavelo/430"
+  },
+  {
+   "titulo": "Epicteto — Enquiridión",
+   "carril": "lento",
+   "semana": 43,
+   "cuando": "S43",
+   "para_que": "Una sentada. Lo que depende de ti y lo que no. Sostenibilidad del plan.",
+   "url": "https://www.textos.info/epicteto/enquiridion"
+  },
+  {
+   "titulo": "Dostoievski — Los hermanos Karamázov completo",
+   "carril": "lento",
+   "semana": null,
+   "cuando": "2028",
+   "para_que": "Mil páginas equivalen a cuatro libros del plan. Este año no cabe.",
+   "url": null
+  },
+  {
+   "titulo": "William James — Las variedades de la experiencia religiosa",
+   "carril": "lento",
+   "semana": null,
+   "cuando": "2028",
+   "para_que": "Quinientas páginas. No sirve a Kairós: te sirve a ti. Y está bien que sea así.",
+   "url": null
+  },
+  {
+   "titulo": "Kahneman — partes I a III",
+   "carril": "nucleo",
+   "semana": 1,
+   "fecha": "2026-08-24"
+  },
+  {
+   "titulo": "Kahneman — partes IV y V",
+   "carril": "nucleo",
+   "semana": 2,
+   "fecha": "2026-08-31"
+  },
+  {
+   "titulo": "Mercier & Sperber + Haidt",
+   "carril": "nucleo",
+   "semana": 3,
+   "fecha": "2026-09-07"
+  },
+  {
+   "titulo": "Manual de la entrevista psicológica — completo",
+   "carril": "nucleo",
+   "semana": 4,
+   "fecha": "2026-09-14"
+  },
+  {
+   "titulo": "Gosling, Snoop",
+   "carril": "nucleo",
+   "semana": 5,
+   "fecha": "2026-09-21"
+  },
+  {
+   "titulo": "Paquete de apariencia · 5 papers + 4 capítulos",
+   "carril": "nucleo",
+   "semana": 6,
+   "fecha": "2026-09-28"
+  },
+  {
+   "titulo": "Nettle, Personalidad",
+   "carril": "nucleo",
+   "semana": 7,
+   "fecha": "2026-10-05"
+  },
+  {
+   "titulo": "Greene + Babiak & Hare",
+   "carril": "nucleo",
+   "semana": 8,
+   "fecha": "2026-10-12"
+  },
+  {
+   "titulo": "Erikson + dossier crítico",
+   "carril": "nucleo",
+   "semana": 9,
+   "fecha": "2026-10-19"
+  },
+  {
+   "titulo": "Sin lectura nueva · semana de producto",
+   "carril": "nucleo",
+   "semana": 10,
+   "fecha": "2026-10-26"
+  },
+  {
+   "titulo": "Knapp & Hall — parte 1",
+   "carril": "nucleo",
+   "semana": 11,
+   "fecha": "2026-11-02"
+  },
+  {
+   "titulo": "Knapp & Hall — parte 2 + Navarro",
+   "carril": "nucleo",
+   "semana": 12,
+   "fecha": "2026-11-09"
+  },
+  {
+   "titulo": "Ekman, Emociones reveladas",
+   "carril": "nucleo",
+   "semana": 13,
+   "fecha": "2026-11-16"
+  },
+  {
+   "titulo": "Barrett, La vida secreta del cerebro",
+   "carril": "nucleo",
+   "semana": 14,
+   "fecha": "2026-11-23"
+  },
+  {
+   "titulo": "Escandell, Introducción a la pragmática",
+   "carril": "nucleo",
+   "semana": 15,
+   "fecha": "2026-11-30"
+  },
+  {
+   "titulo": "Watzlawick + Calsamiglia (selectivo)",
+   "carril": "nucleo",
+   "semana": 16,
+   "fecha": "2026-12-07"
+  },
+  {
+   "titulo": "Rowland + Fexeus (crítico)",
+   "carril": "nucleo",
+   "semana": 17,
+   "fecha": "2026-12-14"
+  },
+  {
+   "titulo": "Ekman, Cómo detectar mentiras + Masip",
+   "carril": "nucleo",
+   "semana": 18,
+   "fecha": "2026-12-21"
+  },
+  {
+   "titulo": "Cialdini, Influencia",
+   "carril": "nucleo",
+   "semana": 19,
+   "fecha": "2026-12-28"
+  },
+  {
+   "titulo": "Sin lectura · códigos deontológicos",
+   "carril": "nucleo",
+   "semana": 20,
+   "fecha": "2027-01-04"
+  },
+  {
+   "titulo": "Cialdini, Pre-suasión",
+   "carril": "nucleo",
+   "semana": 21,
+   "fecha": "2027-01-11"
+  },
+  {
+   "titulo": "Aronson, El animal social — selectivo",
+   "carril": "nucleo",
+   "semana": 22,
+   "fecha": "2027-01-18"
+  },
+  {
+   "titulo": "Heath & Heath, Ideas que pegan",
+   "carril": "nucleo",
+   "semana": 23,
+   "fecha": "2027-01-25"
+  },
+  {
+   "titulo": "Ariely + Thaler y Sunstein (selectivo)",
+   "carril": "nucleo",
+   "semana": 24,
+   "fecha": "2027-02-01"
+  },
+  {
+   "titulo": "Sutherland, Alquimia",
+   "carril": "nucleo",
+   "semana": 25,
+   "fecha": "2027-02-08"
+  },
+  {
+   "titulo": "Miller & Rollnick, La entrevista motivacional",
+   "carril": "nucleo",
+   "semana": 26,
+   "fecha": "2027-02-15"
+  },
+  {
+   "titulo": "Stone, Patton y Heen, Conversaciones difíciles",
+   "carril": "nucleo",
+   "semana": 27,
+   "fecha": "2027-02-22"
+  },
+  {
+   "titulo": "Fisher & Ury, Obtenga el sí",
+   "carril": "nucleo",
+   "semana": 29,
+   "fecha": "2027-03-08"
+  },
+  {
+   "titulo": "Malhotra & Bazerman, El negociador genial",
+   "carril": "nucleo",
+   "semana": 30,
+   "fecha": "2027-03-15"
+  },
+  {
+   "titulo": "Voss, Rompe la barrera del no",
+   "carril": "nucleo",
+   "semana": 31,
+   "fecha": "2027-03-22"
+  },
+  {
+   "titulo": "Ury, Supere el no",
+   "carril": "nucleo",
+   "semana": 32,
+   "fecha": "2027-03-29"
+  },
+  {
+   "titulo": "Rackham, SPIN Selling",
+   "carril": "nucleo",
+   "semana": 33,
+   "fecha": "2027-04-05"
+  },
+  {
+   "titulo": "Hormozi, Ofertas de 100 millones",
+   "carril": "nucleo",
+   "semana": 34,
+   "fecha": "2027-04-12"
+  },
+  {
+   "titulo": "Dixon & Adamson, El vendedor desafiante",
+   "carril": "nucleo",
+   "semana": 35,
+   "fecha": "2027-04-19"
+  },
+  {
+   "titulo": "Johnstone, Impro",
+   "carril": "nucleo",
+   "semana": 37,
+   "fecha": "2027-05-03"
+  },
+  {
+   "titulo": "Keltner, La paradoja del poder",
+   "carril": "nucleo",
+   "semana": 38,
+   "fecha": "2027-05-10"
+  },
+  {
+   "titulo": "Goffman, La presentación de la persona — completo",
+   "carril": "nucleo",
+   "semana": 39,
+   "fecha": "2027-05-17"
+  },
+  {
+   "titulo": "Pfeffer, El poder",
+   "carril": "nucleo",
+   "semana": 40,
+   "fecha": "2027-05-24"
+  },
+  {
+   "titulo": "Edmondson, La organización sin miedo",
+   "carril": "nucleo",
+   "semana": 41,
+   "fecha": "2027-05-31"
+  },
+  {
+   "titulo": "Stanislavski + manual de técnica vocal",
+   "carril": "nucleo",
+   "semana": 42,
+   "fecha": "2027-06-07"
+  },
+  {
+   "titulo": "Sapolsky (selectivo) + Bados",
+   "carril": "nucleo",
+   "semana": 43,
+   "fecha": "2027-06-14"
+  },
+  {
+   "titulo": "Weston + Schopenhauer",
+   "carril": "nucleo",
+   "semana": 44,
+   "fecha": "2027-06-21"
+  },
+  {
+   "titulo": "Brown, Roediger y McDaniel, Apréndelo bien",
+   "carril": "nucleo",
+   "semana": 45,
+   "fecha": "2027-06-28"
+  },
+  {
+   "titulo": "Ericsson & Pool, Número uno",
+   "carril": "nucleo",
+   "semana": 46,
+   "fecha": "2027-07-05"
+  },
+  {
+   "titulo": "Ries & Trout + Sharp (selectivo)",
+   "carril": "nucleo",
+   "semana": 49,
+   "fecha": "2027-07-26"
+  }
+ ]
+}
