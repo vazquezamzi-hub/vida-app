@@ -54,16 +54,24 @@
   nav.tabs{
     position:fixed; bottom:0; left:0; right:0; z-index:50;
     background:var(--surface-1); border-top:1px solid var(--border);
-    display:flex; justify-content:center; gap:2px; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    display:flex; gap:2px; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
     overflow-x:auto;
+    /* OJO: 'center' a secas desborda por los DOS lados y scrollLeft nunca es
+       negativo, así que la primera pestaña queda inalcanzable. 'safe' cae a
+       start en cuanto no cabe. El flex-start es el respaldo para navegadores
+       que no entienden 'safe'. */
+    justify-content:flex-start;
+    justify-content:safe center;
+    scrollbar-width:none;
   }
+  nav.tabs::-webkit-scrollbar{display:none;}
   nav.tabs button{
-    background:none; border:none; color:var(--muted); font-size:10.5px; cursor:pointer;
-    display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 10px; border-radius:10px;
+    background:none; border:none; color:var(--muted); font-size:10px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 7px; border-radius:10px;
     font-family:inherit; font-weight:var(--w-med); transition:color .15s ease, background .15s ease;
     flex:none;
   }
-  nav.tabs button .ico{font-size:19px; line-height:1;}
+  nav.tabs button .ico{font-size:18px; line-height:1;}
   nav.tabs button:hover{color:var(--ink);}
   nav.tabs button.active{color:var(--accent); font-weight:var(--w-bold);}
   @keyframes fadeUp{from{opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;}}
@@ -677,6 +685,13 @@ function renderTabs(){
     ['finanzas','💰','Finanzas'],['proyectos','🚀','Proyectos'],['kairos','📖','Kairós'],['gestionar','⚙️','Gestionar']];
   $('#tabs').innerHTML=tabs.map(([id,ico,lbl])=>
     `<button class="${UI.tab===id?'active':''}" onclick="setTab('${id}')"><span class="ico">${ico}</span>${lbl}</button>`).join('');
+  // si la barra no cabe en la pantalla, traer la pestaña activa a la vista
+  const nav=$('#tabs'), act=nav.querySelector('button.active');
+  if(act && nav.scrollWidth>nav.clientWidth){
+    const izq=act.offsetLeft, der=izq+act.offsetWidth;
+    if(izq < nav.scrollLeft) nav.scrollLeft=Math.max(0, izq-6);
+    else if(der > nav.scrollLeft+nav.clientWidth) nav.scrollLeft=der-nav.clientWidth+6;
+  }
 }
 function setTab(t){ UI.tab=t; UI.proyDetalle=null; render(); window.scrollTo(0,0); }
 
