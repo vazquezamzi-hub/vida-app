@@ -443,6 +443,9 @@ function seed(){
     kairos: kairosVacio(),
   };
 }
+/* Un movimiento es 'ingreso' (entra de fuera), 'gasto' (sale hacia fuera) o
+   'traspaso' (entre cuentas propias: no suma ni resta, solo cambia de bolsillo). */
+const MOV_TIPOS={ingreso:'Ingreso', gasto:'Gasto', traspaso:'Traspaso'};
 
 /* ---------- Migración ---------- */
 function durPorDefecto(t){
@@ -500,12 +503,19 @@ function migrate(s){
     s.kairos = s.kairos || kairosVacio();
     s.version=6;
   }
+  if(s.version===6){
+    // 'traspaso': dinero que cambia de bolsillo entre cuentas propias.
+    // No es ingreso ni gasto; los movimientos viejos no se tocan.
+    s.finanzas.porRevisar = s.finanzas.porRevisar || [];
+    s.version=7;
+  }
   // respaldo defensivo de campos nuevos
   for(const t of s.tareas){ if(t.dur==null) t.dur=30; if(t.semanaMes===undefined) t.semanaMes=null; }
   for(const col of ['familias','revisitas']) for(const p of s[col]) if(!p.visitas) p.visitas=[];
   s.proyectos = s.proyectos || defaultProyectos();
   s.finanzas = s.finanzas || {movimientos:[], deudas:[]};
   s.finanzas.proyectos = s.finanzas.proyectos || [];
+  s.finanzas.porRevisar = s.finanzas.porRevisar || [];
   s.eventuales = s.eventuales || [];
   for(const t of s.tareas) if(t.link===undefined) t.link='';
   for(const m of s.misiones){ if(m.link===undefined) m.link=''; if(m.diasPermitidos===undefined) m.diasPermitidos=null; }
@@ -1182,11 +1192,12 @@ function vistaFinanzas(){
       <div class="fin-stat"><div class="f-lbl">Balance histórico</div><div class="f-val ${ingT-gasT>=0?'f-pos':'f-neg'}">${MXN(ingT-gasT)}</div></div>
       ${deudaTotal>0?`<div class="fin-stat"><div class="f-lbl">Deuda pendiente</div><div class="f-val f-neg">${MXN(deudaTotal)}</div></div>`:''}
     </div></div>`;
+  html+=panelRevision();
   html+=`<div class="card"><h2>Registrar movimiento</h2>
     <div class="quick-add">
       <input type="text" id="fin-con" placeholder="Concepto (ej. quincena, súper…)">
       <input type="number" id="fin-monto" placeholder="Monto" min="0" step="0.01">
-      <select id="fin-tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
+      <select id="fin-tipo">${Object.entries(MOV_TIPOS).reverse().map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
       <input type="date" id="fin-fecha" value="${hoyStr()}">
       <button class="btn" onclick="agregarMov()">+ Agregar</button>
     </div>`;
@@ -1195,8 +1206,9 @@ function vistaFinanzas(){
   for(const m of lista){
     html+=`<div class="mov">
       <span class="mv-fecha">${fechaCorta(m.fecha)}</span>
-      <span class="mv-con">${esc(m.concepto)}</span>
-      <span class="mv-monto ${m.tipo==='ingreso'?'f-pos':'f-neg'}">${m.tipo==='ingreso'?'+':'−'}${MXN(m.monto)}</span>
+      <span class="mv-con">${esc(m.concepto)}${m.tipo==='traspaso'?' <span class="tag">traspaso</span>':''}</span>
+      <span class="mv-monto ${m.tipo==='ingreso'?'f-pos':(m.tipo==='traspaso'?'':'f-neg')}"
+        style="${m.tipo==='traspaso'?'color:var(--muted)':''}">${m.tipo==='ingreso'?'+':(m.tipo==='traspaso'?'⇄ ':'−')}${MXN(m.monto)}</span>
       <button class="btn small ghost" onclick="borrarMov('${m.id}')">🗑</button>
     </div>`;
   }
@@ -1281,6 +1293,106 @@ function vistaFinanzas(){
   html+=`</div>`;
   return html;
 }
+/* ---------- Revisión de lo importado desde los estados de cuenta ----------
+   importar-nu.ps1 deja aquí lo que parseó. Nada entra a movimientos ni a
+   abonos sin que él lo confirme: un parser de PDF se equivoca, y en finanzas
+   un error silencioso es caro. */
+const REV_DESTINOS={gasto:'Gasto', ingreso:'Ingreso', traspaso:'Traspaso', abono:'Abono a deuda', omitir:'Omitir'};
+function setRevDestino(id,v){
+  const p=S.finanzas.porRevisar.find(x=>x.id===id);
+  if(p){ p.destino=v; save(); render(); }
+}
+function setRevDeuda(id,v){
+  const p=S.finanzas.porRevisar.find(x=>x.id===id);
+  if(p){ p.deudaId=v; save(); render(); }
+}
+function aplicarUno(p){
+  if(p.destino==='omitir') return;
+  if(p.destino==='abono'){
+    const d=S.finanzas.deudas.find(x=>x.id===p.deudaId);
+    if(!d) return;
+    d.abonos.push({fecha:p.fecha, monto:p.monto});
+    d.abonos.sort((a,b)=>a.fecha<b.fecha?-1:1);
+  } else {
+    S.finanzas.movimientos.push({id:uid(), fecha:p.fecha, tipo:p.destino,
+      concepto:p.concepto, monto:p.monto});
+  }
+}
+function aceptarRev(id){
+  const p=S.finanzas.porRevisar.find(x=>x.id===id);
+  if(!p) return;
+  if(p.destino==='abono' && !p.deudaId){ alert('Elige a qué deuda va este abono.'); return; }
+  aplicarUno(p);
+  S.finanzas.porRevisar=S.finanzas.porRevisar.filter(x=>x.id!==id);
+  save(); render();
+}
+function aceptarTodo(){
+  const ps=S.finanzas.porRevisar;
+  const sinDeuda=ps.filter(p=>p.destino==='abono' && !p.deudaId);
+  if(sinDeuda.length){ alert(`${sinDeuda.length} abono(s) no tienen deuda elegida. Asígnalas o cámbialas de destino.`); return; }
+  const aplican=ps.filter(p=>p.destino!=='omitir').length;
+  const omiten=ps.length-aplican;
+  if(!confirm(`Se van a registrar ${aplican} movimiento(s)${omiten?` y descartar ${omiten}`:''}. ¿Continuar?`)) return;
+  for(const p of ps) aplicarUno(p);
+  S.finanzas.porRevisar=[];
+  save(); render();
+}
+function descartarRev(id){
+  S.finanzas.porRevisar=S.finanzas.porRevisar.filter(x=>x.id!==id);
+  save(); render();
+}
+function descartarTodoRev(){
+  if(confirm(`¿Descartar los ${S.finanzas.porRevisar.length} movimientos sin registrar ninguno?`)){
+    S.finanzas.porRevisar=[]; save(); render();
+  }
+}
+function panelRevision(){
+  const ps=S.finanzas.porRevisar||[];
+  if(!ps.length) return '';
+  const orig=[...new Set(ps.map(p=>p.origen).filter(Boolean))].join(' y ');
+  const per=[...new Set(ps.map(p=>p.periodo).filter(Boolean))].join(', ');
+  const aplican=ps.filter(p=>p.destino!=='omitir');
+  const ing=aplican.filter(p=>p.destino==='ingreso').reduce((s,p)=>s+p.monto,0);
+  const gas=aplican.filter(p=>p.destino==='gasto').reduce((s,p)=>s+p.monto,0);
+  let html=`<div class="card" style="border-color:var(--a3)">
+    <div class="section-head"><h2>📥 Por revisar <span class="hint">· nada entra hasta que lo confirmes</span></h2>
+      <span class="tag" style="border-color:var(--a3);color:var(--a3)">${ps.length}</span></div>
+    <div class="note" style="margin-top:0">
+      ${ps.length} movimiento(s) leídos de tu estado de cuenta${orig?' de '+esc(orig):''}${per?' · '+esc(per):''}.
+      Suman ${MXN(ing)} de ingresos y ${MXN(gas)} de gastos. Revisa el destino de cada uno y acepta.
+    </div>
+    <div class="io-row" style="margin:11px 0">
+      <button class="btn" onclick="aceptarTodo()">✓ Aceptar todo</button>
+      <button class="btn ghost small" onclick="descartarTodoRev()">Descartar todo</button>
+    </div>`;
+  for(const p of [...ps].sort((a,b)=>a.fecha<b.fecha?1:-1)){
+    const esOmitir=p.destino==='omitir';
+    html+=`<div class="k-act" style="${esOmitir?'opacity:.5':''}">
+      <div class="k-act-main">
+        <div class="k-act-txt">${esc(p.concepto)}</div>
+        <div class="k-act-meta">
+          <span>${fechaCorta(p.fecha)}</span>
+          <span>·</span><b style="color:${p.destino==='ingreso'?'var(--good)':'var(--ink-2)'}">${MXN(p.monto)}</b>
+          ${p.origen?`<span>· ${esc(p.origen)}</span>`:''}
+          ${p.nota?`<span>· ${esc(p.nota)}</span>`:''}
+        </div>
+        <div class="io-row" style="margin-top:7px">
+          <select onchange="setRevDestino('${p.id}',this.value)">
+            ${Object.entries(REV_DESTINOS).map(([v,l])=>`<option value="${v}" ${p.destino===v?'selected':''}>${l}</option>`).join('')}
+          </select>
+          ${p.destino==='abono'?`<select onchange="setRevDeuda('${p.id}',this.value)">
+            <option value="">— ¿cuál deuda? —</option>
+            ${S.finanzas.deudas.map(d=>`<option value="${d.id}" ${p.deudaId===d.id?'selected':''}>${esc(d.nombre)}</option>`).join('')}
+          </select>`:''}
+        </div>
+      </div>
+      <button class="btn small" onclick="aceptarRev('${p.id}')">✓</button>
+      <button class="btn small ghost" onclick="descartarRev('${p.id}')">🗑</button>
+    </div>`;
+  }
+  return html+`</div>`;
+}
+
 function editarFinProyecto(id){
   const fp=id?S.finanzas.proyectos.find(x=>x.id===id):null;
   const dlg=$('#dlg');
